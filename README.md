@@ -1,2 +1,2 @@
-# -matematika-iss-cheb
+# matematika-iss-cheb
 Elektronická učebnice matematiky
