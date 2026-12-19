@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 3.4</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 3.8</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -485,6 +485,35 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 .quick34 button{font-size:.94rem;padding:9px 13px}
 @media(max-width:620px){.quick34 button{flex:1 1 43%}#apply34{width:100%}}
 
+#lesson38{margin:18px 0;scroll-margin-top:12px}
+.progress38,.buttons38,.pick38,.fields38{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress38{padding:10px 16px;justify-content:space-between;background:#dfefe7;border-radius:14px}
+.steps38{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:12px 0}
+#lesson38 .steps38 button,#lesson38 .pick38 button{font-size:.92em;line-height:1.28;padding:8px;overflow-wrap:anywhere;flex:auto}
+#lesson38 button[aria-current],#lesson38 button[aria-pressed=true]{background:#113f38;color:white}
+.steps38 span{font-weight:800}
+.grid38{display:grid;grid-template-columns:1fr 1fr;border:1px solid #ceded6;border-radius:20px;overflow:hidden;background:white}
+.grid38>div{min-width:0;padding:clamp(16px,2.4vw,32px)}
+.model38{background:#e2f0e9}
+#art38{margin:10px 0;background:#fff;border-radius:15px;overflow:hidden}
+#art38 svg{display:block;width:100%;height:auto;max-height:350px}
+.rotate38{cursor:grab;touch-action:pan-y;user-select:none}
+#caption38{font-weight:600;margin:10px 0}
+#lesson38 .range38{display:grid;grid-template-columns:minmax(85px,1fr) minmax(75px,1.5fr) 42px;align-items:center;gap:6px;font-size:.92em}
+#lesson38 .range38 input{width:100%;padding:0;min-height:36px;margin:0;accent-color:#126854}
+.range38 output{text-align:right;font-weight:700}
+.question38 h2,.paper38 h2{font-family:Georgia,serif;margin:8px 0 16px}
+.question38 form,.pick38,#feedback38{margin:14px 0}
+.fields38 label{font-weight:700;flex:1;min-width:110px}
+#lesson38 .fields38 input{width:100%;cursor:text;margin:6px 0 12px}
+.hint38,.ok38,.try38,.paper38{padding:14px;border-radius:12px;margin:12px 0}
+.hint38{background:#fff1c6}.ok38{background:#d3f2e3}.try38{background:#ffead9}.paper38{background:#fff}
+.roster tbody tr.in38{background:#d5f4e3}
+.roster tbody tr.in38 th{border-left:5px solid #147858}
+#lesson38 small{font-weight:650}
+@media(max-width:900px){.steps38{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:730px){.grid38{grid-template-columns:1fr}.question38{display:contents}.question38>small{order:-4;margin:16px 16px 0}.question38>h2{order:-3;margin:6px 16px}.question38>p{order:-2;margin:5px 16px 14px}.question38>form,.question38>#feedback38,.question38>.hint38,.question38>button{margin:10px 16px}.steps38{grid-template-columns:repeat(3,1fr)}.steps38 button:last-child{grid-column:1/-1}#art38 svg{max-height:235px}}
+
 </style>
 </head>
 <body>
@@ -496,7 +525,7 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><div class=row id=modes></div></header><main id=app></main>
 <script>
-const version = "3.4";
+const version = "3.8";
 const names = ["Čísla a výrazy","Rovnice a funkce","Geometrie v rovině","Tělesa a data"];
 const data = [["1.1.1",1,"Číselné obory a číselná osa","Číselné obory","8–10","D1-01","2–4","Zařaď −3, 0,5 a √2 do číselných oborů. Zdůvodni jeden případ.","Učivo"],["1.1.2",1,"Číselné obory a číselná osa","Dělitel a násobek","11–13","D1-01","5–7","Rozděl 18 růží a 24 tulipánů do co nejvíce stejných kytic beze zbytku.","Učivo"],["1.1.3",1,"Číselné obory a číselná osa","Operace s celými čísly","14–17","D1-01","8–11","Teplota klesla ze 3 °C o 8 °C. Urči výsledek a znázorni změnu na ose.","Učivo"],["1.1.4",1,"Číselné obory a číselná osa","Zlomky","18–23","D1-01","12–17","Vypočti 1/2 + 1/3 a vysvětli, proč není součet 2/5.","Učivo"],["1.1.5",1,"Číselné obory a číselná osa","Desetinná čísla","24–27","D1-01","18–21","Seřaď 0,6, 0,56 a 0,605. Vysvětli roli nul.","Učivo"],["1.1.6",1,"Číselné obory a číselná osa","Reálná čísla","28–29","D1-01","22–23","Urči dvě sousední celá čísla, mezi nimiž leží √20. Dolož odhad.","Učivo"],["1.1.7",1,"Číselné obory a číselná osa","Číselná osa","30–33","D1-01","24–27","Zakresli −2 \u003c x ≤ 3 a vysvětli, proč se krajní body liší.","Učivo"],["1.1.8",1,"Číselné obory a číselná osa","Souhrnné opakování","34–35","D1-01","28–29","Porovnej −3/4 a −0,7 a dolož pořadí na ose.","Souhrnné"],["1.2.1",1,"Poměr, trojčlenka a procenta","Poměr","38–43","D1-02","2–7","Rozděl 750 ml směsi v poměru 2 : 3. Zkontroluj součet.","Učivo"],["1.2.2",1,"Poměr, trojčlenka a procenta","Trojčlenka","44–48","D1-02","8–12","Za jak dlouho naplní nádrž tři stejné hadice, když dvě ji naplní za 12 minut? Zdůvodni typ úměrnosti.","Učivo"],["1.2.3",1,"Poměr, trojčlenka a procenta","Procenta","49–52","D1-02","13–16","Po slevě 20 % stojí zboží 480 Kč. Urči původní cenu a ověř ji.","Učivo"],["1.2.4",1,"Poměr, trojčlenka a procenta","Finanční matematika","53–58","D1-02","17–22","Porovnej roční úrok 4 % z 10 000 Kč s poplatkem 30 Kč měsíčně. Daně vynech.","Učivo"],["1.2.5",1,"Poměr, trojčlenka a procenta","Souhrnné opakování","59–60","D1-02","23–24","Rozděl 1 200 Kč v poměru 3 : 5. Vyjádři menší podíl v procentech.","Souhrnné"],["1.3.1",1,"Mocniny a odmocniny","Mocniny","62–64","D1-03","2–4","Vysvětli rozdíl mezi (−3)² a −3².","Učivo"],["1.3.2",1,"Mocniny a odmocniny","Počítání s mocninami","65–67","D1-03","5–7","Zjednoduš 2³ · 2⁵ / 2² a vysvětli práci s exponenty.","Učivo"],["1.3.3",1,"Mocniny a odmocniny","Odmocniny","68–69","D1-03","8–9","Urči délku strany čtverce o obsahu 144 cm² a ověř ji.","Učivo"],["1.3.4",1,"Mocniny a odmocniny","Převody jednotek","70–73","D1-03","10–13","Převeď 0,35 m² na cm². Vysvětli převodní koeficient.","Učivo"],["1.3.5",1,"Mocniny a odmocniny","Souhrnné opakování","74","D1-03","14","Čtvercová deska má obsah 0,81 m². Urči délku hrany v cm.","Souhrnné"],["1.4.1",1,"Výrazy","Číselné výrazy","76–79","D1-04","2–5","Porovnej 18 − 6 : 3 a (18 − 6) : 3. Popiš pořadí operací.","Učivo"],["1.4.2",1,"Výrazy","Mnohočleny","80–85","D1-04","6–11","Roznásob 3x(2x − 1) a výsledek ověř pro x = 2.","Učivo"],["1.4.3",1,"Výrazy","Algebraické výrazy","86–88","D1-04","12–14","Zapiš cenu za n kusů po 35 Kč a jedno poštovné 80 Kč.","Učivo"],["1.4.4",1,"Výrazy","Lomené výrazy","89–93","D1-04","15–19","Zkrať (x² − 9)/(x − 3). Kterou hodnotu musíš vyloučit a proč?","Učivo"],["1.4.5",1,"Výrazy","Souhrnné opakování","94–95","D1-04","20–21","Najdi chybu v tvrzení (a + b)² = a² + b². Použij vlastní čísla.","Souhrnné"],["1.5",1,"Celý díl","Závěrečné opakování","96–98","D1-04","22–24","Zapiš cenu n výrobků po 80 Kč po slevě 15 % a spočítej ji pro pět kusů.","Závěrečné"],["2.1.1",2,"Lineární rovnice a nerovnice","Rovnost a rovnice","8–11","D2-02","2–5","Ověř dosazením, zda x = 4 splňuje 3x − 1 = 11.","Učivo"],["2.1.2",2,"Lineární rovnice a nerovnice","Lineární rovnice","12–14","D2-02","6–8","Vyřeš 3(x − 2) = x + 8 a proveď zkoušku.","Učivo"],["2.1.3",2,"Lineární rovnice a nerovnice","Rovnice s neznámou ve jmenovateli","15–17","D2-02","9–11","Vyřeš 6/(x − 1) = 3. Nejdříve napiš podmínku.","Učivo"],["2.1.4",2,"Lineární rovnice a nerovnice","Slovní úlohy s rovnicí","18–23","D2-02","12–17","Servis účtuje 300 Kč za výjezd a 450 Kč za hodinu. Kolik hodin odpovídá částce 1 650 Kč?","Učivo"],["2.1.5",2,"Lineární rovnice a nerovnice","Lineární nerovnice","24–27","D2-02","18–21","Vyřeš −2x \u003c 6 a vysvětli změnu znaménka nerovnosti.","Učivo"],["2.1.6",2,"Lineární rovnice a nerovnice","Vyjádření neznámé ze vzorce","28–29","D2-02","22–23","Ze vztahu v = s/t vyjádři t. Kdy můžeš dělit rychlostí?","Učivo"],["2.1.7",2,"Lineární rovnice a nerovnice","Souhrnné opakování","30–31","D2-02","24–25","Porovnej řešení 2x + 1 = 7 a 2x + 1 ≤ 7 na ose.","Souhrnné"],["2.2.1",2,"Soustavy lineárních rovnic a nerovnic","Soustavy lineárních rovnic","34–39","D2-03","2–7","Vyřeš x + y = 10, x − y = 2. Ověř obě rovnice.","Učivo"],["2.2.2",2,"Soustavy lineárních rovnic a nerovnic","Soustavy nerovnic o jedné neznámé","40–42","D2-03","8–10","Urči společná řešení x > −1 a 2x ≤ 6. Zakresli je.","Učivo"],["2.2.3",2,"Soustavy lineárních rovnic a nerovnic","Slovní úlohy se soustavou","43–46","D2-03","11–14","Deset sazenic po 20 Kč a 35 Kč stálo celkem 260 Kč. Kolik bylo kterých?","Učivo"],["2.2.4",2,"Soustavy lineárních rovnic a nerovnic","Souhrnné opakování","47–48","D2-03","15–16","Vysvětli, proč dvojice (2, 3) nestačí pro soustavu x + y = 5, x − y = 1.","Souhrnné"],["2.3.1",2,"Funkce","Funkce a její vlastnosti","50–55","D2-04","2–7","Rozhodni, zda body (1, 2), (1, 4), (3, 5) mohou ležet na grafu jedné funkce.","Učivo"],["2.3.2",2,"Funkce","Lineární funkce a přímá úměrnost","56–61","D2-04","8–13","Nakresli y = 2x + 3 a vysvětli, proč nejde o přímou úměrnost.","Učivo"],["2.3.3",2,"Funkce","Nepřímá úměrnost","62–66","D2-04","14–18","Pro y = 12/x sestav tabulku pro x = 1, 2, 3, 6. Co zůstává stejné?","Učivo"],["2.3.4",2,"Funkce","Kvadratické rovnice","67–69","D2-04","19–21","Vyřeš x² − 5x + 6 = 0 a ověř oba kořeny.","Učivo"],["2.3.5",2,"Funkce","Kvadratické funkce","70–74","D2-04","22–26","Najdi vrchol grafu y = (x − 2)² + 1 a načrtni jej.","Učivo"],["2.3.6",2,"Funkce","Goniometrické funkce","75–79","D2-04","27–31","Urči sin 30° a cos 60°. Vysvětli shodu pomocí trojúhelníku.","Učivo"],["2.3.7",2,"Funkce","Souhrnné opakování","80–81","D2-04","32–33","Porovnej y = 3x a y = 12/x pro x = 1, 2, 4. Kde se hodnoty rovnají?","Souhrnné"],["2.4",2,"Celý díl","Závěrečné opakování","82–84","D2-04","34–36","Porovnej tarify 100 + 2x a 40 + 5x. Kdy jsou náklady stejné?","Závěrečné"],["3.1.1",3,"Geometrie v rovině","Polohové vlastnosti","8–10","D3-02","2–4","Nakresli přímku, polopřímku a úsečku. Označ krajní body.","Učivo"],["3.1.2",3,"Geometrie v rovině","Úhly a jejich měření","11–14","D3-02","5–8","Sestroj úhel 65° a urči velikost jeho vedlejšího úhlu.","Učivo"],["3.1.3",3,"Geometrie v rovině","Metrické vlastnosti","15–17","D3-02","9–11","Sestroj nejkratší spojnici bodu s přímkou. Zdůvodni volbu.","Učivo"],["3.1.4",3,"Geometrie v rovině","Trojúhelníky","18–22","D3-02","12–16","Lze sestavit trojúhelník ze stran 3, 4 a 8 cm? Dolož odpověď.","Učivo"],["3.1.5",3,"Geometrie v rovině","Konstrukce trojúhelníku","23–27","D3-02","17–21","Sestroj trojúhelník o stranách 4, 5 a 6 cm a popiš postup.","Učivo"],["3.1.6",3,"Geometrie v rovině","Shodnost a podobnost trojúhelníků","28–31","D3-02","22–25","Porovnej trojúhelníky se stranami 3, 4, 5 a 6, 8, 10 cm. Urči poměr.","Učivo"],["3.1.7",3,"Geometrie v rovině","Čtyřúhelníky","32–35","D3-02","26–29","Uveď dvě vlastnosti, které má každý čtverec i obdélník. Čím se mohou lišit?","Učivo"],["3.1.8",3,"Geometrie v rovině","Konstrukce čtyřúhelníku","36–40","D3-02","30–34","Sestroj rovnoběžník se stranami 5 a 3 cm a úhlem 60°. Ověř rovnoběžnost.","Učivo"],["3.1.9",3,"Geometrie v rovině","Souhrnné opakování","41–42","D3-02","35–36","Rozděl obdélník úhlopříčkou. Zdůvodni shodnost vzniklých trojúhelníků.","Souhrnné"],["3.2.1",3,"Geometrické výpočty","Pythagorova věta","44–47","D3-03","2–5","Vypočti délku úhlopříčky obdélníku 6 × 8 m. Označ přeponu.","Učivo"],["3.2.2",3,"Geometrické výpočty","Goniometrické funkce v pravoúhlém trojúhelníku","48–51","D3-03","6–9","Pro odvěsny 3 a 4 cm urči tangens úhlu proti kratší odvěsně.","Učivo"],["3.2.3",3,"Geometrické výpočty","Goniometrické funkce v praxi","52–56","D3-03","10–14","Žebřík délky 5 m svírá se zemí úhel 60°. Jak vysoko dosáhne?","Učivo"],["3.2.4",3,"Geometrické výpočty","Početní úlohy v trojúhelníku","57–59","D3-03","15–17","Základna měří 8 cm, příslušná výška 5 cm. Vypočti obsah a vysvětli dělení dvěma.","Učivo"],["3.2.5",3,"Geometrické výpočty","Početní úlohy ve čtyřúhelníku","60–63","D3-03","18–21","Spočítej obsah lichoběžníku se základnami 6 a 10 m a výškou 4 m.","Učivo"],["3.2.6",3,"Geometrické výpočty","Mnohoúhelníky","64–67","D3-03","22–25","Rozděl šestiúhelník z jednoho vrcholu na trojúhelníky a urči součet vnitřních úhlů.","Učivo"],["3.2.7",3,"Geometrické výpočty","Kruh a kružnice","68–70","D3-03","26–28","Záhon má průměr 4 m. Kolik metrů obruby a kolik m² mulče je třeba?","Učivo"],["3.2.8",3,"Geometrické výpočty","Složené útvary","71–74","D3-03","29–32","Z obdélníku 8 × 5 m vyřízni roh 2 × 3 m. Urči obsah a změnu obvodu.","Učivo"],["3.2.9",3,"Geometrické výpočty","Souhrnné opakování","75–76","D3-03","33–34","Spočítej obsah čtverce s úhlopříčkou 10 cm a vysvětli postup.","Souhrnné"],["3.3",3,"Celý díl","Závěrečné opakování","77–79","D3-04","1–3","Nakresli obdélník s obvodem 30 cm a stranou 6 cm. Vypočti obsah a úhlopříčku.","Závěrečné"],["4.1.1",4,"Stereometrie","Základní pojmy","8–14","D4-02","2–8","Na modelu kvádru ukaž podstavu, hranu a výšku. Odliš povrch a objem.","Učivo"],["4.1.2",4,"Stereometrie","Krychle","15–17","D4-02","9–11","Jak se změní objem a povrch krychle při zdvojnásobení hrany?","Učivo"],["4.1.3",4,"Stereometrie","Kvádr","18–20","D4-02","12–14","Kolik litrů pojme nádrž s vnitřními rozměry 80 × 50 × 40 cm?","Učivo"],["4.1.4",4,"Stereometrie","Hranol","21–23","D4-02","15–17","Urči objem kolmého hranolu s podstavou 24 cm² a výškou 8 cm.","Učivo"],["4.1.5",4,"Stereometrie","Jehlan","24–27","D4-02","18–21","Porovnej objem jehlanu a hranolu se stejnou podstavou a výškou.","Učivo"],["4.1.6",4,"Stereometrie","Komolý jehlan","28–30","D4-02","22–24","Větší jehlan má objem 81 dm³. Odřízneš vrcholový jehlan o objemu 3 dm³. Načrtni řez a urči zbytek.","Učivo"],["4.1.7",4,"Stereometrie","Válec","31–33","D4-02","25–27","Vypočti plochu etikety kolem válce o průměru 8 cm a výšce 12 cm bez přesahu.","Učivo"],["4.1.8",4,"Stereometrie","Kužel","34–37","D4-02","28–31","Kužel má poloměr 3 cm a výšku 4 cm. Urči délku strany a objem.","Učivo"],["4.1.9",4,"Stereometrie","Komolý kužel","38–39","D4-02","32–33","Nádoba má poloměry 3 a 6 cm a výšku 10 cm. Vypočti její objem.","Učivo"],["4.1.10",4,"Stereometrie","Koule a její části","40–43","D4-02","34–37","Vypočti objem polokoule o průměru 12 cm. Zdůvodni použitý poloměr.","Učivo"],["4.1.11",4,"Stereometrie","Složená tělesa","44–46","D4-02","38–40","Jak určíš objem válce zakončeného polokoulí? Popiš potřebné rozměry.","Učivo"],["4.1.12",4,"Stereometrie","Souhrnné opakování","47–48","D4-02","41–42","U nádoby bez víka vysvětli, které plochy patří do spotřeby plechu a jak určíš kapacitu.","Souhrnné"],["4.2.1",4,"Základy pravděpodobnosti","Základní pojmy pravděpodobnosti","50–53","D4-03","2–5","Při hodu kostkou uveď příklad jistého, možného a nemožného jevu.","Učivo"],["4.2.2",4,"Základy pravděpodobnosti","Pravděpodobnost náhodného jevu","54–57","D4-03","6–9","Z pěti červených a tří modrých koulí náhodně vybereš jednu. Jaká je šance na modrou?","Učivo"],["4.2.3",4,"Základy pravděpodobnosti","Souhrnné opakování","58","D4-03","10","Je při hodu běžnou kostkou pravděpodobnější sudé číslo, nebo číslo větší než 4? Dolož výčtem.","Souhrnné"],["4.3.1",4,"Práce s daty v praktických úlohách","Základní pojmy statistiky","60–66","D4-04","2–8","Urči průměr a medián pro hodnoty 2, 3, 3, 4, 18. Vysvětli rozdíl.","Učivo"],["4.3.2",4,"Práce s daty v praktických úlohách","Základní typy grafů","67–72","D4-04","9–14","Vyber graf pro vývoj teploty během dne a jiný pro podíly plodin. Výběr zdůvodni.","Učivo"],["4.3.3",4,"Práce s daty v praktických úlohách","Práce s daty","73–77","D4-04","15–19","Z 80 výrobků byly 4 vadné, ze 120 jich bylo 5. Porovnej podíly vad.","Učivo"],["4.3.4",4,"Práce s daty v praktických úlohách","Souhrnné opakování","78–79","D4-04","20–21","Navrhni tabulku i graf pro týdenní spotřebu vody a vysvětli volbu os.","Souhrnné"],["4.4",4,"Celý díl","Závěrečné opakování","80–82","D4-04","22–24","Ze 40 nádob o objemu 2 l jsou dvě vadné. Urči využitelný objem a pravděpodobnost výběru vadné nádoby.","Závěrečné"]];
 const units = [["Číslice je znak, číslo vyjadřuje hodnotu. Z deseti číslic od 0 do 9 zapíšeme libovolné přirozené číslo. O hodnotě číslice rozhoduje její místo.","V čísle 252 znamená první dvojka 200 a poslední 2.","Jakou hodnotu má 7 v čísle 3 742?","Počítej zprava jednotky, desítky a stovky.","700"],["Dělitel rozdělí číslo beze zbytku. Násobky získáš postupným násobením. Při rozdělování do co nejvíce stejných skupin hledej největšího společného dělitele.","12 růží a 8 tulipánů vystačí na 4 stejné kytice. V každé budou 3 růže a 2 tulipány.","Kolik nejvýše stejných kytic uděláš z 18 růží a 24 tulipánů beze zbytku?","Vypiš dělitele 18. Který největší dělí i 24?","6"],["Celá čísla zahrnují nulu, kladná i záporná celá čísla. Při přičítání kladného čísla jdi na ose doprava, při jeho odečítání doleva.","Z −2 se po pěti krocích doprava dostaneš na 3.","Ráno byly 3 °C. Teplota klesla o 8 °C. Kolik stupňů je teď?","Tři kroky doleva tě dostanou na nulu. Kolik kroků zbývá?","−5"],["Jmenovatel říká, na kolik stejných částí jsme rozdělili celek. Čitatel udává počet vybraných částí. Při sčítání potřebuješ stejně velké dílky.","Polovina je 3/6 a třetina je 2/6. Dohromady je to 5/6.","Kolik dvanáctin tvoří dohromady 1/4 a 1/6? Napiš jen čitatel.","Čtvrtinu rozděl na tři dílky a šestinu na dva.","5"],["Za desetinnou čárkou jsou desetiny, setiny a tisíciny. Nuly připsané na konec desetinné části hodnotu nezmění.","0,6 = 0,600. Proto je 0,6 větší než 0,56 = 0,560.","Které číslo je největší z 0,6, 0,56 a 0,605?","Zapiš všechna tři čísla na tisíciny.","0,605"],["Racionální číslo lze zapsat jako podíl dvou celých čísel s nenulovým jmenovatelem. Iracionální číslo tak zapsat nelze. Společně tvoří reálná čísla.","√10 leží mezi 3 a 4, protože 9 \u003c 10 \u003c 16.","Které celé číslo leží těsně vlevo od √30?","Najdi největší druhou mocninu menší než 30.","5"],["Na číselné ose rostou čísla směrem doprava. Absolutní hodnota je vzdálenost od nuly. Plný bod na konci intervalu značí, že do něj krajní číslo patří.","Vzdálenost −3 od nuly je 3. Od −3 do 2 je to 5 jednotek.","Kolik jednotek je od −7 do 4?","Sečti vzdálenosti obou čísel od nuly.","11"],["Před výpočtem si ujasni, jak velký je jeden dílek. Zlomek i desetinné číslo mohou popsat stejnou část celku.","3/4 = 75/100 = 0,75.","Kolik je 1/2 + 1/4 jako desetinné číslo?","Polovina jsou dvě čtvrtiny.","0,75"],["Poměr vyjadřuje, kolik dílů připadá na každou složku. Před porovnáním převeď veličiny na stejné jednotky.","Směs v poměru 2 ∶ 3 má pět dílů. Z 15 litrů tvoří první složka 6 litrů.","Kolik litrů první složky je ve 20 litrech směsi v poměru 2 ∶ 3?","Vyděl 20 pěti a vezmi dva díly.","8"],["U přímé úměrnosti se obě veličiny mění ve stejném poměru. U nepřímé se jedna například zdvojnásobí a druhá klesne na polovinu.","3 sazenice stojí 45 Kč. Jedna stojí 15 Kč. Pět stojí 75 Kč.","Za kolik Kč koupíš 8 takových sazenic?","Zjisti cenu jednoho kusu a vynásob osmi.","120"],["Základ je celek, tedy 100 %. Jedno procento je setina základu. Rozlišuj výši slevy a cenu po slevě.","10 % z 800 Kč je 80 Kč. Po slevě zaplatíš 720 Kč.","Kolik Kč zaplatíš za bundu za 600 Kč po slevě 15 %?","Sečti 10 % a 5 % z ceny. Slevu odečti.","510"],["Jistina je původní částka. Při jednoduchém úročení se úrok počítá stále z jistiny. Při složeném úročení se připsaný úrok dál úročí.","Při sazbě 4 % ročně získáš z 1 000 Kč za rok 40 Kč před zdaněním.","Jaký je roční úrok v Kč z 5 000 Kč při sazbě 3 % bez daní a poplatků?","Nejdřív urči jedno procento z 5 000.","150"],["Při zdražení přičítáš procentní část k původní ceně. Při zlevnění ji odečítáš.","Zdražení o 20 % znamená násobení číslem 1,2.","Kolik Kč bude stát zboží za 250 Kč po zdražení o 12 %?","Přičti 10 % a ještě 2 % původní ceny.","280"],["Kladný celý exponent udává, kolikrát se základ objeví v součinu. Dávej pozor, zda je znaménko minus uvnitř závorky.","(−3)² = 9, ale −3² = −9.","Kolik je (−2)³?","Vynásob tři záporné dvojky.","−8"],["Při násobení mocnin se stejným základem exponenty sčítej. Při dělení mocnin téhož nenulového základu je odečítej.","2³ · 2² = 2⁵ = 32.","Jaký exponent má výsledek 3⁷ ∶ 3² při základu 3?","Zkrať dva činitele v čitateli i jmenovateli.","5"],["Druhá odmocnina nezáporného čísla je nezáporné číslo, jehož druhá mocnina dá původní hodnotu.","√81 = 9, protože 9 · 9 = 81.","Kolik je √144?","Hledej délku strany čtverce o obsahu 144.","12"],["U délky převádíš jeden rozměr, u obsahu dva a u objemu tři. Převodní číslo proto umocni podle počtu rozměrů.","1 m² = 100 cm · 100 cm = 10 000 cm².","Kolik cm² je 0,3 m²?","Vynásob 0,3 číslem 10 000.","3000"],["Nejdřív sjednoť jednotky. Pak rozhodni, zda počítáš délku, obsah, nebo objem.","Čtverec o straně 20 cm má obsah 400 cm², tedy 4 dm².","Kolik dm² má čtverec se stranou 30 cm?","Převeď stranu na decimetry a umocni na druhou.","9"],["Nejprve vyřeš závorky, potom mocniny a odmocniny. Následuje násobení a dělení, nakonec sčítání a odčítání. Operace téže úrovně prováděj zleva.","2 + 3 · 4² = 2 + 48 = 50.","Kolik je (2 + 3) · 4²?","Vypočti zvlášť závorku a mocninu.","80"],["Mnohočlen je součet členů. Sloučit můžeš členy se stejnými proměnnými ve stejných mocninách.","3x + 2 + 5x − 1 = 8x + 1.","Jaký koeficient má x po úpravě 7x − 3 + 2x?","Sečti pouze čísla před x.","9"],["Při roznásobení závorky vynásob každý člen. Při vytýkání naopak hledej společného činitele.","3(x + 2) = 3x + 6. Zpětně lze z obou členů vytknout 3.","Jaké číslo doplníš do 4(x − 3) = 4x + □?","Čtyřkou násobíš také zápornou trojku.","−12"],["Jmenovatel nesmí být nula. Nejdřív stanov podmínky. Krátit lze jen společné činitele čitatele a jmenovatele.","(2x + 4)/(x + 2) = 2 pro x ≠ −2, protože nahoře je 2(x + 2).","Která hodnota x je zakázána ve výrazu 5/(x − 7)?","Kdy bude x − 7 rovno nule?","7"],["Při dosazování záporného čísla použij závorky. Ověř, že výraz má pro danou hodnotu smysl.","Pro x = −2 je x² + x = 4 − 2 = 2.","Urči 2x² − x pro x = −3.","Druhá mocnina je kladná. Odečítáš záporné číslo.","21"],["Vyber vhodný zápis části celku. Polovinu můžeš vyjádřit jako 1/2, 0,5 nebo 50 %.","Čtvrtina z 80 je 80 ∶ 4 = 20.","Vypočti tři čtvrtiny ze 120. Výsledek zvětši o 10 %. Kolik dostaneš?","Najdi tři čtvrtiny a přičti jejich desetinu.","99"],["Rovnice je rovnost s neznámou. Řešením je hodnota, po jejímž dosazení se obě strany rovnají.","Je 4 řešením 2x + 1 = 9? Ano, 2 · 4 + 1 = 9.","Pro jaké x platí x + 7 = 12?","Kolik chybí od 7 do 12?","5"],["Rovnici si představ jako vyvážené váhy. Přičti nebo odečti na obou stranách totéž. Násobit či dělit můžeš stejným nenulovým číslem.","3x + 2 = 14 → 3x = 12 → x = 4.","Vyřeš 4x − 3 = 17.","Přičti 3 na obou stranách a pak děl čtyřmi.","5"],["Vyluč hodnoty, při kterých je jmenovatel nula. Potom vynásob obě strany společným jmenovatelem. Výsledek ověř v původní rovnici.","6/(x − 1) = 3. Pro x ≠ 1 platí 6 = 3(x − 1), tedy x = 3.","Vyřeš 8/(x + 1) = 2.","Vyluč −1. Po vynásobení dostaneš 8 = 2(x + 1).","3"],["Pojmenuj neznámou a přelož zadání do rovnice. Výsledek zkontroluj podle příběhu a doplň jednotku.","Za tři stejné květináče a dopravu 40 Kč dáš 190 Kč. Z 3x + 40 = 190 vyjde 50 Kč za kus.","Čtyři stejné sazenice a obal za 10 Kč stojí 90 Kč. Kolik Kč stojí sazenice?","Odečti cenu obalu a zbytek rozděl na čtyři díly.","20"],["Nerovnice může mít mnoho řešení. Při násobení nebo dělení záporným číslem otoč znaménko nerovnosti.","−2x \u003c 8 → x > −4. Například nula vyhovuje.","Jaké nejmenší celé číslo splňuje −3x \u003c 6?","Po dělení zápornou trojkou platí x > −2. Hranice se nepočítá.","−1"],["Písmeno, které chceš vyjádřit, nech na jedné straně samostatně. Dodržuj stejná pravidla jako u rovnice.","Ze vzorce s = v · t plyne pro t ≠ 0 vztah v = s/t.","Kolik km/h je průměrná rychlost při dráze 150 km za 3 h?","Vyděl dráhu časem.","50"],["Zkouškou zjistíš, zda nalezené číslo splňuje zadání. Dosazuj do původního vztahu.","Pro x = 3 je 2(x + 1) = 8. Levá i pravá strana mají hodnotu 8.","Vyřeš 5(x − 2) = 20.","Vyděl obě strany pěti a potom přičti dvě.","6"],["Řešením soustavy je dvojice splňující obě rovnice zároveň. Při sčítací metodě se snaž jednu neznámou odstranit.","x + y = 9 a x − y = 3. Sečtením získáš 2x = 12. Tedy x = 6 a y = 3.","Urči x, když x + y = 14 a x − y = 4.","Sečti levé strany a pravé strany. Členy s y zmizí.","9"],["Vyřeš každou nerovnici zvlášť. Na ose vyber průnik, tedy část, kterou mají obě řešení společnou.","Pro x > 1 a x ≤ 4 vyhovují celá čísla 2, 3 a 4.","Kolik celých čísel splňuje x ≥ −2 a zároveň x \u003c 3?","Začni u −2. Nezapomeň na nulu. Trojku vynech.","5"],["Zvol dvě neznámé a pro každou informaci sestav jednu rovnici. Ověř obě podmínky.","Součet cen je 90 Kč a rozdíl 10 Kč. Z x + y = 90 a x − y = 10 vyjdou ceny 50 a 40 Kč.","Vstupenky stojí dohromady 160 Kč. Jedna je o 40 Kč dražší. Kolik Kč stojí levnější?","Odečti rozdíl od součtu. Zbývají dvě stejné ceny.","60"],["Při dosazování vyjádři jednu neznámou a nahraď ji ve druhé rovnici získaným výrazem.","y = 2x a x + y = 12 → 3x = 12 → x = 4, y = 8.","Urči y pro y = 3x a x + y = 20.","Celkem máš čtyři stejné díly, y tvoří tři.","15"],["Funkce přiřazuje každému přípustnému x právě jednu hodnotu y. Vstupy tvoří definiční obor, dosažené výstupy obor hodnot.","Pro f(x) = x² dostaneme f(−3) = 9 i f(3) = 9. Dva vstupy mohou mít stejný výstup.","Kolik je f(−4) pro f(x) = x² + 1?","Zápornou čtyřku dosaď v závorce.","17"],["Grafem y = ax + b je přímka. Číslo b určuje průsečík se svislou osou. Když x vzroste o 1, y se změní o a. Při b = 0 a a ≠ 0 jde o přímou úměrnost.","Za dopravu dáš 30 Kč a za kus 5 Kč. Pro čtyři kusy je y = 5 · 4 + 30 = 50 Kč.","Kolik Kč zaplatíš za 8 kusů včetně dopravy?","Dopravu přičti pouze jednou.","70"],["U nepřímé úměrnosti je součin x · y stále stejný. Platí y = k/x pro nenulové x a k. Grafem je hyperbola.","Práce zabere 24 člověkohodin. Tři stejně výkonní lidé ji zvládnou za 8 hodin.","Za kolik hodin ji zvládne šest stejně výkonných lidí při rovnoměrném rozdělení práce?","Vyděl 24 počtem lidí.","4"],["Kvadratická rovnice má tvar ax² + bx + c = 0, kde a ≠ 0. Součin je nulový, když je alespoň jeden činitel nulový.","(x − 3)(x + 2) = 0 má řešení 3 a −2.","Jaký je větší kořen rovnice x² − 25 = 0?","Která dvě čísla mají druhou mocninu 25?","5"],["Grafem y = ax² + bx + c pro a ≠ 0 je parabola. Kladné a ji otevírá nahoru, záporné dolů.","Funkce y = (x − 2)² + 3 má minimum 3 při x = 2.","Jaká je nejmenší hodnota y = (x + 1)² − 4?","Nejmenší hodnota druhé mocniny je nula.","−4"],["Sinus a kosinus se pravidelně opakují po 360°. Na jednotkové kružnici udává kosinus vodorovnou a sinus svislou souřadnici bodu.","Při 0° je bod vpravo v poloze (1, 0), takže cos 0° = 1 a sin 0° = 0.","Kolik je sin 90°?","Otoč se o čtvrt kruhu proti směru hodinových ručiček. Jak vysoko je horní bod?","1"],["V průsečíku grafů mají obě funkce stejné x i stejné y. Polož jejich předpisy sobě rovné.","Pro y = 2x a y = x + 4 vyjde 2x = x + 4, tedy x = 4 a y = 8.","Při jakém x se protnou y = 3x a y = x + 10?","Odečti x od obou stran rovnice 3x = x + 10.","5"],["Pevnou část ceny přičti jednou. Proměnnou část vynásob počtem jednotek. Při porovnání dvou cen sestav rovnici.","Tarify 50 + 2x a 10 + 4x stojí stejně při 40 = 2x, tedy při x = 20.","Při kolika kusech stojí nabídky 100 + 3x a 5x stejně?","Odečti 3x od obou stran.","50"],["Přímka pokračuje oběma směry. Polopřímka má počátek a úsečka má dva krajní body. Dvě různé přímky v rovině jsou rovnoběžné nebo různoběžné.","Dvě kolmé přímky se protínají pod pravým úhlem.","Kolik společných bodů mají dvě různoběžné přímky?","Představ si dvě přímé cesty, které se kříží.","1"],["Úhel určují dvě ramena se společným počátkem. Pravý úhel má 90°, přímý 180° a plný 360°. Jeden stupeň má 60 minut.","Vedlejší úhly tvoří přímý úhel. K úhlu 65° patří 115°.","Kolik stupňů má vedlejší úhel k úhlu 72°?","Doplň do 180°.","108"],["Vzdálenost bodu od přímky měříme po kolmici. Osa úsečky prochází jejím středem kolmo a každý její bod má k oběma krajům stejně daleko.","Leží-li P na ose úsečky AB a PA měří 6 cm, pak PB měří také 6 cm.","Bod M leží na ose úsečky AB. MA měří 8 cm. Kolik cm měří MB?","Porovnej vzdálenosti od obou konců úsečky.","8"],["Součet vnitřních úhlů trojúhelníku je 180°. Součet délek libovolných dvou stran musí být větší než délka třetí.","Při úhlech 50° a 60° zbývá 180° − 110° = 70°.","Kolik stupňů má třetí úhel, jsou-li první dva 35° a 90°?","Odečti oba známé úhly od 180°.","55"],["Při konstrukci ze tří stran narýsuj jednu stranu. Třetí vrchol hledej v průsečíku kružnic kolem jejích konců. Poloměry odpovídají zbývajícím stranám.","Pro AB = 6 cm, AC = 4 cm a BC = 5 cm rýsuj z A oblouk o poloměru 4 cm a z B o poloměru 5 cm.","AB = 7 cm, AC = 3 cm a BC = 6 cm. Jaký poloměr v cm nastavíš z bodu A pro hledání C?","Kružnice se středem A má procházet bodem C.","3"],["Shodné trojúhelníky mají stejné odpovídající délky i úhly. U podobných jsou odpovídající úhly stejně velké a všechny odpovídající délky ve stejném poměru.","Zvětšení v poměru 3 ∶ 2 změní stranu 4 cm na 6 cm.","Na kolik cm se při stejném zvětšení změní 10 cm?","Vyděl dvěma a násob třemi.","15"],["Čtyřúhelník má čtyři strany a jeho vnitřní úhly dávají dohromady 360°. Rovnoběžník má obě dvojice protějších stran rovnoběžné.","Úhlopříčka rozdělí obdélník na dva trojúhelníky. Proto 2 · 180° = 360°.","Kolik stupňů má čtvrtý úhel, když ostatní měří 90°, 80° a 100°?","Sečti známé úhly a odečti od 360°.","90"],["Před konstrukcí udělej náčrt. Vyznač známé délky a úhly. U rovnoběžníku využij toho, že se úhlopříčky navzájem půlí.","Měří-li AC 12 cm, její průsečík S s druhou úhlopříčkou leží 6 cm od A.","V rovnoběžníku je BS = 7 cm. Kolik cm měří celá úhlopříčka BD?","Úsečky BS a SD jsou stejně dlouhé.","14"],["Náčrt pomůže rozlišit známé a hledané údaje. V rovnoramenném trojúhelníku jsou úhly při základně stejně velké.","Při hlavním úhlu 40° zbývá na dva stejné úhly 140°. Každý měří 70°.","Hlavní úhel měří 80°. Kolik stupňů má jeden úhel při základně?","Nejdřív odečti 80° od 180°. Zbytek rozděl na poloviny.","50"],["V pravoúhlém trojúhelníku je přepona c proti pravému úhlu. Pro odvěsny a, b platí a² + b² = c².","Odvěsny 3 a 4 cm dávají přeponu √(9 + 16) = 5 cm.","Kolik cm měří přepona při odvěsnách 6 cm a 8 cm?","Sečti 36 a 64. Nakonec odmocni.","10"],["Vzhledem ke zvolenému ostrému úhlu je sinus poměr protilehlé odvěsny k přeponě, kosinus přilehlé odvěsny k přeponě a tangens protilehlé k přilehlé.","Pro protilehlou odvěsnu 3 a přeponu 5 je sinus 3/5 = 0,6.","Přilehlá odvěsna měří 4 cm a přepona 5 cm. Kolik je kosinus úhlu?","Vyděl délku přilehlé odvěsny délkou přepony.","0,8"],["Vyznač v náčrtu pravý úhel a vyber funkci podle známé a hledané strany. Na kalkulačce nastav stupně (DEG).","Žebřík délky 4 m svírá se zemí 30°. Dosáhne do výšky 4 · sin 30° = 2 m.","Do jaké výšky v metrech dosáhne žebřík délky 6 m pod stejným úhlem?","Sinus 30° je 0,5. Délka žebříku je přepona.","3"],["Obvod trojúhelníku je součet délek stran. Obsah je polovina součinu délky základny a výšky kolmé k této základně.","Pro základnu 8 cm a výšku 5 cm je S = 8 · 5 / 2 = 20 cm².","Kolik cm² má trojúhelník se základnou 12 cm a příslušnou výškou 7 cm?","Vynásob základnu výškou a výsledek vyděl dvěma.","42"],["U rovnoběžníku násob základnu kolmou výškou. U lichoběžníku násob průměr délek rovnoběžných základen výškou.","Lichoběžník se základnami 8 a 4 m a výškou 3 m má obsah (8 + 4) · 3 / 2 = 18 m².","Kolik m² má lichoběžník se základnami 10 a 6 m a výškou 5 m?","Průměr délek základen je 8 m.","40"],["Pravidelný mnohoúhelník má všechny strany stejně dlouhé a vnitřní úhly stejně velké. Jeho obvod je počet stran krát délka strany.","Pravidelný šestiúhelník se stranou 4 cm má obvod 24 cm.","Kolik cm měří obvod pravidelného osmiúhelníku se stranou 7 cm?","Sečti osm stejných délek.","56"],["Kružnice je čára, kruh zahrnuje i vnitřek. Průměr d = 2r. Délka kružnice je 2πr, obsah kruhu je πr².","Při r = 3 cm a π ≈ 3,14 je obsah přibližně 28,26 cm².","Kolik cm měří kružnice o průměru 10 cm? Použij π ≈ 3,14.","Vynásob průměr číslem 3,14.","31,4"],["Složený útvar rozděl na známé tvary. Obsahy sečti nebo odečti. Do obvodu počítej jen skutečnou hranici útvaru.","Ze záhonu 6 × 4 m vynecháš plochu 2 × 1 m. Zbývá 24 − 2 = 22 m².","Z desky 8 × 5 dm odřízneš čtverec o straně 2 dm. Kolik dm² zbude?","Od 40 odečti obsah čtverce.","36"],["Rozlišuj obvod a obsah. Délku plotu určuje obvod, množství osiva závisí na obsahu.","Zahrada 5 × 3 m má obvod 16 m a obsah 15 m².","Kolik metrů plotu potřebuješ kolem zahrady 9 × 6 m, necháš-li 2 m na bránu?","Sečti délky čtyř stran a odečti šířku brány.","28"],["V obdélníku tvoří dvě sousední strany a úhlopříčka pravoúhlý trojúhelník. Úhlopříčka je jeho přeponou.","Rozměry 5 a 12 m dávají úhlopříčku √(25 + 144) = 13 m.","Jak dlouhá v metrech je úhlopříčka hřiště 9 × 12 m?","Sečti druhé mocniny a odmocni.","15"],["Těleso zabírá část prostoru. Síť vznikne rozložením jeho povrchu do roviny. Povrch měříme ve čtverečních jednotkách a objem v krychlových.","Krabici polepíš podle jejího povrchu. Kolik se do ní vejde, zjistíš z vnitřního objemu. 1 dm³ = 1 litr.","Kolik litrů pojme nádoba s vnitřním objemem 18 dm³?","Každý krychlový decimetr pojme jeden litr.","18"],["Krychle má šest stejných čtvercových stěn. Pro hranu a platí S = 6a² a V = a³.","Při a = 3 cm je S = 54 cm² a V = 27 cm³.","Kolik cm³ má krychle s hranou 4 cm?","Vynásob tři rozměry 4 · 4 · 4.","64"],["Kvádr má tři dvojice protějších shodných stěn. Pro rozměry a, b, c platí S = 2(ab + ac + bc) a V = abc.","Krabice 2 × 3 × 5 dm má objem 30 dm³.","Kolik litrů pojme akvárium s vnitřními rozměry 6 × 3 × 4 dm?","Vynásob tři rozměry. Jeden dm³ je litr.","72"],["Hranol má dvě shodné rovnoběžné podstavy. Objem je obsah jedné podstavy krát kolmá výška. Povrch tvoří obě podstavy a plášť.","Pro obsah podstavy 12 cm² a výšku 5 cm je V = 60 cm³.","Jaký je objem hranolu v cm³ při obsahu podstavy 15 cm² a výšce 8 cm?","Obsah podstavy už znáš. Vynásob ho výškou.","120"],["Jehlan má jednu podstavu a boční trojúhelníky se společným vrcholem. Objem je třetina objemu hranolu se stejnou podstavou a výškou.","Podstava 30 cm² a kolmá výška 6 cm dávají V = 30 · 6 / 3 = 60 cm³.","Kolik cm³ má jehlan s podstavou o obsahu 24 cm² a výškou 9 cm?","Vynásob obsah výškou a děl třemi.","72"],["Komolý jehlan vznikne oddělením menšího jehlanu řezem rovnoběžným s podstavou. Objem zbytku získáš odečtením objemů.","Z jehlanu o objemu 100 cm³ odřízneš vršek o objemu 12 cm³. Zbývá 88 cm³.","Původní jehlan má 216 cm³, odříznutý 27 cm³. Kolik cm³ zbude?","Od většího objemu odečti menší.","189"],["Válec má dvě kruhové podstavy. Plášť kolmého válce rozvineš na obdélník. Objem je V = πr²v.","Pro r = 2 dm, v = 5 dm a π ≈ 3,14 vyjde V ≈ 62,8 dm³.","Kolik dm³ má válec s poloměrem 3 dm a výškou 2 dm? Použij π ≈ 3,14.","Vypočti 3,14 · 3² · 2.","56,52"],["Kužel má kruhovou podstavu. Do vzorce V = πr²v / 3 patří kolmá výška. Délku strany kužele využiješ pro plášť.","Válec o objemu 90 cm³ a kužel se shodnou podstavou a výškou mají objemy v poměru 3 ∶ 1. Kužel má 30 cm³.","Válec má 120 cm³. Kolik cm³ má kužel se stejnou podstavou a výškou?","Vezmi třetinu objemu válce.","40"],["Komolý kužel má dvě kruhové podstavy. Pro poloměry R a r a kolmou výšku v je V = πv(R² + Rr + r²) / 3.","Když R = 3 a r = 2, je součet v závorce 9 + 6 + 4 = 19.","Kolik vyjde v závorce pro R = 4 a r = 2?","Sečti 4², součin 4 · 2 a 2².","28"],["Koule je prostorové těleso. Její povrch tvoří kulová plocha. Platí S = 4πr² a V = 4πr³ / 3. Řez středem ji rozdělí na dvě polokoule.","Při poloměru 2 cm má povrch velikost 16π cm².","Kolik cm² má povrch koule s poloměrem 5 cm? Použij π ≈ 3,14.","Vynásob 4 · 3,14 · 25.","314"],["Objemy částí, které se nepřekrývají, sečti. Dutiny odečti. Do povrchu nezapočítej styčné plochy uvnitř tělesa.","Dvě krychle slepené celou stěnou mají z původních 12 stěn na povrchu 10 čtverců.","Kolik jednotkových čtverců je na povrchu tří jednotkových krychlí slepených do řady?","Ze 18 čtverců odečti dvě dvojice styčných ploch.","14"],["Před výpočtem objemu převeď rozměry na stejnou jednotku. Pro litry je výhodné počítat v decimetrech.","50 × 20 × 10 cm je 5 × 2 × 1 dm, tedy 10 litrů.","Kolik litrů pojme nádoba tvaru kvádru uvnitř 40 × 30 × 20 cm?","Vyděl každý rozměr deseti a všechny tři hodnoty vynásob.","24"],["U náhodného pokusu nevíme předem, který výsledek nastane. Jev tvoří vybrané výsledky. Jistý jev nastane vždy, nemožný nikdy.","Při hodu běžnou kostkou je jev „padne sudé číslo“ tvořen výsledky 2, 4 a 6.","Kolik výsledků patří do jevu „padne číslo větší než 4“?","Vypiš čísla od 1 do 6, čtyřku vynech a počítej jen vyšší.","2"],["Jsou-li výsledky stejně pravděpodobné, vyděl počet příznivých výsledků počtem všech výsledků. Pravděpodobnost je od 0 do 1.","Ve vaku jsou 3 červené a 1 modrá stejná kulička. Šance na červenou při náhodném tahu je 3/4 = 75 %.","Z 10 stejných kartiček jsou 4 výherní. Kolik procent je šance vyhrát při jednom náhodném tahu?","Vyděl 4 deseti a převeď na procenta.","40"],["Pravděpodobnosti jevu a jeho opaku dávají dohromady 1, tedy 100 %.","Je-li šance na výhru 30 %, šance, že nevyhraješ, je 70 %.","Klíčivost semene je 85 %. Jaká je v procentech pravděpodobnost, že nevyklíčí?","Doplň do sta procent.","15"],["Statistický soubor je zkoumaná skupina. Jednotka je jeden její člen. Znak je sledovaná vlastnost. Četnost udává počet výskytů a relativní četnost jejich podíl na celku.","Z 20 žáků dojíždí 5 vlakem. Relativní četnost je 5/20 = 25 %.","Ze 30 rostlin kvete 12. Kolik procent rostlin kvete?","Vyděl 12 třiceti a násob stem.","40"],["Sloupcový graf porovnává kategorie, spojnicový ukazuje vývoj a kruhový podíly na celku. Vždy zkontroluj jednotky a měřítko.","Polovina kruhu je 50 %, tedy 180° z celkových 360°.","Kolik stupňů zabere v kruhovém grafu 25 %?","Rozděl plný úhel na čtyři stejné části.","90"],["Aritmetický průměr je součet hodnot dělený jejich počtem. Medián je prostřední hodnota po seřazení, při sudém počtu průměr dvou prostředních. Modus je nejčastější hodnota.","Pro 2, 3, 3, 8 je průměr 4, medián 3 a modus 3.","Jaký je medián čísel 9, 3, 7, 2, 4?","Seřaď je od nejmenšího. Vyber třetí.","4"],["Pokud jsou data v tabulce četností, násob každou hodnotu její četností. Součet vyděl celkovým počtem pozorování.","Dvakrát 10 a jednou 16 dává průměr (2 · 10 + 16) / 3 = 12.","Dvě bedny váží po 6 kg a tři po 11 kg. Kolik kg váží průměrná bedna?","Sečti hmotnost všech pěti beden a vyděl pěti.","9"],["Při práci s daty si ujasni, co tvoří celek. Podíl vybrané skupiny na celku použiješ i při náhodném výběru se stejnými šancemi.","Ze 40 stejně velkých balíčků jich 10 obsahuje cenu. Při náhodném výběru jednoho balíčku je šance na cenu 25 %.","V krabici je 8 zelených a 12 bílých stejných míčků. Jaká je v procentech šance vytáhnout náhodně bílý?","Vyděl 12 celkovým počtem míčků a násob stem.","60"]];
@@ -649,7 +678,7 @@ function catalog() {
       group = r[2];
       h += '<h2 class=section>' + r[1] + '. díl · ' + group + '</h2>';
     }
-    h += '<button class=entry onclick="openUnit(' + i + ')"><span>' + (!account && done[i] ? '✓ ' : '') + r[0] + '</span><b>' + r[3] + '</b><small>s. ' + r[4] + '　›</small></button>';
+    h += '<button class=entry onclick="openUnit(' + i + ')"><span>' + (!account && done[i] ? '✓ ' : '') + r[0] + '</span><b>' + r[3] + '</b><small>'+((lessons38[r[0]]||i===ratioIndex)?'Objevuj · ':'')+'s. ' + r[4] + '　›</small></button>';
   });
   document.getElementById('toc').innerHTML = h || 'Zkus jiné slovo nebo číslo kapitoly.';
 }
@@ -679,7 +708,7 @@ function top13() {
   let sub = '';
   if (active === 0 && idx === 0) sub = coLabels.slice(0, 3).map((label, i) => btn(label, 'navigate13(' + i + ')', panel === i ? 'active13' : '')).join('');
   if (active === 0 && idx !== 0) sub = btn('Vysvětlení', 'navigate13(0)', panel === 0 ? 'active13' : '') + btn('Zkus změnu', 'navigate13(1)', panel === 1 ? 'active13' : '') + (idx === 3 ? btn('Egyptské dělení chleba', "go('lesson')") : '');
-  if(active===0 && idx===ratioIndex) sub = [[0,'Objevuj'],[5,'Vysvětlení'],[1,'Zkus změnu']].map(([n,t])=>btn(t,'navigate13('+n+')',panel===n?'active13':'')).join('');
+  if(active===0 && (idx===ratioIndex||active38())) sub = [[0,'Objevuj'],[5,'Vysvětlení'],[1,'Zkus změnu']].map(([n,t])=>btn(t,'navigate13('+n+')',panel===n?'active13':'')).join('');
   if (active === 2 && idx !== 0) sub = btn('Procvičování', 'navigate13(3)', panel === 3 ? 'active13' : '') + btn('Úkol do sešitu', 'navigate13(2)', panel === 2 ? 'active13' : '');
   return '<div id=co><nav>' + btn('← Obsah', "go('list')") + '<small>' + r[1] + '. díl　 /　 ' + r[0] + '　 /　 s. ' + r[4] + '</small></nav><h1>' + r[3] + '</h1><div class=top13>' + buttons + '</div>' + (sub ? '<div class=sub13>' + sub + '</div>' : '');
 }
@@ -687,7 +716,7 @@ function top13() {
 function bottom13() {
   const order = idx === 0 ? [0, 1, 2, 4, 3] : [0, 1, 4, 3, 2];
   const labels = idx === 0 ? [...coLabels.slice(0, 3), 'Vyzkoušej se', 'Pracovní sešit'] : ['Výklad', 'Zkus změnu', 'Úkol do sešitu', 'Vyzkoušej se', 'Pracovní sešit'];
-  if(idx===ratioIndex){order.splice(1,0,5);labels[0]='Objevuj';labels.push('Vysvětlení')}
+  if((idx===ratioIndex||active38())){order.splice(1,0,5);labels[0]='Objevuj';labels.push('Vysvětlení')}
   let i = order.indexOf(panel),
     left = i > 0 ? btn('← ' + labels[order[i - 1]], 'navigate13(' + order[i - 1] + ')') : idx > 0 ? btn('← Předchozí téma', 'openUnit(' + (idx - 1) + ')') : '<small>ISŠ Cheb · '+version+'</small>';
   let right = i < order.length - 1 ? btn(labels[order[i + 1]] + ' →', 'navigate13(' + order[i + 1] + ')', 'go') : idx < 81 ? btn('Další téma · ' + data[idx + 1][3] + ' →', 'openUnit(' + (idx + 1) + ')', 'go') : btn('Zpět na obsah', "go('list')");
@@ -1113,7 +1142,8 @@ function diagram(i, x, y) {
 ;
 // Výklad, úkol do sešitu a model s posuvníkem.
 function unit() {
-  if(idx===ratioIndex && panel===0) return ratioRender();
+  if(active38() && panel===0)return render38();
+  if(idx===ratioIndex && panel===0)return ratioRender();
   if (panel === 4) return workbook13();
   if (idx === 0) return coLesson();
   let r = data[idx],
@@ -1122,7 +1152,7 @@ function unit() {
     review = r[3].includes('opakování');
   let more = (readMore[idx] || []).map(pair => reveal(pair[0], pair[1])).join('');
   let content = '';
-  if (panel === 0 || (idx===ratioIndex && panel===5)) {
+  if (panel === 0 || ((idx===ratioIndex||active38()) && panel===5)) {
     let related = review ? '<details><summary>Vrátit se k učivu</summary><div class=choices>' + data.map((v, k) => k < idx && r[1] === v[1] && !v[3].includes('opakování') && (r[2] === v[2] || r[3].startsWith('Závěrečné')) ? btn(v[3], 'openUnit(' + k + ')') : '').join('') + '</div></details>' : '';
     content = '<div class=columns><div>' + coBox('yellow', '<h2>' + (review ? 'Co si připomenout' : 'Jak na to') + '</h2><p>' + u[0] + '</p>' + more + related, true) + coBox('orange', '<p>' + m[4] + '</p>', true) + '</div><div>' + coBox('blue', '<h2>Řešený příklad</h2><p>' + u[1] + '</p>', true) + coBox('violet', '<p>' + m[1][1][0] + '</p>' + btn('Prozkoumat příklad →', 'pane(1)', 'go')) + '</div></div>';
   }
@@ -1500,9 +1530,9 @@ function onlineNav(){
  modes.innerHTML+=btn('Žák s kódem',"go('code')",'gold')+btn('Učitel',"go('teacher')");
  if(!['code','teacher'].includes(page))return false;
  const teacher=page==='teacher';
- app.innerHTML='<form class=login30 autocomplete=off onsubmit="login30(this);return false"><small>2026/2027　 /　 MATEMATIKA 3.4</small><h1>'+(teacher?'Učitel':'Žák s kódem')+'</h1>'+
+ app.innerHTML='<form class=login30 autocomplete=off onsubmit="login30(this);return false"><small>2026/2027　 /　 MATEMATIKA 3.8</small><h1>'+(teacher?'Učitel':'Žák s kódem')+'</h1>'+
  (teacher?'<p>Přehled práce tříd ve školním roce 2026/2027.</p><label>E-mail učitelského účtu<input type=email name=email required autocomplete=username></label><label>Heslo do učebnice<input type=password name=pass required autocomplete=current-password></label>':
- '<p>Zadej svůj kód a otevře se téma třídy. Učitel uvidí čas přihlášení. V zadané aktivitě Poměr → Objevuj uvidí také tvůj postup, chyby a nápovědy.</p><label>Soukromý kód<input type=password name=code required autocomplete=off spellcheck=false></label>')+
+ '<p>Zadej svůj kód a otevře se téma třídy. Učitel uvidí čas přihlášení. V zadané aktivitě Objevuj uvidí také tvůj postup, chyby a nápovědy.</p><label>Soukromý kód<input type=password name=code required autocomplete=off spellcheck=false></label>')+
  '<button class=go>'+(teacher?'Zobrazit výsledky':'Otevřít téma →')+'</button><p role=status id=notice30></p></form>';
  return true;
 }
@@ -1522,25 +1552,28 @@ async function login30(form){
   }else{
    const kod=fields.code.value.toLowerCase().replace(/[\s-]/g,'');
    if(!/^([a-f0-9]{16}|[a-f0-9]{32})$/.test(kod))throw 400;
-   user=await rpc30('vstup34',{kod});
+   user=await rpc30('vstup38',{kod});
    if(!validProfile(user?.profil)||!user.tema||(user.tema==='1.2.1'&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 3.4.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 3.8.';return}
   }
-  if(!form.isConnected){if(!teacher&&user.token)await rpc30('odchod',{p_token:user.token});return;}
-  account=user; board=false;ratioState=ratioStart();
-  if(teacher){go('dashboard');poll=setInterval(()=>{if(auto32&&view32===0)refresh30()},12000)}
-  else if(user.cil!==ratioIndex){openUnit(user.cil)}
+  if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
+  sessions38.clear();warning='';helpNote32='';account=user; board=false;ratioState=ratioStart();
+  if(teacher){go('dashboard');poll=setInterval(()=>{if(auto32&&view32===0&&!saving34)refresh30()},12000)}
+  else if(user.cil!==ratioIndex){
+   if(user.verze===38)poll=setInterval(()=>{if(account?.pomoc&&!document.hidden)help32(-1)},12000);
+   openUnit(user.cil)
+  }
   else {if(user.verze===32)poll=setInterval(()=>{if(account?.pomoc&&!document.hidden)help32(-1)},12000);ratioState.step=next31();openUnit(ratioIndex);if(ratioState.step)logStep('start')}
  }catch(e){
-  message.textContent=e===404?'Spusť v Supabase Temata_3_4.sql.':e===403?'Účet nemá přístup ke třídám pro rok 2026/2027.':e===400||e===401?(teacher?'Ověř e-mail a heslo učitelského účtu.':'Zkontroluj nový kód a jeho platnost.'):'Spojení se nezdařilo. Ověř internet a nastavení Supabase.';
+  message.textContent=e===404?'Spusť v Supabase Objevuj_3_8.sql.':e===403?'Účet nemá přístup ke třídám pro rok 2026/2027.':e===400||e===401?(teacher?'Ověř e-mail a heslo učitelského účtu.':'Zkontroluj nový kód a jeho platnost.'):'Spojení se nezdařilo. Ověř internet a nastavení Supabase.';
  }finally{logging=false;form.reset()}
 }
 function sync30(){
  const out=byId('sync30');
  if(!out)return;
- if(account&&!account.teacher&&account.tema!=='1.2.1'){out.textContent='Učitel vidí pouze přihlášení';out.hidden=false;return}
- const here=data.length===1||(page==='unit'&&idx===ratioIndex&&panel===0);
+ if(account&&!account.teacher&&account.tema!=='1.2.1'&&account.verze!==38){out.textContent='Učitel vidí pouze přihlášení';out.hidden=false;return}
+ const here=data.length===1||(page==='unit'&&idx===account.cil&&panel===0);
  out.innerHTML=warning?'<strong>'+warning+'</strong> '+btn('Zkusit znovu','flush30()'):pending.length?'Ukládám…':here?'✓ Uloženo':'';
  out.hidden=!out.innerHTML;
 }
@@ -1555,9 +1588,17 @@ async function flush30(){
  sending=true;warning='';sync30();
  try{
   while(pending.length){
-   const response=await rpc30('krok',pending[0]);if(!account)return;
+   const response=await rpc30(account.verze===38?'krok38':'krok',pending[0]);if(!account)return;
    if(response?.stav!=='ok'){warning=response?.stav==='konec'?'Neuloženo. Přihlas se znovu.':response?.stav==='limit'?'Dosažen limit průchodu.':'Zápis odmítnut.';break}
-   account.splneno=response.splneno;progress31();pending.shift();
+   account.splneno=response.splneno;pending.shift();
+   if(account.verze===38){
+    const r=sessions38.get(account.tema);
+    if(!pending.length&&r&&[...r.done].some(i=>!account.splneno.includes(i))){
+     r.done=new Set(account.splneno);r.passed=false;
+     if(graded38()&&page==='unit'&&panel===0)render38();
+     warning='Neshoda výsledků. Přihlas se znovu.';break
+    }
+   }else progress31();
   }
  }catch{warning='Neuloženo · čeká '+pending.length}
  finally{sending=false;sync30()}
@@ -1587,7 +1628,7 @@ function leave30(){
  if(pending.length&&!confirm('Některé záznamy nejsou uložené. Opravdu je chceš zahodit a odhlásit se?'))return;
  const u=account;close31();clear308();lastRoster=[];account=null;pending=[];clearInterval(poll);
  app.innerHTML='Odhlašuji…';modes.innerHTML='';
- const end=u.teacher?request30('/auth/v1/logout?scope=local',{},u.token):u.token?rpc30('odchod',{p_token:u.token}):Promise.resolve();
+ const end=u.teacher?request30('/auth/v1/logout?scope=local',{},u.token):u.token?rpc30(u.verze===38?'odchod38':'odchod',{p_token:u.token}):Promise.resolve();
  end.catch(()=>{}).finally(()=>location.reload());
 }
 if(typeof window!=='undefined'){
@@ -1710,7 +1751,16 @@ function close31(ask=false){
 
 let view32=0,filter32=0,history32='',histSeq32=0,helpBusy32=false,helpNote32='',extended32=true;
 const stages32=[...ratioTitles,'Samostatně'];
-const stage32=k=>stages32[k-1]||'–';
+const tema38=()=>registry33.find(a=>a.p===classPrefix)?.tema;
+const stage32=k=>lessons38[account?.teacher?tema38():account?.tema]?.[k-1]?.title||stages32[k-1]||'–';
+const time38=t=>t?local32(t,true)+' · '+local32(t):'–';
+function explain38(v){
+ const t=lessons38[tema38()]?.[v.krok-1+(v.krok===7&&v.varianta===2?1:0)];
+ if(!t||!v.cisla32?.length)return v.cisla32?.map(Number).join(' · ')||'–';
+ if(t.field.startsWith('?'))return esc31(t.field.slice(1).split(';')[v.cisla32[0]-1]||'–');
+ if(t.field==='Hranice;Směr;Krajní bod')return v.cisla32[0]+' · '+(v.cisla32[1]===1?'vpravo':'vlevo')+' · '+(v.cisla32[2]?'plný':'prázdný');
+ return v.cisla32.map(Number).join(' · ')
+}
 const classes32={'MOV-':'1.MOV','ZZ-':'1.ZAH-ZFA','Z2-':'2.ZAH-ZFA','OZS-':'3.OZS','Z3-':'3.ZAH-ZFA','TEST-':'Testovací profily'};
 function stepsUI32(){
  const done=solved31();
@@ -1718,14 +1768,14 @@ function stepsUI32(){
 }
 function paintHelp32(){
  const area=byId('call32');
- if(!area||account?.verze!==32)return;
- area.innerHTML=(account.pomoc?'Žádost o pomoc · '+stage32(account.pomoc)+' '+btn('Zrušit žádost','help32(0)'):btn('Potřebuji pomoc','help32(ratioState.step+1)','gold'))+' <small role=status>'+helpNote32+'</small>';
+ if(!area||![32,38].includes(account?.verze)||(account.verze===38&&!graded38()))return;
+ area.innerHTML=(account.pomoc?'Žádost o pomoc · '+stage32(account.pomoc)+' '+btn('Zrušit žádost','help32(0)'):btn('Potřebuji pomoc','help32('+(account.verze===38?state38().k+1:ratioState.step+1)+')','gold'))+' <small role=status>'+helpNote32+'</small>';
 }
 async function help32(k){
- if(helpBusy32||account?.verze!==32)return;
+ if(helpBusy32||![32,38].includes(account?.verze))return;
  const owner=account;helpBusy32=true;
  try{
-  const result=await rpc30('pomoc',{p_token:owner.token,p_krok:k});
+  const result=await rpc30(owner.verze===38?'pomoc38':'pomoc',{p_token:owner.token,p_krok:k});
   if(owner!==account)return;
   if(!Number.isInteger(result)||result<0)helpNote32='Přihlas se znovu.';
   else {owner.pomoc=result;helpNote32=result?'Odesláno učiteli.':k===0?'Žádost zrušena.':'Učitel označil žádost jako vyřešenou.'}
@@ -1736,7 +1786,7 @@ let registry33=[];
 const prefix33=id=>id.split('-')[0]+'-';
 function summary33(){return [...new Set([...import321.keys()].map(prefix33))].map(p=>classes32[p]+' ('+[...import321.keys()].filter(k=>k.startsWith(p)).length+')').join(', ')}
 async function panel33(user){
- const result=await rpc30('sprava34',{},user.token);
+ const result=await rpc30('sprava38',{},user.token);
  if(!result?.classes?.length)throw 403;
  if(account&&account!==user)return [];
  registry33=result.classes;
@@ -1745,7 +1795,10 @@ async function panel33(user){
   if(!/^[A-Z][A-Z0-9]{1,7}-$/.test(a.p)||!/^[A-Z0-9][A-Z0-9. -]{1,29}$/.test(a.n))throw 400;
   classes32[a.p]=a.n;
  }
- return result.rows;
+ return result.rows.map(row=>{
+  const v=result.prace?.[row.profil];
+  return v?{...row,...v}:row;
+ });
 }
 async function panelRows32(){
  const rows33=await panel33(account);
@@ -1820,7 +1873,7 @@ function table32(cols,body){
 }
 function render32(rows,out){
  histSeq32++;
- const rec=registry33.find(a=>a.p===classPrefix),topic=rec?.tema||'1.2.1',ratio=topic==='1.2.1';
+ const rec=registry33.find(a=>a.p===classPrefix),topic=rec?.tema||'1.2.1',ratio=topic==='1.2.1'||!!lessons38[topic];
  const chapter=data.find(r=>r[0]===topic);
  byId('title34').textContent=chapter?.[3]||'Výuka';
  byId('tabs32').innerHTML=['Výuka','Správa tříd','Historie','Nastavení','Téma třídy'].map((t,i)=>btn(t,'tab32('+i+')',view32===i?'go':'')).join('');
@@ -1831,15 +1884,15 @@ function render32(rows,out){
  if(view32===4){render34(out,rec,chapter);return}
  if(!rows.length){out.innerHTML='<p>'+(registry33.find(c=>c.p===classPrefix)?.off?'Třída je v archivu. Obnovit ji můžeš ve Správě tříd.':preview31?'Tato třída není v náhledu CSV. Vyber třídu ze seznamu v náhledu.':'Zatím bez profilů. Ve Správě tříd přidej žáka nebo načti CSV. Zkratka pro import je '+classPrefix+'01.')+'</p>';return}
  if(admin){
-  out.innerHTML=table32(['Žák','Profil','Kód platí do',ratio?'Výsledky Poměru':'Téma','Správa'],rows.map(r=>'<tr><th>'+display308(r.profil)+'</th><td>'+r.profil+'</td><td>'+until32(r.platnost)+'</td><td>'+(!ratio?topic:extended32&&r.cas?btn('Začít znovu',"start32('"+r.profil+"')"):'–')+'</td><td>'+(!preview31&&visible308&&classPrefix!=='TEST-'?btn('Opravit jméno',"edit33('jmeno','"+r.profil+"')")+btn('Archivovat',"edit33('archiv','"+r.profil+"')"):'–')+'</td></tr>').join(''));
+  out.innerHTML=table32(['Žák','Profil','Kód platí do',ratio?'Výsledky':'Téma','Správa'],rows.map(r=>'<tr><th>'+display308(r.profil)+'</th><td>'+r.profil+'</td><td>'+until32(r.platnost)+'</td><td>'+(!ratio?topic:extended32&&r.cas?btn('Začít znovu',"start32('"+r.profil+"')"):'–')+'</td><td>'+(!preview31&&visible308&&classPrefix!=='TEST-'?btn('Opravit jméno',"edit33('jmeno','"+r.profil+"')")+btn('Archivovat',"edit33('archiv','"+r.profil+"')"):'–')+'</td></tr>').join(''));
   return;
  }
  if(!ratio&&view32!==2){
   if(view32===3){
-   out.innerHTML='<section class=box32><h2>Nastavení výuky</h2><p>Nová hodina s přesunem výsledků je dostupná u Poměru.</p>'+btn('Změnit téma','tab32(4)')+'<p><label><input type=checkbox '+(auto32?'checked':'')+' onchange="auto32=this.checked"> Obnovovat po 12 sekundách</label></p></section>';return
+   out.innerHTML='<section class=box32><h2>Nastavení výuky</h2><p>Novou hodinu lze zahájit u témat s aktivitou Objevuj.</p>'+btn('Změnit téma','tab32(4)')+'<p><label><input type=checkbox '+(auto32?'checked':'')+' onchange="auto32=this.checked"> Obnovovat po 12 sekundách</label></p></section>';return
   }
   const times=rec.prichody||{},n=rows.filter(r=>times[r.profil]).length;
-  out.innerHTML='<section class=box32><strong>'+topic+' · '+esc31(chapter?.[2]||'')+' · s. '+esc31(chapter?.[4]||'')+'</strong><h2>Přihlášeno k tématu · '+n+' z '+rows.length+'</h2><p>Poslední přihlášení od zadání tématu. Splnění úloh se zatím neukládá.</p>'+btn('Změnit téma','tab32(4)')+'</section>'+table32(['Žák','Poslední přihlášení k tématu'],rows.map(r=>'<tr><th>'+display308(r.profil)+'</th><td>'+(times[r.profil]?local32(times[r.profil],true):'Zatím bez přihlášení')+'</td></tr>').join(''));return
+  out.innerHTML='<section class=box32><strong>'+topic+' · '+esc31(chapter?.[2]||'')+' · s. '+esc31(chapter?.[4]||'')+'</strong><h2>Přihlášeno k tématu · '+n+' z '+rows.length+'</h2><p>Poslední přihlášení od zadání tématu. Splnění úloh se zatím neukládá.</p>'+btn('Změnit téma','tab32(4)')+'</section>'+table32(['Žák','Poslední přihlášení k tématu'],rows.map(r=>'<tr class="'+(times[r.profil]?'in38':'')+'"><th>'+display308(r.profil)+'</th><td>'+(times[r.profil]?time38(times[r.profil]):'Zatím bez přihlášení')+'</td></tr>').join(''));return
  }
  if(view32===3){
   out.innerHTML='<section class=box32><h2>'+classes32[classPrefix]+' · Nová hodina</h2>'+fallback+'<p>Dosavadní práci přesuneš do historie. Vybraní žáci se pak znovu přihlásí původním kódem a začnou od nuly. Pro jednoho žáka použij Správu tříd.</p>'+(extended32?btn('Zahájit novou hodinu pro '+classes32[classPrefix],"start32('"+classPrefix+"')",'gold'):'')+'<h2>Zobrazení</h2><label><input type=checkbox '+(auto32?'checked':'')+' onchange="auto32=this.checked"> Obnovovat po 12 sekundách</label></section>';return;
@@ -1847,7 +1900,7 @@ function render32(rows,out){
  if(view32===2){
   if(!extended32){out.innerHTML=fallback;return}
   if(!rows.some(r=>r.profil===history32))history32=(rows.find(r=>r.cas)||rows[0]).profil;
-  out.innerHTML='<section class=box32><h2>Historie · Poměr</h2><label>Žák <select onchange="history32=this.value;showClass(lastRoster)">'+rows.map(r=>'<option value="'+r.profil+'" '+(history32===r.profil?'selected':'')+'>'+display308(r.profil)+'</option>').join('')+'</select></label><p>Posledních 500 akcí. Konkrétní čísla se ukládají od verze 3.2.</p><div id=history32>Načítám…</div></section>';
+  out.innerHTML='<section class=box32><h2>Historie · '+(ratio?esc31(chapter?.[3]||'Poměr'):'Poměr')+'</h2><label>Žák <select onchange="history32=this.value;showClass(lastRoster)">'+rows.map(r=>'<option value="'+r.profil+'" '+(history32===r.profil?'selected':'')+'>'+display308(r.profil)+'</option>').join('')+'</select></label><p>Posledních 500 akcí. Konkrétní čísla se ukládají od verze 3.2.</p><div id=history32>Načítám…</div></section>';
   fetchHist32(histSeq32);return;
  }
  const asks=rows.filter(r=>r.pomoc).sort((a,b)=>Date.parse(a.od)-Date.parse(b.od));
@@ -1855,33 +1908,33 @@ function render32(rows,out){
  const counts=[0,1,2,3,4,5].map(i=>rows.filter(r=>i===0||state32(r)===i).length);
  const filters=status32.map((t,i)=>'<button class="state32 s'+i+'" aria-pressed="'+(i===filter32)+'" onclick="filter32='+i+';showClass(lastRoster)"><strong>'+counts[i]+'</strong>'+t+'</button>').join('');
  const body=rows.filter(r=>!filter32||filter32===state32(r)).sort((a,b)=>Number(!!b.pomoc)-Number(!!a.pomoc)).map(r=>{
-  const st=state32(r);
-  return '<tr><th>'+display308(r.profil)+'</th><td><span class="badge32 s'+st+'">'+status32[st]+'</span></td><td>'+stage32(r.krok)+'</td><td>'+Number(r.hotovo)+'/6</td><td>'+Number(r.pokusy)+'</td><td>'+Number(r.chyby)+'</td><td>'+Number(r.rady)+'</td><td>'+(r.finale?Number(r.uspech)+' z '+Number(r.finale)+' správně':'–')+'</td><td>'+local32(r.cas)+'</td></tr>';
+  const st=state32(r),arrival=rec?.prichody?.[r.profil];
+  return '<tr class="'+(arrival?'in38':'')+'"><th>'+display308(r.profil)+'</th><td><span class="badge32 s'+st+'">'+status32[st]+'</span></td><td>'+stage32(r.krok)+'</td><td>'+Number(r.hotovo)+'/6</td><td>'+Number(r.pokusy)+'</td><td>'+Number(r.chyby)+'</td><td>'+Number(r.rady)+'</td><td>'+(r.finale?Number(r.uspech)+' z '+Number(r.finale)+' správně':'–')+'</td><td>'+local32(r.cas)+'</td><td>'+time38(arrival)+'</td></tr>';
  }).join('');
- out.innerHTML='<section class=wide32>'+fallback+'<div class=totals32>'+filters+'</div>'+queue+(body?table32(['Žák','Stav','Poslední krok','Hotovo','Pokusy','Chyby','Nápovědy','Samostatně','Čas'],body):'<p>Tomuto filtru nikdo neodpovídá.</p>')+'<small>Splněno má '+rows.filter(r=>r.hotovo===6&&r.uspech).length+' z '+rows.length+' včetně těch, kdo procvičují navíc. Čas označuje poslední akci. Žádost o pomoc se nepočítá jako chyba.</small></section>';
+ out.innerHTML='<section class=wide32>'+fallback+'<p><b>Přihlášeno k tématu · '+rows.filter(r=>rec?.prichody?.[r.profil]).length+' z '+rows.length+'</b> · Zelený pruh označuje přihlášení od zadání tématu.</p>'+'<div class=totals32>'+filters+'</div>'+queue+(body?table32(['Žák','Stav','Poslední krok','Hotovo','Pokusy','Chyby','Nápovědy','Samostatně','Čas','Poslední přihlášení'],body):'<p>Tomuto filtru nikdo neodpovídá.</p>')+'<small>Splněno má '+rows.filter(r=>r.hotovo===6&&r.uspech).length+' z '+rows.length+' včetně těch, kdo procvičují navíc. Čas označuje poslední akci. Žádost o pomoc se nepočítá jako chyba.</small></section>';
 }
 let auto32=true;
 async function fetchHist32(seq){
  const area=byId('history32');
  try{
-  const data=await rpc30('historie',{p_profil:history32},account.token);
+  const data=await rpc30(lessons38[tema38()]?'historie38':'historie',{p_profil:history32,...(lessons38[tema38()]?{p_tema:tema38()}:{})},account.token);
   if(!account?.teacher||seq!==histSeq32)return;
-  area.innerHTML=data.length?table32(['Archivováno','Datum a čas','Krok','Akce','Zadaná čísla'],data.map(v=>'<tr><td>'+(v.archiv32?local32(v.archiv32,true)+' '+local32(v.archiv32):'Aktuální')+'</td><td>'+local32(v.cas,true)+' '+local32(v.cas)+'</td><td>'+stage32(v.krok)+'</td><td>'+(v.udalost==='start'?'Vstup do kroku':v.udalost==='napoveda'?'Nápověda':v.spravne?'Správně':'Chyba')+'</td><td>'+(v.cisla32?.map(Number).join(' · ')||'–')+'</td></tr>').join('')):'Zatím bez záznamů.';
+  area.innerHTML=data.length?table32(['Archivováno','Datum a čas','Krok','Akce','Odpověď'],data.map(v=>'<tr><td>'+(v.archiv32?local32(v.archiv32,true)+' '+local32(v.archiv32):'Aktuální')+'</td><td>'+local32(v.cas,true)+' '+local32(v.cas)+'</td><td>'+stage32(v.krok)+(lessons38[tema38()]&&v.krok===7&&v.udalost==='odpoved'?(v.varianta===2?' B':' A'):'')+'</td><td>'+(v.udalost==='start'?'Vstup do kroku':v.udalost==='napoveda'?'Nápověda':v.spravne?'Správně':'Chyba')+'</td><td>'+explain38(v)+'</td></tr>').join('')):'Zatím bez záznamů.';
  }catch{area.textContent='Historii nelze načíst. Zkus Obnovit.'}
 }
 async function resolve32(id,when){
  const row=lastRoster.find(r=>r.profil===id&&Date.parse(r.od)===when);
  if(!row)return;
- try{await rpc30('vyreseno',{p_profil:id,p_od:row.od},account.token);await refresh30()}catch{alert('Vyřízení se nepodařilo potvrdit. Obnov přehled.')}
+ try{await rpc30(lessons38[tema38()]?'vyreseno38':'vyreseno',{p_profil:id,p_od:row.od,...(lessons38[tema38()]?{p_tema:tema38()}:{})},account.token);await refresh30()}catch{alert('Vyřízení se nepodařilo potvrdit. Obnov přehled.')}
 }
 async function start32(id){
  const label=classes32[id]||((visible308&&labels308.get(id))||id);
  if(!confirm(label+' — přesunout výsledky do historie a začít od nuly? Přihlášení vybraných žáků skončí a otevřené žádosti se uzavřou. Kódy zůstanou platné.'))return;
- try{const n=await rpc30('nova',{p_vyber:id},account.token);if(!n)throw Error();tab32(0);await refresh30()}
+ try{const n=await rpc30(lessons38[tema38()]?'nova38':'nova',{p_vyber:id,...(lessons38[tema38()]?{p_tema:tema38()}:{})},account.token);if(!n)throw Error();tab32(0);await refresh30()}
  catch{alert('Změna nebyla potvrzena. Nejdřív obnov přehled.')}
 }
 
-// 3.4 • Přiřazení kapitoly je společné pro celou třídu.
+// 3.8 • Přiřazení kapitoly je společné pro celou třídu.
 const label34=r=>r[0]+' · '+(r[3]||'Poměr');
 function render34(out,rec,current){
  if(!rec||rec.off||!current||data.length<2){
@@ -1891,17 +1944,17 @@ function render34(out,rec,current){
  for(const r of data){
   const next=r[1]+'. díl · '+r[2];
   if(next!==group){opts+=(group?'</optgroup>':'')+'<optgroup label="'+esc31(next).replaceAll('"','&quot;')+'">';group=next}
-  opts+='<option value="'+r[0]+'" '+(r===current?'selected':'')+'>'+esc31(label34(r))+'</option>'
+  opts+='<option value="'+r[0]+'" '+(r===current?'selected':'')+'>'+(lessons38[r[0]]||r[0]==='1.2.1'?'● ':'')+esc31(label34(r))+'</option>'
  }
  const quick=['1.2.1','2.1.5','2.2.1','2.2.3','4.1.1'].map(id=>data.find(r=>r[0]===id)).filter(Boolean);
- out.innerHTML='<section class="box32 topic34"><small>AKTUÁLNÍ ZADÁNÍ · '+rec.n+'</small><h2>'+esc31(label34(current))+'</h2><p>Nové téma se otevře při dalším přihlášení žáka. Kódy a výsledky zůstávají platné.</p><div class="row quick34">'+quick.map(r=>btn(r[0]==='4.1.1'?'Stereometrie · úvod':esc31(r[3]),"pick34('"+r[0]+"')")).join('')+'</div><label>Všechny kapitoly<select id=choice34 onchange="pick34(this.value)">'+opts+'</optgroup></select></label><div id=detail34></div><div class=row><button class=go id=apply34 onclick="apply34()">Přiřadit téma třídě '+rec.n+'</button><span id=msg34 role=status></span></div></section>';
+ out.innerHTML='<section class="box32 topic34"><small>AKTUÁLNÍ ZADÁNÍ · '+rec.n+'</small><h2>'+esc31(label34(current))+'</h2><p>Nové téma se otevře při dalším přihlášení žáka. Kódy a výsledky zůstávají platné.</p><div class="row quick34">'+quick.map(r=>btn(r[0]==='4.1.1'?'Stereometrie · úvod':esc31(r[3]),"pick34('"+r[0]+"')")).join('')+'</div><label>Všechny kapitoly · ● označuje aktivitu Objevuj<select id=choice34 onchange="pick34(this.value)">'+opts+'</optgroup></select></label><div id=detail34></div><div class=row><button class=go id=apply34 onclick="apply34()">Přiřadit téma třídě '+rec.n+'</button><span id=msg34 role=status></span></div></section>';
  pick34(current[0]);
 }
 function pick34(id){
  const r=data.find(x=>x[0]===id),rec=registry33.find(a=>a.p===classPrefix);
  if(!r||!rec)return;
  byId('choice34').value=id;
- byId('detail34').innerHTML='<b>'+esc31(r[2])+' · s. '+esc31(r[4])+'</b><p>'+esc31(r[7])+'</p><small>'+(id==='1.2.1'?'Objevuj · ukládá se postup, pokusy, chyby a nápovědy.':'Výklad · učitel uvidí přihlášení k tématu. Výsledky cvičení se neukládají.')+'</small>';
+ byId('detail34').innerHTML='<b>'+esc31(r[2])+' · s. '+esc31(r[4])+'</b><p>'+esc31(r[7])+'</p><small>'+((id==='1.2.1'||lessons38[id])?'Objevuj · ukládá se postup, pokusy, chyby a nápovědy.':'Výklad · učitel uvidí přihlášení k tématu. Výsledky cvičení se neukládají.')+'</small>';
  byId('msg34').textContent=id===rec.tema?'Toto téma už je přiřazené.':'';
  byId('apply34').disabled=id===rec.tema||saving34;
 }
@@ -1917,9 +1970,1537 @@ async function apply34(){
   if(result!==id)throw Error();
   if(owner!==account)return;
   rec.tema=id;rec.prichody={};
-  if(classPrefix===rec.p&&view32===4){tab32(0);byId('notice30').textContent='Uloženo · '+rec.n+' · '+label34(r)}
+  if(classPrefix===rec.p&&view32===4){view32=0;filter32=0;history32='';byId('results30').innerHTML='Načítám nové téma…';await refresh30();byId('notice30').textContent='Uloženo · '+rec.n+' · '+label34(r)}
  }catch{if(owner===account)byId('notice30').textContent='Uložení nebylo potvrzeno. Klikni na Obnovit a ověř téma.'}
  finally{saving34=false;if(owner===account&&view32===4)showClass(lastRoster)}
+}
+
+;
+const lessons38={
+ "2.1.5": [
+  {
+   "title": "Porovnej",
+   "q": "Které znaménko patří mezi −5 a −2? Posuň bod nejprve na −5, pak na −2.",
+   "field": "?＜;＝;＞",
+   "ans": [
+    1
+   ],
+   "hint": "Na ose roste hodnota doprava. Najdi číslo ležící víc vlevo.",
+   "why": "−5 leží vlevo od −2, proto −5 \u003c −2."
+  },
+  {
+   "title": "Dosaď",
+   "q": "Zkus dosazovat do 2x + 1 \u003c 7. Jaké je největší celé číslo x, které vyhoví?",
+   "field": "Největší celé x",
+   "ans": [
+    2
+   ],
+   "hint": "Vyzkoušej x = 3. Je rovnost také řešením ostré nerovnosti?",
+   "why": "Pro x = 2 dostaneš 5 \u003c 7. Pro x = 3 už vyjde 7 \u003c 7, což neplatí."
+  },
+  {
+   "title": "Označ na ose",
+   "q": "Znázorni x ≥ −2. Nastav hranici, směr a typ krajního bodu.",
+   "field": "Hranice;Směr;Krajní bod",
+   "ans": [
+    -2,
+    1,
+    1
+   ],
+   "hint": "Zkus dosadit −2 a nulu. Plný bod znamená, že hranice patří do řešení.",
+   "why": "−2 patří do řešení a vyhovují i větší čísla. Paprsek míří doprava."
+  },
+  {
+   "title": "Uprav",
+   "q": "Vyřeš x + 4 ≤ 6. Co získáš po odečtení čtyř od obou stran?",
+   "field": "?x ≥ 2;x ≤ 10;x ≤ 2",
+   "ans": [
+    3
+   ],
+   "hint": "Odečti 4 i vpravo. Sleduj, zda se pořadí bodů změní.",
+   "why": "6 − 4 = 2. Posun obou bodů vlevo zachovává jejich pořadí."
+  },
+  {
+   "title": "Obrať směr",
+   "q": "Porovnej 2 a 5. Vynásob obě čísla −1. Jak pak vyřešíš −2x \u003c 6?",
+   "field": "?x \u003c −3;x > −3;x > 3",
+   "ans": [
+    2
+   ],
+   "hint": "Po vynásobení −1 leží −2 vpravo od −5. Při dělení záporným číslem se pořadí také obrátí.",
+   "why": "Dělením −2 vznikne x > −3. Nula tuto podmínku i původní nerovnici splňuje."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Spolužák napsal −3x ≥ 6, tedy x ≥ −2. Které číslo splňuje jeho výsledek, ale ne původní nerovnici?",
+   "field": "?−3;−2;0",
+   "ans": [
+    3
+   ],
+   "hint": "Hledej číslo vpravo od −2. Dosaď je do původního zadání.",
+   "why": "Pro nulu neplatí 0 ≥ 6. Po dělení −3 má být x ≤ −2."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Vyřeš −4x + 3 \u003c 15. Zvol množinu všech řešení ve tvaru nerovnice a do sešitu napiš zkoušku.",
+   "field": "?x \u003c −3;x > −3;x ≥ −3;x > 3",
+   "ans": [
+    2
+   ],
+   "hint": "",
+   "why": "Po odečtení 3 vyjde −4x \u003c 12. Dělením −4 získáš x > −3."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Vyřeš 5 − 3x ≥ −7. Vyber nerovnici popisující všechna řešení.",
+   "field": "?x ≤ 4;x ≥ 4;x \u003c 4;x ≤ −4",
+   "ans": [
+    1
+   ],
+   "hint": "",
+   "why": "Po odečtení 5 dostaneš −3x ≥ −12. Dělením −3 vyjde x ≤ 4."
+  }
+ ],
+ "2.2.1": [
+  {
+   "title": "Hledej dvojici",
+   "q": "Najdi dvě čísla. Platí x + y = 10 a x − y = 2. Pohybuj bodem, dokud obě podmínky neplatí současně.",
+   "field": "x;y",
+   "ans": [
+    6,
+    4
+   ],
+   "hint": "Začni dvojicí 5 a 5. Jedno číslo zvětši o 1 a druhé zmenši o 1.",
+   "why": "6 + 4 = 10 a zároveň 6 − 4 = 2."
+  },
+  {
+   "title": "Dosaď",
+   "q": "Platí y = x + 1 a x + y = 9. Dosaď za y výraz x + 1 a dopočítej dvojici.",
+   "field": "x;y",
+   "ans": [
+    4,
+    5
+   ],
+   "hint": "V rovnici x + (x + 1) = 9 nejprve odečti 1. Kolik je 2x?",
+   "why": "2x = 8, tedy x = 4. Pak y = 4 + 1 = 5."
+  },
+  {
+   "title": "Sečti",
+   "q": "Sečti 2x + y = 11 a x − y = 1. Která neznámá zmizí? Urči obě hodnoty.",
+   "field": "x;y",
+   "ans": [
+    4,
+    3
+   ],
+   "hint": "Členy +y a −y se vyruší. Sečti také pravé strany.",
+   "why": "3x = 12. Z x − y = 1 pak plyne 4 − y = 1."
+  },
+  {
+   "title": "Průsečík",
+   "q": "Nastav v grafu y = 8 − x a y = x + 2. Jaké souřadnice má průsečík?",
+   "field": "x;y",
+   "ans": [
+    3,
+    5
+   ],
+   "hint": "V průsečíku mají obě přímky stejnou hodnotu y. Zkus 8 − x = x + 2.",
+   "why": "8 − 3 = 5 a 3 + 2 = 5. Společný bod je [3, 5]."
+  },
+  {
+   "title": "Ověř",
+   "q": "Dosadíš x = 3, y = 2 do x + y = 5 a 2x + y = 9. Co platí?",
+   "field": "?Obě rovnice;Pouze první;Pouze druhá;Ani jedna",
+   "ans": [
+    2
+   ],
+   "hint": "Spočítej zvlášť 3 + 2 a 2 · 3 + 2.",
+   "why": "První rovnice sedí, ve druhé je 8 místo 9. Dvojice není řešením soustavy."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Z rovnice x − y = 3 žák vyjádřil y = 3 − x. Který zápis je správně?",
+   "field": "?y = x − 3;y = 3 + x;y = 3 − x",
+   "ans": [
+    1
+   ],
+   "hint": "Přičti y na obou stranách a pak odečti 3.",
+   "why": "x = 3 + y, tedy y = x − 3. Vyzkoušej třeba x = 5."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Vyřeš 2x + y = 14 a x − y = 1. Ověř obě rovnice.",
+   "field": "x;y",
+   "ans": [
+    5,
+    4
+   ],
+   "hint": "",
+   "why": "Součet rovnic dává 3x = 15. Z druhé rovnice vyjde y = 4."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Vyřeš x + 2y = 13 a x − y = 4. Obě hodnoty ověř.",
+   "field": "x;y",
+   "ans": [
+    7,
+    3
+   ],
+   "hint": "",
+   "why": "Odečtením druhé rovnice od první vyjde 3y = 9. Pak x = 7."
+  }
+ ],
+ "2.2.3": [
+  {
+   "title": "Sestav nákup",
+   "q": "V zahradnictví koupíš 10 sazenic. Levnější stojí 20 Kč a dražší 35 Kč. Kolik zaplatíš za 8 levnějších a 2 dražší?",
+   "field": "Cena v Kč",
+   "ans": [
+    230
+   ],
+   "hint": "Každý druh spočítej zvlášť. Až pak sečti ceny.",
+   "why": "8 · 20 + 2 · 35 = 160 + 70 = 230 Kč."
+  },
+  {
+   "title": "Označ počty",
+   "q": "Počet levnějších sazenic označ x, dražších y. Jak zapíšeš celkový počet 10 kusů?",
+   "field": "?20x + 35y = 10;x + y = 10;x − y = 10",
+   "ans": [
+    2
+   ],
+   "hint": "Počítej kusy. Ceny zatím odlož stranou.",
+   "why": "Oba druhy dohromady dávají deset sazenic."
+  },
+  {
+   "title": "Zapiš cenu",
+   "q": "Na účtence je 260 Kč. Levnější sazenice stojí 20 Kč a dražší 35 Kč. Která rovnice vyjadřuje cenu?",
+   "field": "?35x + 20y = 260;x + y = 260;20x + 35y = 260",
+   "ans": [
+    3
+   ],
+   "hint": "K proměnné x patří cena levnější sazenice.",
+   "why": "Za levnější dáš 20x Kč a za dražší 35y Kč."
+  },
+  {
+   "title": "Vyřeš",
+   "q": "Rozděl 10 sazenic tak, aby celková cena byla 260 Kč. Začni všemi levnými a postupně je nahrazuj dražšími.",
+   "field": "Levnější (ks);Dražší (ks)",
+   "ans": [
+    6,
+    4
+   ],
+   "hint": "Všechny levné by stály 200 Kč. Každá výměna přidá 15 Kč.",
+   "why": "Rozdíl 60 Kč odpovídá čtyřem výměnám. Zbývá šest levnějších."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Kolega objednal 4 levnější a 6 dražších sazenic. O kolik Kč překročil rozpočet 260 Kč?",
+   "field": "Rozdíl v Kč",
+   "ans": [
+    30
+   ],
+   "hint": "Zkontroluj cenu, i když počet kusů souhlasí. Odečti rozpočet.",
+   "why": "4 · 20 + 6 · 35 = 290 Kč. Počet sedí, ale nákup je o 30 Kč dražší."
+  },
+  {
+   "title": "Na farmě",
+   "q": "Na farmě je 12 slepic a králíků dohromady. Mají 32 nohou. Kolik je kterých?",
+   "field": "Slepice;Králíci",
+   "ans": [
+    8,
+    4
+   ],
+   "hint": "Kdyby to byly jen slepice, měly by 24 nohou. Každý králík přidá dvě navíc.",
+   "why": "8 · 2 + 4 · 4 = 32 nohou a 8 + 4 = 12 zvířat."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Ve skleníku je 18 sadbovačů po 6 nebo 10 rostlinách. Celkem je v nich 140 rostlin. Kolik sadbovačů je od každého typu?",
+   "field": "Po 6;Po 10",
+   "ans": [
+    10,
+    8
+   ],
+   "hint": "",
+   "why": "10 + 8 = 18 a 10 · 6 + 8 · 10 = 140."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Do skladu přivezli 15 pytlů osiva po 5 nebo 8 kg. Celkem váží 99 kg. Kolik je kterých?",
+   "field": "Po 5 kg;Po 8 kg",
+   "ans": [
+    7,
+    8
+   ],
+   "hint": "",
+   "why": "7 + 8 = 15 a 7 · 5 + 8 · 8 = 99 kg."
+  }
+ ],
+ "4.1.1": [
+  {
+   "title": "Vrcholy",
+   "q": "Otoč krabici a zvýrazni vrcholy. Kolik jich má kvádr?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Nezapomeň na roh na odvrácené straně.",
+   "why": "Čtyři dole a čtyři nahoře."
+  },
+  {
+   "title": "Hrany",
+   "q": "Kolik hran bys musel přelepit páskou, kdybys každou lepil právě jednou?",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "Počítej zvlášť oba rámečky a jejich spojnice.",
+   "why": "Čtyři dolní, čtyři horní a čtyři spojující hrany."
+  },
+  {
+   "title": "Stěny",
+   "q": "Rozlož krabici na síť. Kolik obdélníků včetně víka vidíš?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Spočítej dno, víko a boky.",
+   "why": "Síť má tři dvojice protějších stěn."
+  },
+  {
+   "title": "Výška",
+   "q": "Kvádr stojí na podstavě 4 × 3 dm. Kolmá vzdálenost podstav je 2 dm. Jaká je výška v dm?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Hledej směr kolmý ke dnu.",
+   "why": "Výška měří kolmou vzdálenost podstav."
+  },
+  {
+   "title": "Vrstvy",
+   "q": "Dno má rozměry 4 × 3 dm. Kolik krychliček s hranou 1 dm pokryje jednu vrstvu?",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "Zobraz jednu vrstvu a počítej řady.",
+   "why": "Čtyři sloupce po třech krychličkách dávají 12."
+  },
+  {
+   "title": "Rozliš",
+   "q": "Chceš obalit uzavřenou krabici papírem. Jakou veličinu potřebuješ?",
+   "field": "?Objem v dm³;Povrch v dm²;Délku v dm",
+   "ans": [
+    2
+   ],
+   "hint": "Představ si rozloženou síť.",
+   "why": "Papír pokrývá stěny, tedy měříš plochu."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Nádoba má uvnitř 5 × 3 × 2 dm. Kolik litrů pojme?",
+   "field": "Výsledek",
+   "ans": [
+    30
+   ],
+   "hint": "",
+   "why": "Dvě vrstvy po 15 dm³ dávají 30 litrů."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Truhlík má uvnitř 6 × 2 × 3 dm. Kolik litrů zeminy ho zaplní po okraj?",
+   "field": "Výsledek",
+   "ans": [
+    36
+   ],
+   "hint": "",
+   "why": "6 · 2 · 3 = 36 dm³, tedy 36 litrů."
+  }
+ ],
+ "4.1.2": [
+  {
+   "title": "Stěna",
+   "q": "Hrana krychle měří 3 cm. Jaký obsah v cm² má jedna stěna?",
+   "field": "Výsledek",
+   "ans": [
+    9
+   ],
+   "hint": "Stěna je čtverec.",
+   "why": "3 · 3 = 9 cm²."
+  },
+  {
+   "title": "Síť",
+   "q": "Kolik stejných čtverců má síť uzavřené krychle?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Rozlož těleso do roviny.",
+   "why": "Tři páry protějších stěn dávají šest."
+  },
+  {
+   "title": "Povrch",
+   "q": "Jaký povrch v cm² má krychle s hranou 3 cm?",
+   "field": "Výsledek",
+   "ans": [
+    54
+   ],
+   "hint": "Vynásob obsah jedné stěny počtem stěn.",
+   "why": "6 · 9 = 54 cm²."
+  },
+  {
+   "title": "Objem",
+   "q": "Kolik jednotkových krychliček vyplní krychli 3 × 3 × 3?",
+   "field": "Výsledek",
+   "ans": [
+    27
+   ],
+   "hint": "Zvyšuj počet vrstev.",
+   "why": "Tři vrstvy po devíti dávají 27."
+  },
+  {
+   "title": "Zvětšení",
+   "q": "Kolikrát se zvětší objem při zdvojnásobení hrany?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Porovnej hrany 1 a 2.",
+   "why": "Každý ze tří rozměrů se zdvojnásobí. 2³ = 8."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Žák tvrdí, že na krychli bez víka s hranou 2 dm potřebuje 24 dm² plechu. Kolik dm² skutečně potřebuje bez přesahů?",
+   "field": "Výsledek",
+   "ans": [
+    20
+   ],
+   "hint": "Odstraň jednu stěnu.",
+   "why": "Bez víka zbývá pět stěn po 4 dm²."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Uzavřená krychle má hranu 4 dm. Urči povrch a objem.",
+   "field": "S (dm²);V (dm³)",
+   "ans": [
+    96,
+    64
+   ],
+   "hint": "",
+   "why": "6 · 16 = 96 dm² a 4³ = 64 dm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Uzavřená krychle má hranu 5 cm. Urči povrch a objem.",
+   "field": "S (cm²);V (cm³)",
+   "ans": [
+    150,
+    125
+   ],
+   "hint": "",
+   "why": "6 · 25 = 150 cm² a 5³ = 125 cm³."
+  }
+ ],
+ "4.1.3": [
+  {
+   "title": "Dno",
+   "q": "Krabice má rozměry 4 × 3 × 2 dm. Dno má strany 4 a 3 dm. Urči obsah dna v dm².",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "Obsah obdélníku je součin stran.",
+   "why": "4 · 3 = 12 dm²."
+  },
+  {
+   "title": "Boky",
+   "q": "Kolik dm² mají dohromady dvě stěny 4 × 2 dm?",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "Spočítej jednu stěnu a zdvojnásob ji.",
+   "why": "2 · 4 · 2 = 16 dm²."
+  },
+  {
+   "title": "Plášť",
+   "q": "Kolik dm² mají všechny čtyři boky téže krabice vysoké 2 dm se dnem 4 × 3 dm?",
+   "field": "Výsledek",
+   "ans": [
+    28
+   ],
+   "hint": "Přičti dva boky 3 × 2.",
+   "why": "Obvod dna 14 dm krát výška 2 dm dává 28 dm²."
+  },
+  {
+   "title": "Síť",
+   "q": "Urči celý povrch kvádru 4 × 3 × 2 dm v dm².",
+   "field": "Výsledek",
+   "ans": [
+    52
+   ],
+   "hint": "K plášti připočti dno i víko.",
+   "why": "28 + 2 · 12 = 52 dm²."
+  },
+  {
+   "title": "Naplň",
+   "q": "Kolik litrů pojme nádoba s vnitřními rozměry 4 × 3 × 2 dm?",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "1 dm³ je jeden litr.",
+   "why": "4 · 3 · 2 = 24 litrů."
+  },
+  {
+   "title": "Jednotky",
+   "q": "Do výpočtu v dm patří délka 80 cm. Jaké číslo dosadíš?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Jeden decimetr má 10 cm.",
+   "why": "80 cm = 8 dm."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Uzavřený kvádr měří 5 × 4 × 2 dm. Urči povrch a objem.",
+   "field": "S (dm²);V (dm³)",
+   "ans": [
+    76,
+    40
+   ],
+   "hint": "",
+   "why": "2 · (20 + 10 + 8) = 76. Objem je 20 · 2 = 40."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Kvádr měří 6 × 3 × 2 cm. Urči povrch a objem.",
+   "field": "S (cm²);V (cm³)",
+   "ans": [
+    72,
+    36
+   ],
+   "hint": "",
+   "why": "2 · (18 + 12 + 6) = 72. Objem je 18 · 2 = 36."
+  }
+ ],
+ "4.1.4": [
+  {
+   "title": "Podstavy",
+   "q": "Kolik shodných trojúhelníkových podstav má trojboký hranol?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Prohlédni oba konce hranolu.",
+   "why": "Podstavy jsou dvě, leží v rovnoběžných rovinách."
+  },
+  {
+   "title": "Plášť",
+   "q": "Kolik obdélníků tvoří plášť kolmého trojbokého hranolu?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Spočítej strany podstavy.",
+   "why": "Každá strana trojúhelníku nese jeden bok."
+  },
+  {
+   "title": "Obsah",
+   "q": "Podstava je pravoúhlý trojúhelník s odvěsnami 3 a 4 cm. Urči obsah v cm².",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Trojúhelník je polovina obdélníku.",
+   "why": "3 · 4 / 2 = 6 cm²."
+  },
+  {
+   "title": "Objem",
+   "q": "Podstava má obsah 6 cm², výška hranolu je 5 cm. Urči objem v cm³.",
+   "field": "Výsledek",
+   "ans": [
+    30
+   ],
+   "hint": "Kolik vrstev výšky 1 cm se vejde nad sebe?",
+   "why": "6 · 5 = 30 cm³."
+  },
+  {
+   "title": "Obvod",
+   "q": "Kolmý hranol má podstavu se stranami 3, 4 a 5 cm a výšku 5 cm. Kolik cm² má plášť?",
+   "field": "Výsledek",
+   "ans": [
+    60
+   ],
+   "hint": "Vynásob obvod podstavy výškou.",
+   "why": "(3 + 4 + 5) · 5 = 60 cm²."
+  },
+  {
+   "title": "Povrch",
+   "q": "Plášť má 60 cm², jedna podstava 6 cm². Urči celý povrch v cm².",
+   "field": "Výsledek",
+   "ans": [
+    72
+   ],
+   "hint": "Podstavy jsou dvě.",
+   "why": "60 + 6 + 6 = 72 cm²."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Kolmý hranol má obsah podstavy 12 cm², její obvod 16 cm a výšku 5 cm. Urči povrch a objem.",
+   "field": "S (cm²);V (cm³)",
+   "ans": [
+    104,
+    60
+   ],
+   "hint": "",
+   "why": "2 · 12 + 16 · 5 = 104 a 12 · 5 = 60."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Kolmý hranol má obsah podstavy 20 cm², obvod 18 cm a výšku 3 cm. Urči povrch a objem.",
+   "field": "S (cm²);V (cm³)",
+   "ans": [
+    94,
+    60
+   ],
+   "hint": "",
+   "why": "2 · 20 + 18 · 3 = 94 a 20 · 3 = 60."
+  }
+ ],
+ "4.1.5": [
+  {
+   "title": "Vrchol",
+   "q": "Kolik bočních trojúhelníků se setká ve vrcholu čtyřbokého jehlanu?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Počítej jen boční stěny.",
+   "why": "Ke každé straně podstavy patří jeden trojúhelník."
+  },
+  {
+   "title": "Podstava",
+   "q": "Čtvercová podstava má hranu 6 cm. Urči její obsah v cm².",
+   "field": "Výsledek",
+   "ans": [
+    36
+   ],
+   "hint": "Vynásob stranu sebou.",
+   "why": "6² = 36 cm²."
+  },
+  {
+   "title": "Výška",
+   "q": "Výška jehlanu je 4 cm, výška boční stěny 5 cm. Kterou délku v cm použiješ pro objem?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Hledej kolmici k podstavě.",
+   "why": "Do objemu vstupuje kolmá výška tělesa."
+  },
+  {
+   "title": "Objem",
+   "q": "Hranol se stejnou podstavou i výškou má 144 cm³. Kolik cm³ má jehlan?",
+   "field": "Výsledek",
+   "ans": [
+    48
+   ],
+   "hint": "Jehlan zabírá třetinu objemu hranolu.",
+   "why": "144 / 3 = 48 cm³."
+  },
+  {
+   "title": "Plášť",
+   "q": "Čtyři boční trojúhelníky mají každý základnu 6 cm a výšku 5 cm. Urči plášť v cm².",
+   "field": "Výsledek",
+   "ans": [
+    60
+   ],
+   "hint": "Začni jedním trojúhelníkem.",
+   "why": "4 · 6 · 5 / 2 = 60 cm²."
+  },
+  {
+   "title": "Povrch",
+   "q": "Podstava má 36 cm² a plášť 60 cm². Jaký je povrch v cm²?",
+   "field": "Výsledek",
+   "ans": [
+    96
+   ],
+   "hint": "Sečti všechny vnější plochy.",
+   "why": "Podstava je jediná. 36 + 60 = 96 cm²."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Jehlan má čtvercovou podstavu s hranou 8 cm a kolmou výšku 9 cm. Urči objem v cm³.",
+   "field": "Výsledek",
+   "ans": [
+    192
+   ],
+   "hint": "",
+   "why": "8² · 9 / 3 = 192 cm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Jehlan má čtvercovou podstavu s hranou 5 cm a výšku 12 cm. Urči objem v cm³.",
+   "field": "Výsledek",
+   "ans": [
+    100
+   ],
+   "hint": "",
+   "why": "25 · 12 / 3 = 100 cm³."
+  }
+ ],
+ "4.1.6": [
+  {
+   "title": "Řez",
+   "q": "Pravidelný čtyřboký jehlan seřízneme rovnoběžně s podstavou. Jaký tvar má boční stěna zbytku?",
+   "field": "?Trojúhelník;Lichoběžník;Kruh",
+   "ans": [
+    2
+   ],
+   "hint": "Najdi dvě rovnoběžné strany.",
+   "why": "Z trojúhelníku odřízneš jeho špičku."
+  },
+  {
+   "title": "Podstavy",
+   "q": "Čtvercové podstavy mají hrany 6 a 3 cm. Urči jejich obsahy.",
+   "field": "Větší (cm²);Menší (cm²)",
+   "ans": [
+    36,
+    9
+   ],
+   "hint": "Každou hranu umocni na druhou.",
+   "why": "6² = 36 a 3² = 9."
+  },
+  {
+   "title": "Výška",
+   "q": "Výška původního jehlanu je 10 cm. Oddělená špička je vysoká 5 cm. Jak vysoký je zbytek v cm?",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Výšky leží na jedné přímce.",
+   "why": "10 − 5 = 5 cm."
+  },
+  {
+   "title": "Celý jehlan",
+   "q": "Původní jehlan má podstavu 36 cm² a výšku 10 cm. Urči objem v cm³.",
+   "field": "Výsledek",
+   "ans": [
+    120
+   ],
+   "hint": "Vzpomeň si na třetinu hranolu.",
+   "why": "36 · 10 / 3 = 120 cm³."
+  },
+  {
+   "title": "Špička",
+   "q": "Malý jehlan má podstavu 9 cm² a výšku 5 cm. Kolik cm³ odebereš?",
+   "field": "Výsledek",
+   "ans": [
+    15
+   ],
+   "hint": "Použij rozměry špičky.",
+   "why": "9 · 5 / 3 = 15 cm³."
+  },
+  {
+   "title": "Odečti",
+   "q": "Celý jehlan má 120 cm³ a špička 15 cm³. Kolik cm³ zbývá?",
+   "field": "Výsledek",
+   "ans": [
+    105
+   ],
+   "hint": "Špičku odeber.",
+   "why": "120 − 15 = 105 cm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Čtvercové podstavy mají hrany 6 a 3 cm. Kolmá výška komolého jehlanu je 6 cm. Použij V = v(a² + ab + b²)/3. Kolik cm³ má těleso?",
+   "field": "Výsledek",
+   "ans": [
+    126
+   ],
+   "hint": "",
+   "why": "6 · (36 + 18 + 9) / 3 = 126 cm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Čtvercové podstavy mají hrany 8 a 4 cm. Kolmá výška je 3 cm. Použij V = v(a² + ab + b²)/3. Kolik cm³ má těleso?",
+   "field": "Výsledek",
+   "ans": [
+    112
+   ],
+   "hint": "",
+   "why": "3 · (64 + 32 + 16) / 3 = 112 cm³."
+  }
+ ],
+ "4.1.7": [
+  {
+   "title": "Průměr",
+   "q": "Průměr nádoby je 6 dm. Urči poloměr v dm.",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Poloměr sahá od středu k okraji.",
+   "why": "6 / 2 = 3 dm."
+  },
+  {
+   "title": "Dno",
+   "q": "Je-li r = 3 dm, obsah dna je k · π dm². Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    9
+   ],
+   "hint": "Vypočti r².",
+   "why": "πr² = 9π dm²."
+  },
+  {
+   "title": "Rozviň",
+   "q": "Co vznikne rozvinutím pláště kolmého válce podél přímé strany?",
+   "field": "?Kruh;Obdélník;Trojúhelník",
+   "ans": [
+    2
+   ],
+   "hint": "Představ si etiketu na plechovce.",
+   "why": "Jedna strana je obvod kruhu a druhá výška válce."
+  },
+  {
+   "title": "Plášť",
+   "q": "Válec má r = 3 cm a výšku 5 cm. Plášť má k · π cm². Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    30
+   ],
+   "hint": "Vynásob 2r výškou.",
+   "why": "2πrv = 30π cm²."
+  },
+  {
+   "title": "Povrch",
+   "q": "Plášť má 30π cm², dno má 9π cm². Povrch uzavřeného válce je k · π cm². Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    48
+   ],
+   "hint": "Přidej víko i dno.",
+   "why": "30 + 9 + 9 = 48."
+  },
+  {
+   "title": "Objem",
+   "q": "Válec má r = 3 dm a výšku 5 dm. Urči k v objemu k · π litrů.",
+   "field": "Výsledek",
+   "ans": [
+    45
+   ],
+   "hint": "Vynásob obsah podstavy výškou.",
+   "why": "9π · 5 = 45π dm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Průměr válce je 8 cm a výška 6 cm. Kolik je k, jestliže V = k · π cm³?",
+   "field": "Výsledek",
+   "ans": [
+    96
+   ],
+   "hint": "",
+   "why": "Poloměr je 4 cm. 4² · 6 = 96."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Průměr válce je 10 cm a výška 4 cm. Urči k pro V = k · π cm³.",
+   "field": "Výsledek",
+   "ans": [
+    100
+   ],
+   "hint": "",
+   "why": "5² · 4 = 100."
+  }
+ ],
+ "4.1.8": [
+  {
+   "title": "Podstava",
+   "q": "Kolik kruhových podstav má kužel?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "Podívej se na oba konce.",
+   "why": "Vrchol není podstava."
+  },
+  {
+   "title": "Výška",
+   "q": "Kužel má poloměr 3 cm, výšku 4 cm a stranu 5 cm. Kterou délku v cm násobíš obsahem podstavy při výpočtu objemu?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Šikmá strana patří do pláště.",
+   "why": "Kolmá výška má 4 cm."
+  },
+  {
+   "title": "Porovnej",
+   "q": "Válec se stejnou podstavou i výškou má 108 litrů. Kolik litrů má kužel?",
+   "field": "Výsledek",
+   "ans": [
+    36
+   ],
+   "hint": "Kužel má třetinový objem.",
+   "why": "108 / 3 = 36 litrů."
+  },
+  {
+   "title": "Objem",
+   "q": "Při r = 3 cm a v = 4 cm je V = k · π cm³. Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "Po násobení třemi rozměry vyděl třemi.",
+   "why": "3² · 4 / 3 = 12."
+  },
+  {
+   "title": "Plášť",
+   "q": "Plášť má obsah πrs, kde s je strana kužele. Pro r = 3 a s = 5 urči násobek π.",
+   "field": "Výsledek",
+   "ans": [
+    15
+   ],
+   "hint": "Násob poloměr stranou.",
+   "why": "3 · 5 = 15."
+  },
+  {
+   "title": "Povrch",
+   "q": "Sečti plášť 15π cm² a podstavu 9π cm². Kolik je k v S = k · π cm²?",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "Podstavu počítej jednou.",
+   "why": "15 + 9 = 24."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Kužel má průměr 12 cm a výšku 5 cm. Jeho objem je k · π cm³. Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    60
+   ],
+   "hint": "",
+   "why": "6² · 5 / 3 = 60."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Poloměr je 4 cm a výška 9 cm. Urči k v objemu kužele k · π cm³.",
+   "field": "Výsledek",
+   "ans": [
+    48
+   ],
+   "hint": "",
+   "why": "4² · 9 / 3 = 48."
+  }
+ ],
+ "4.1.9": [
+  {
+   "title": "Květináč",
+   "q": "Model květináče má průměry 12 a 6 cm. Urči oba poloměry.",
+   "field": "Větší (cm);Menší (cm)",
+   "ans": [
+    6,
+    3
+   ],
+   "hint": "Poloměr je polovina průměru.",
+   "why": "Každý průměr vydělíš dvěma."
+  },
+  {
+   "title": "Řez",
+   "q": "Jak vznikne komolý kužel?",
+   "field": "?Řezem rovnoběžným s podstavou a odebráním špičky;Řezem přes osu;Spojením dvou koulí",
+   "ans": [
+    1
+   ],
+   "hint": "Sleduj horní a dolní kruh.",
+   "why": "Po oddělení špičky zbývají dvě rovnoběžné kruhové podstavy."
+  },
+  {
+   "title": "Čtverce",
+   "q": "Ve vzorci pro objem se objeví R² + Rr + r². Pro R = 6 a r = 3 spočítej jen R² + r².",
+   "field": "Výsledek",
+   "ans": [
+    45
+   ],
+   "hint": "Umocni každé číslo zvlášť.",
+   "why": "36 + 9 = 45."
+  },
+  {
+   "title": "Součin",
+   "q": "Doplň chybějící člen Rr pro R = 6 a r = 3.",
+   "field": "Výsledek",
+   "ans": [
+    18
+   ],
+   "hint": "Čísla vynásob.",
+   "why": "6 · 3 = 18."
+  },
+  {
+   "title": "Sečti",
+   "q": "Urči R² + Rr + r² pro R = 6 a r = 3.",
+   "field": "Výsledek",
+   "ans": [
+    63
+   ],
+   "hint": "K součtu čtverců přičti součin.",
+   "why": "36 + 18 + 9 = 63."
+  },
+  {
+   "title": "Objem",
+   "q": "Pro výšku 6 cm vyšlo R² + Rr + r² = 63 cm². Urči k pro V = k · π cm³.",
+   "field": "Výsledek",
+   "ans": [
+    126
+   ],
+   "hint": "Vynásob výškou a vyděl třemi.",
+   "why": "6 · 63 / 3 = 126."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Komolý kužel má R = 4, r = 2 a v = 9 v cm. Urči k pro V = k · π cm³.",
+   "field": "Výsledek",
+   "ans": [
+    84
+   ],
+   "hint": "",
+   "why": "(16 + 8 + 4) · 9 / 3 = 84."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Komolý kužel má R = 5, r = 3 a v = 6 v cm. Urči k pro V = k · π cm³.",
+   "field": "Výsledek",
+   "ans": [
+    98
+   ],
+   "hint": "",
+   "why": "(25 + 15 + 9) · 6 / 3 = 98."
+  }
+ ],
+ "4.1.10": [
+  {
+   "title": "Poloměr",
+   "q": "Míč má průměr 12 cm. Jaký má poloměr v cm?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Uvažuj vzdálenost středu od povrchu.",
+   "why": "12 / 2 = 6 cm."
+  },
+  {
+   "title": "Řez",
+   "q": "Jaký je poloměr kruhu vzniklého řezem středem koule o poloměru 6 cm? Zadej cm.",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Zkus posunout rovinu do středu.",
+   "why": "Ve středovém řezu je poloměr stejný jako u koule."
+  },
+  {
+   "title": "Povrch",
+   "q": "Pro r = 3 cm má koule povrch k · π cm². Jaké je k?",
+   "field": "Výsledek",
+   "ans": [
+    36
+   ],
+   "hint": "Použij 4r².",
+   "why": "4 · 3² = 36."
+  },
+  {
+   "title": "Objem",
+   "q": "Pro r = 6 cm má koule objem k · π cm³. Jaké je k?",
+   "field": "Výsledek",
+   "ans": [
+    288
+   ],
+   "hint": "Spočítej 6³ a vynásob čtyřmi třetinami.",
+   "why": "4 · 216 / 3 = 288."
+  },
+  {
+   "title": "Polokoule",
+   "q": "Objem celé koule je 288π cm³. Jaký je násobek π u objemu poloviny?",
+   "field": "Výsledek",
+   "ans": [
+    144
+   ],
+   "hint": "Řez středem dává dvě shodné části.",
+   "why": "288 / 2 = 144."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Žák u plné polokoule s r = 3 cm započítal jen zakřivenou plochu 18π cm². Jaký je násobek π u povrchu včetně rovné podstavy?",
+   "field": "Výsledek",
+   "ans": [
+    27
+   ],
+   "hint": "Přičti obsah kruhu πr².",
+   "why": "18 + 9 = 27. Řez přidal kruh."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Koule má poloměr 3 dm. Urči k pro V = k · π dm³.",
+   "field": "Výsledek",
+   "ans": [
+    36
+   ],
+   "hint": "",
+   "why": "4 · 27 / 3 = 36."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Koule má průměr 8 cm. Urči k pro S = k · π cm².",
+   "field": "Výsledek",
+   "ans": [
+    64
+   ],
+   "hint": "",
+   "why": "4 · 4² = 64."
+  }
+ ],
+ "4.1.11": [
+  {
+   "title": "Rozděl",
+   "q": "Dům se skládá z kvádru a střechy tvaru trojbokého hranolu. Kolik těles spojíš?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Rozděl dům v úrovni okapu.",
+   "why": "Jedno těleso tvoří spodní část, druhé střechu."
+  },
+  {
+   "title": "Základ",
+   "q": "Spodní část měří 6 × 4 × 3 m. Urči objem v m³.",
+   "field": "Výsledek",
+   "ans": [
+    72
+   ],
+   "hint": "Vynásob obsah dna výškou.",
+   "why": "6 · 4 · 3 = 72 m³."
+  },
+  {
+   "title": "Štít",
+   "q": "Štít je trojúhelník se základnou 6 m a výškou 2 m. Urči obsah v m².",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Polovina obdélníku.",
+   "why": "6 · 2 / 2 = 6 m²."
+  },
+  {
+   "title": "Střecha",
+   "q": "Štít má 6 m², délka střechy je 4 m. Jaký objem má půda v m³?",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "Půda je hranol.",
+   "why": "6 · 4 = 24 m³."
+  },
+  {
+   "title": "Spoj",
+   "q": "Přízemí má 72 m³ a půda 24 m³. Jaký je celkový objem v m³?",
+   "field": "Výsledek",
+   "ans": [
+    96
+   ],
+   "hint": "Části se nepřekrývají.",
+   "why": "72 + 24 = 96 m³."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Sečteš-li oba celé povrchy, kolikrát započítáš vnitřní styčnou plochu?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Zvedni střechu a hledej obě plochy.",
+   "why": "Je na spodní části i na střeše. Při výpočtu vnějšího povrchu ji musíš odečíst dvakrát."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Skleník tvoří kvádr 8 × 4 × 2 m a střecha délky 8 m s trojúhelníkovým štítem šířky 4 m a výšky 1 m. Urči celý objem v m³.",
+   "field": "Výsledek",
+   "ans": [
+    80
+   ],
+   "hint": "",
+   "why": "64 + 8 · 4 · 1 / 2 = 80 m³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Z bloku 6 × 4 × 3 dm vyřízneš krychli s hranou 2 dm. Kolik dm³ materiálu zbude?",
+   "field": "Výsledek",
+   "ans": [
+    64
+   ],
+   "hint": "",
+   "why": "72 − 8 = 64 dm³."
+  }
+ ],
+ "4.1.12": [
+  {
+   "title": "Převeď",
+   "q": "Truhlík měří 80 cm. Kolik je to dm?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Deset centimetrů tvoří decimetr.",
+   "why": "80 / 10 = 8 dm."
+  },
+  {
+   "title": "Plocha",
+   "q": "Urči obsah dna truhlíku 8 × 3 dm v dm².",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "Použij jen dva rozměry.",
+   "why": "8 · 3 = 24 dm²."
+  },
+  {
+   "title": "Objem",
+   "q": "Truhlík má uvnitř dno 24 dm² a výšku 2 dm. Kolik litrů zeminy pojme?",
+   "field": "Výsledek",
+   "ans": [
+    48
+   ],
+   "hint": "Jeden litr je jeden dm³.",
+   "why": "24 · 2 = 48 dm³ = 48 litrů."
+  },
+  {
+   "title": "Porovnej",
+   "q": "Kužel a válec mají stejnou výšku i poloměr. Kolikrát větší objem má válec?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Porovnej oba vzorce.",
+   "why": "Objem kužele je třetina objemu válce."
+  },
+  {
+   "title": "Povrch",
+   "q": "Kolik dm² papíru přesně obalí krychli s hranou 4 dm bez překryvu?",
+   "field": "Výsledek",
+   "ans": [
+    96
+   ],
+   "hint": "Počítej šest stěn.",
+   "why": "6 · 16 = 96 dm²."
+  },
+  {
+   "title": "Najdi chybu",
+   "q": "Žák převedl 1 m³ na 100 litrů. Kolik litrů je to správně?",
+   "field": "Výsledek",
+   "ans": [
+    1000
+   ],
+   "hint": "Převeď metr na decimetry v každém směru.",
+   "why": "10 · 10 · 10 = 1000 dm³."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Nádrž má uvnitř rozměry 1 m × 50 cm × 40 cm. Kolik litrů se do ní vejde?",
+   "field": "Výsledek",
+   "ans": [
+    200
+   ],
+   "hint": "",
+   "why": "10 · 5 · 4 = 200 litrů."
+  },
+  {
+   "title": "Samostatně",
+   "q": "Nádrž má uvnitř rozměry 1,2 m × 40 cm × 50 cm. Kolik litrů se do ní vejde?",
+   "field": "Výsledek",
+   "ans": [
+    240
+   ],
+   "hint": "",
+   "why": "12 · 4 · 5 = 240 litrů."
+  }
+ ]
+};
+
+;
+// Kolmé promítání. Souřadnice v pořadí šířka, hloubka, výška.
+const svg38=(content,label,h=295)=>'<svg viewBox="0 0 440 '+h+'" role="img" aria-label="'+label+'">'+content+'</svg>';
+const line38=(x,y,X,Y,c='#80968e',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const dot38=(x,y,c='#b14f0f',r=6,open=false)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="3" fill="'+(open?'white':c)+'"/>';
+const txt38=(x,y,t,c='#123e39')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="16" font-weight="600">'+t+'</text>';
+const repeat38=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+function initial38(id,k){
+ const n=+id.split('.')[2],dims=[[4,3,2],[3,3,3],[4,3,2],[4,3,5],[6,6,4],[6,3,5],[3,3,5],[3,3,4],[6,3,6],[6,6,6],[6,4,3],[8,3,2]][n-1]||[3,3,3];
+ return {a:dims[0],b:dims[1],h:dims[2],spin:28,tilt:25,cut:0,gap:0,mark:n===1?[1,2,0,3,0,0][k]:0,fold:0,layers:0,x:0,y:0,dir:-1,full:0,mul:1,trans:0,c:6,d:0,units:0,method:0}
+}
+function displayModel38(id,k,m){
+ const slider=(key,label,min,max,step=1)=>'<label class=range38>'+label+' <input id="range38'+key+'" type=range aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+m[key]+'" oninput="slide38(\''+key+'\',+this.value)"><output id="out38'+key+'">'+m[key]+'</output></label>';
+ const pick=(key,opts)=>'<div class=pick38>'+opts.map(([i,l])=>'<button aria-pressed="'+(m[key]===i)+'" onclick="pick38lab(\''+key+'\','+i+')">'+l+'</button>').join('')+'</div>';
+ let controls='',image='',info='',label='';
+ if(id==='2.1.5'){
+  const pos=x=>220+x*26,axis=y=>line38(19,y,421,y,'#355d56',2)+repeat38(15,i=>line38(pos(i-7),y-6,pos(i-7),y+6)+txt38(pos(i-7),y+27,i-7));
+  const pair=(a,b,y)=>dot38(pos(a),y,'#17569e')+dot38(pos(b),y,'#b14f0f')+txt38(220,y-26,a+' '+(a<b?'＜':'＞')+' '+b);
+  label=[3,4].includes(k)?'Porovnání na ose':'Číselná osa · posuň bod prstem nebo myší';
+  if(k===2){
+   controls=slider('x','Hranice',-6,6)+pick('dir',[[-1,'← Menší'],[1,'Větší →']])+pick('full',[[0,'○ Prázdný'],[1,'● Plný']]);
+   image=svg38(axis(83)+line38(pos(m.x),83,pos(7.5*m.dir),83,'#126854',6)+dot38(pos(m.x),83,'#126854',8,!m.full)+txt38(220,36,'x '+(m.dir===1?(m.full?'≥':'＞'):(m.full?'≤':'＜'))+' '+m.x),label,140);
+   info='Odpovědí je přímo tvůj obrázek na ose.';
+  }else if(k===3||k===4){
+   controls=k===3?slider('trans','Posun',-4,0):pick('mul',[[1,'Původní čísla'],[-1,'Vynásobit −1']]);
+   const a=k===3?4:2,b=k===3?6:5;
+   image=svg38(axis(55)+pair(a,b,55)+axis(170)+pair(a*m.mul+m.trans,b*m.mul+m.trans,170),label,212);
+   info=k===3?'Posuň obě čísla stejně a sleduj jejich pořadí.':'Sleduj modré a oranžové číslo. Které je teď vlevo?';
+  }else{
+   controls=slider('x','Hodnota x',-7,7);
+   image=svg38(axis(72)+dot38(pos(m.x),72)+txt38(pos(m.x),42,m.x),label,124);
+   info=k===0?'Bod ukazuje číslo '+m.x+'.':k===1?'2 · ('+m.x+') + 1 = '+(2*m.x+1)+' → '+(2*m.x+1<7?'vyhovuje':'nevyhovuje'): '−3 · ('+m.x+') = '+(-3*m.x)+' → '+(-3*m.x>=6?'vyhovuje':'nevyhovuje');
+  }
+ }else if(id==='2.2.1'){
+  label='Dvě přímky a společný bod';
+  controls=slider('x','Souřadnice x',0,10)+slider('y','Souřadnice y',0,10);
+  if(k===3)controls+=slider('c','Číslo v y = c − x',4,10)+slider('d','Číslo v y = x + d',0,4);
+  if(k===1||k===2)controls+=pick('method',[[0,'Zadání'],[1,k===1?'Dosaď za y':'Sečti strany'],[2,'Zjednoduš']]);
+  const [a,b,c,d,e,f]=[[1,1,10,1,-1,2],[1,1,9,-1,1,1],[2,1,11,1,-1,1],[1,1,m.c,-1,1,m.d],[1,1,5,2,1,9],[1,-1,3,1,1,9]][k];
+  const X=x=>48+x*24,Y=y=>265-y*24;
+  let grid=repeat38(11,i=>line38(X(i),25,X(i),265,'#dbe6e1')+line38(48,Y(i),288,Y(i),'#dbe6e1')+txt38(X(i),286,i)+txt38(28,Y(i)+5,i));
+  const graph=(a,b,c,color)=>line38(48,Y(c/b),288,Y((c-10*a)/b),color,3);
+  const name=[['x + y = 10','x − y = 2'],['x + y = 9','y = x + 1'],['2x + y = 11','x − y = 1'],['y = '+m.c+' − x','y = x + '+m.d],['x + y = 5','2x + y = 9'],['x − y = 3','x + y = 9']][k];
+  image=svg38(grid+'<clipPath id="plot38"><rect x="48" y="25" width="240" height="240"/></clipPath><g clip-path="url(#plot38)">'+graph(a,b,c,'#1862a2')+graph(d,e,f,'#b14f0f')+'</g>'+dot38(X(m.x),Y(m.y),'#123e39',6)+txt38(302,269,'x')+txt38(47,17,'y')+txt38(365,57,'['+m.x+', '+m.y+']')+name.map((s,i)=>txt38(365,100+i*81,s,i?'#b14f0f':'#1862a2')+txt38(365,128+i*81,(i?d*m.x+e*m.y===f:a*m.x+b*m.y===c)?'✓ platí':'neplatí')).join(''),label);
+  info=k===5?'Modrá přímka odpovídá původní rovnici. Vezmi třeba bod s x = 5.':'Černý bod posouvej oběma posuvníky. Hledej místo, kde platí obě rovnice.';
+  if(k===1)info=['Vyzkoušej dvojici na obou přímkách. Pak dosaď výraz za y.','x + (x + 1) = 9. Které členy můžeš sečíst?','2x + 1 = 9. Odečti jedničku a vyděl dvěma.'][m.method];
+  if(k===2)info=['Zkus sečíst obě rovnice po sloupcích.','(2x + x) + (y − y) = 11 + 1','3x = 12. Dopočítej x a vrať se k rovnici x − y = 1.'][m.method];
+ }else if(id==='2.2.3'){
+  const farm=k===5,N=farm?12:10,x=N-m.units,y=m.units;
+  label=farm?'Výběh na farmě':'Sazenice na prodej';
+  controls=slider('units',farm?'Králíci':'Dražší sazenice',0,N);
+  image=svg38(repeat38(N,i=>{
+   const t=i>=x,color=t?'#b45723':'#127565';
+   return '<g transform="translate('+(40+i%(N/2)*(360/(N/2-1)))+' '+(40+Math.floor(i/(N/2))*78)+')"><circle r="26" fill="'+color+'"/>'+ (farm?txt38(0,5,t?'4':'2','white'):'<path d="M0 13V0Q-16 0 -16 -12Q-1 -12 0 -2Q1 -17 16 -17Q16 -3 2 0V13Z" fill="white"/><path d="M-11 8H11L8 19H-8Z" fill="#ffda91"/>')+'</g>'
+  }),label,160);
+  info=farm?x+' slepic a '+y+' králíků · '+(2*x+4*y)+' nohou':x+' × 20 Kč + '+y+' × 35 Kč = '+(20*x+35*y)+' Kč';
+ }else{
+  const n=+id.split('.')[2],box=n<=3||n===12;
+  label='Otočný model · '+data[idx][3];
+  image=solid38(n,m);
+  controls=slider('spin','Otočení (°)',-180,180)+slider('tilt','Náklon (°)',-70,80);
+  if(box){
+   controls+=slider('a',n===2?'Hrana':'Šířka',1,8)+(n===2?'':slider('b','Hloubka',1,6)+slider('h','Výška',1,6))+pick('mark',[[0,'Stěny'],[1,'Vrcholy'],[2,'Hrany'],[3,'Výška'],[4,'Síť'],[5,'Vrstvy']]);
+   if(m.mark===4)controls+=slider('fold','Rozložení (%)',0,100);
+   if(m.mark===5)controls+=slider('layers','Počet vrstev',0,m.h);
+   info=['Zlatě jsou vyznačeny podstavy.','Body označují i skryté vrcholy.','Čárkovaně vidíš také zadní hrany.','Výška je kolmá k podstavě.','Posuň rozložení na 100 % a prohlédni si síť.','Krychličky přidáváš po celých vrstvách.'][m.mark];
+  }else{
+   controls+=slider('a',n>=7&&n<=10?'Poloměr':n===4?'Odvěsna':n===6?'Dolní hrana':'Šířka',(n===6||n===9)?2:1,8);
+   if([4,6,9,11].includes(n))controls+=slider('b',n===6?'Horní hrana':n===9?'Horní poloměr':n===4?'Druhá odvěsna':'Hloubka',1,[6,9].includes(n)?m.a-1:7);
+   controls+=n===10?slider('cut','Poloha řezu',-m.a,m.a):slider('h','Výška',1,10);
+   if(n===11)controls+=slider('gap','Zvednutí střechy',0,4);
+   info=n===10?'Poloměr řezu ≈ '+Math.sqrt(m.a*m.a-m.cut*m.cut).toLocaleString('cs-CZ',{maximumFractionDigits:2}):n===11?'Střecha má výšku 2. Odděl ji od spodní části.':n===8?'Délka strany ≈ '+Math.hypot(m.a,m.h).toLocaleString('cs-CZ',{maximumFractionDigits:2}):'Oranžová úsečka ukazuje kolmou výšku.';
+  }
+ }
+ return {image,controls,info,label}
+}
+function solid38(n,m){
+ const {a,b,h,mark}=m,pi=Math.PI,S=Math.sin,C=Math.cos,rad=pi/180;
+ const turn=m.spin*rad,tilt=m.tilt*rad,faces=[],lines=[],dots=[];
+ const face=(v,c,edge=true)=>faces.push({v,c,edge});
+ const ring=(r,z,N=40)=>Array.from({length:N},(_,i)=>[r*C(2*pi*i/N),r*S(2*pi*i/N),z]);
+ const rect=(w,d,z)=>[[-w/2,-d/2,z],[w/2,-d/2,z],[w/2,d/2,z],[-w/2,d/2,z]];
+ const gold='#ffd383',green='#88d1b3',blue='#89bde4',dark='#235e58';
+ function bridge(lo,hi,smooth=false,ends=true){
+  if(ends){face(lo,gold);if(hi.length>1)face(hi,gold)}
+  lo.forEach((v,i)=>{const j=(i+1)%lo.length;
+   face([v,lo[j],...(hi.length>1?[hi[j],hi[i]]:hi)],smooth?'hsl(165,43%,'+(62+14*C(i*2*pi/lo.length))+ '%)':[green,blue,'#65b4ac','#b2dcf5'][i%4],!smooth)
+  })
+ }
+ if(n<=3||n===12){
+  const lo=rect(a,b,0),hi=rect(a,b,h);
+  if(mark===4){
+   const t=m.fold*pi/200,d=h*S(t),z=h*C(t),u=b*S(2*t),v=-b*C(2*t);
+   face(lo,gold);
+   const side=(i,j,dx,dy)=>face([lo[i],lo[j],...([lo[j],lo[i]].map(([x,y])=>[x+dx,y+dy,z]))],dx?blue:green);
+   side(0,1,0,-d);side(1,2,d,0);side(2,3,0,d);side(3,0,-d,0);
+   face([[-a/2,b/2+d,z],[a/2,b/2+d,z],[a/2,b/2+d+v,z+u],[-a/2,b/2+d+v,z+u]],gold);
+  }else if(mark===5){
+   face(lo,gold);
+   for(let z=0;z<m.layers;z++)for(let x=0;x<a;x++)for(let y=0;y<b;y++){
+    const layer=l=>rect(1,1,l).map(([i,j,k])=>[i+x+.5-a/2,j+y+.5-b/2,k]);
+    bridge(layer(z),layer(z+1));
+   }
+   for(let i=0;i<4;i++)lines.push([lo[i],hi[i],true],[hi[i],hi[(i+1)%4],true]);
+  }else{
+   bridge(lo,hi);
+   if(mark===1)dots.push(...lo,...hi);
+   if(mark===2)for(let i=0;i<4;i++)lines.push([lo[i],lo[(i+1)%4],true],[hi[i],hi[(i+1)%4],true],[lo[i],hi[i],true]);
+   if(mark===3)lines.push([lo[0],hi[0]]);
+  }
+ }else if(n===10){
+  const N=32;
+  for(let i=-9;i<9;i++){
+   const band=j=>ring(a*C(j*pi/18),a*S(j*pi/18),N);
+   bridge(band(i),band(i+1),true,false)
+  }
+  const r=Math.sqrt(a*a-m.cut*m.cut),section=ring(r,m.cut);
+  face(section,gold);section.forEach((p,i)=>lines.push([p,section[(i+1)%40]]));
+  lines.push([[0,0,m.cut],[r,0,m.cut]]);
+ }else if(n===11){
+  bridge(rect(a,b,0),rect(a,b,h));
+  const roof=y=>[[-a/2,y,h+m.gap],[a/2,y,h+m.gap],[0,y,h+m.gap+2]];
+  bridge(roof(-b/2),roof(b/2));lines.push([[0,0,0],[0,0,h]]);
+ }else{
+  const tri=z=>[[-a/2,-b/2,z],[a/2,-b/2,z],[-a/2,b/2,z]];
+  if(n===4)bridge(tri(0),tri(h));
+  if(n===5||n===6)bridge(rect(a,a,0),n===5?[[0,0,h]]:rect(b,b,h));
+  if(n>=7)bridge(ring(a,0),n===8?[[0,0,h]]:ring(n===7?a:b,h),true);
+  lines.push([[0,0,0],[0,0,h]]);
+ }
+ const proj=([x,y,z])=>{const d=x*S(turn)+y*C(turn);return [x*C(turn)-y*S(turn),d*S(tilt)-z*C(tilt),-d*C(tilt)-z*S(tilt)]};
+ const all=[...faces.flatMap(o=>o.v),...lines.flatMap(l=>l.slice(0,2))].map(proj);
+ const bounds=i=>{const arr=all.map(v=>v[i]);return [Math.min(...arr),Math.max(...arr)]};
+ const [l,r]=bounds(0),[t,bottom]=bounds(1),scale=Math.min(380/(r-l),245/(bottom-t),100);
+ const xy=p=>{const [x,y]=proj(p);return [220+(x-(l+r)/2)*scale,147+(y-(t+bottom)/2)*scale]};
+ for(const f of faces)f.depth=f.v.reduce((s,p)=>s+proj(p)[2],0)/f.v.length;
+ let body=faces.sort((x,y)=>y.depth-x.depth).map(f=>'<polygon points="'+f.v.map(p=>xy(p).map(x=>x.toFixed(2)).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.edge?dark:f.c)+'" stroke-width="'+(f.edge?1.5:.7)+'"/>').join('');
+ body+=lines.map(([p,q,dashed])=>line38(...xy(p),...xy(q),dashed?dark:'#b34514',dashed?2:3).replace('<line ',dashed?'<line stroke-dasharray="4 4" ':'<line ')).join('');
+ body+=dots.map(v=>dot38(...xy(v))).join('');
+ return svg38(body,'Prostorový model tělesa');
+}
+
+;
+const sessions38=new Map();
+const tip38={
+ '2.1.5':['Pět stupňů pod nulou je chladněji než dva pod nulou.','Přepiš podmínku jako 2x < 6. Hledáš celé číslo těsně pod hranicí.','U znaku ≥ patří do řešení i samotná hranice.','Při přičtení nebo odečtení stejného čísla na obou stranách znaménko zůstává.','Vyděl obě strany číslem −2. Současně změň směr nerovnosti.','Hodnota musí být alespoň −2, ale po vynásobení −3 musí dát méně než 6.'],
+ '2.2.1':['Sečti obě rovnice. Dostaneš 2x = 12.','Zůstane 2x = 8. Druhá hodnota je o jednu větší.','Vyděl 3x = 12 třemi a dosaď do druhé rovnice.','K oběma stranám přičti x a odečti 2. Získáš 6 = 2x.','Dosazuj beze změny pořadí. Ve druhé rovnici spočítej 2 · 3 + 2.','Použij zkušební dvojici x = 5, y = 2. Který předpis funguje?'],
+ '2.2.3':['Sečti dvě částky, 160 Kč a 70 Kč.','Do vztahu pro počty musí jít dosadit třeba 8 a 2.','Při nákupu pouze dražších sazenic bys platil 35 krát jejich počet.','Počet výměn zjistíš z výpočtu (260 − 200) / 15.','Nákup by stál 80 + 210 Kč. Porovnej výsledek s 260 Kč.','Rozdíl 32 − 24 vyděl dvěma. Získáš počet králíků.']
+};
+const id38=()=>data[idx]?.[0];
+const active38=()=>lessons38[id38()];
+const graded38=()=>account?.verze===38&&account.tema===id38()&&!!active38();
+function state38(){
+ const id=id38();
+ if(!sessions38.has(id)){
+  const done=new Set(graded38()?account.splneno||[]:[]);
+  let k=0;while(k<6&&done.has(k+1))k++;
+  sessions38.set(id,{k,done,variant:Math.floor(Math.random()*2),m:initial38(id,k),values:[],hint:0});
+ }
+ return sessions38.get(id)
+}
+function task38(r){return active38()[r.k+(r.k===6?r.variant:0)]}
+function event38(p_typ,p_cisla=[]){
+ if(!graded38())return;
+ const r=state38();
+ pending.push({p_token:account.token,p_id:crypto.randomUUID(),p_krok:r.k+1,p_typ,p_v:r.k===6?r.variant+1:1,p_cisla});
+ sync30();if(!warning)flush30()
+}
+function move38(k,again=false){
+ const r=state38();
+ if(again)r.variant=1-r.variant;
+ Object.assign(r,{k,values:[],hint:0,msg:'',passed:false,m:initial38(id38(),k)});
+ event38('start');render38();
+ byId('lesson38').scrollIntoView?.({block:'start'})
+}
+function hint38(){
+ const r=state38();if(r.k===6||r.hint>=2||r.passed)return;
+ r.hint++;event38('napoveda');render38()
+}
+function slide38(key,value){
+ const r=state38(),m=r.m;
+ m[key]=value;
+ const n=+id38().split('.')[2];
+ if(id38().startsWith('4.')){
+  if(n===2)m.b=m.h=m.a;
+  if(n===6||n===9){m.a=Math.max(2,m.a);m.b=Math.min(m.b,m.a-1)}
+  m.cut=Math.max(-m.a,Math.min(m.cut,m.a));m.layers=Math.min(m.h,m.layers);
+ }
+ const v=displayModel38(id38(),r.k,m);
+ byId('art38').innerHTML=v.image;byId('caption38').textContent=v.info;
+ for(const [name,val] of Object.entries(m)){
+  const o=byId('out38'+name);if(o)o.textContent=val;
+ }
+ if(key==='a'||key==='h')for(const name of ['layers','cut','b']){
+  const input=byId('range38'+name);if(!input)continue;
+  if(name==='layers')input.max=m.h;
+  if(name==='cut'){input.min=-m.a;input.max=m.a}
+  if(name==='b'&&(n===6||n===9))input.max=m.a-1;
+  input.value=m[name]
+ }
+ if(id38()==='2.1.5'&&r.k===2){r.passed=false;r.msg='';byId('feedback38').innerHTML='';byId('check38').disabled=false}
+}
+function pick38lab(key,value){
+ const r=state38();r.m[key]=value;
+ if(key==='mark'&&value===4){r.m.tilt=68;r.m.spin=0}
+ else if(key==='mark'){r.m.tilt=25;r.m.spin=28}
+ if(key==='dir'||key==='full'){r.passed=false;r.msg=''}
+ render38()
+}
+function axis38(e){
+ const area=e.currentTarget;
+ function update(ev){
+  const box=area.querySelector('svg').getBoundingClientRect();
+  const x=Math.round(((ev.clientX-box.left)/box.width*440-220)/26);
+  const control=byId('range38x'),value=Math.max(+control.min,Math.min(+control.max,x));
+  control.value=value;slide38('x',value)
+ }
+ area.setPointerCapture?.(e.pointerId);update(e);
+ area.onpointermove=ev=>{if(ev.pointerId===e.pointerId)update(ev)};
+ area.onpointercancel=area.onlostpointercapture=area.onpointerup=()=>{area.onpointermove=null}
+}
+function drag38(e){
+ const area=e.currentTarget, r=state38(),start=e.clientX,angle=r.m.spin;
+ area.setPointerCapture?.(e.pointerId);
+ area.onpointermove=ev=>{
+  if(ev.pointerId!==e.pointerId)return;
+  const val=((Math.round(angle+ev.clientX-start)%360+540)%360)-180;
+  byId('range38spin').value=val;slide38('spin',val)
+ };
+ area.onpointercancel=area.onlostpointercapture=area.onpointerup=()=>{area.onpointermove=null}
+}
+function choose38(i){
+ const r=state38();if(r.passed)return;
+ r.values=[i];r.msg='';render38()
+}
+function test38(){
+ const r=state38(),t=task38(r),k=r.k,axis=t.field.startsWith("Hranice;");
+ if(r.passed)return;
+ let nums;
+ if(t.field.startsWith('?'))nums=r.values;
+ else if(t.field==='Hranice;Směr;Krajní bod')nums=[r.m.x,r.m.dir,r.m.full];
+ else nums=t.ans.map((_,j)=>{
+  const raw=String(byId('field38'+j).value).trim().replace('−','-').replace(',','.');
+  return /^[-+]?\d{1,7}(?:\.0+)?$/.test(raw)?Number(raw):NaN
+ });
+ if(nums.length!==t.ans.length||!nums.every(Number.isInteger)){
+  byId('feedback38').textContent=t.field.startsWith('?')?'Vyber jednu možnost.':'Do každého pole zadej celé číslo bez jednotky.';return
+ }
+ r.passed=nums.every((n,i)=>n===t.ans[i]);
+ r.msg=r.passed?t.why:r.k===6?'Ještě to nevyšlo. Ověř výsledek podle zadání a zkus to znovu.':t.ans.length>1&&t.field!=='Hranice;Směr;Krajní bod'&&nums.some((x,i)=>x===t.ans[i])?'Jedna hodnota je správně. Ověř obě podmínky.':'Zkontroluj výsledek podle modelu. Můžeš využít nápovědu.';
+ if(!r.passed&&axis){
+  r.msg=nums[0]!==-2?'Podívej se, u kterého čísla má paprsek začínat.':nums[1]!==1?'Kterým směrem od −2 najdeš větší čísla?':'Zkus dosadit −2. Patří do řešení také hranice?'
+ }
+ if(!r.passed&&id38()==='2.1.5'&&k===4&&nums[0]===1)r.msg='Zkus x = 0. Původní nerovnici splňuje. Splňuje i tvůj výsledek?';
+ if(!r.passed&&id38()==='2.2.3'&&k===3&&nums[0]+nums[1]===10)r.msg='Počet kusů souhlasí. Tvůj nákup ale stojí '+(20*nums[0]+35*nums[1])+' Kč. Jak se dostaneš na 260 Kč?';
+ if(!r.passed&&id38()==='2.2.1'&&k===0&&nums[0]+nums[1]===10)r.msg='Součet je správný. Zkontroluj ještě rozdíl obou čísel.';
+ if(r.passed){r.done.add(r.k+1);if(r.done.size===7)markDone(idx)}
+ event38('odpoved',nums);render38();
+ byId('feedback38').scrollIntoView?.({block:'nearest'})
+}
+function render38(){
+ const r=state38(),t=task38(r),k=r.k,final=k===6,complete=r.done.size===7;
+ const steps=active38().slice(0,7).map((u,i)=>'<button onclick="move38('+i+')" '+(k===i?'aria-current="step"':'')+'><span>'+(r.done.has(i+1)?'✓ ':i+1+'. ')+'</span>'+u.title+'</button>').join('');
+ const axis=t.field==='Hranice;Směr;Krajní bod';
+ const input=axis?'<b>Označ řešení na ose.</b>':t.field.startsWith('?')?'<div class=pick38>'+t.field.slice(1).split(';').map((x,i)=>'<button type=button aria-pressed="'+(r.values[0]===i+1)+'" onclick="choose38('+(i+1)+')">'+esc31(x)+'</button>').join('')+'</div>':'<div class=fields38>'+t.field.split(';').map((x,i)=>'<label>'+x+'<input autocomplete=off type=text inputmode="'+(id38()==='2.1.5'?'text':'numeric')+'" id=field38'+i+' maxlength=10 value="'+esc31(r.values[i]??'')+'" oninput="state38().values['+i+']=this.value" '+(r.passed?'readonly':'')+'></label>').join('')+'</div>';
+ const visual=final?null:displayModel38(id38(),k,r.m);
+ const aside=final?'<div class=paper38><small>BEZ NÁPOVĚDY</small><h2>Teď už sám</h2><p>Nejdřív si do sešitu napiš postup. Pak zadej výsledek a ověř ho.</p><p>Jak bys spolužákovi vysvětlil svůj první krok?</p></div>':'<b>'+esc31(visual.label)+'</b><div id=art38 '+(id38().startsWith('4.')?'class=rotate38 onpointerdown="drag38(event)"':id38()==='2.1.5'&&![3,4].includes(k)?'class=rotate38 onpointerdown="axis38(event)"':'')+'>'+visual.image+'</div><div id=caption38>'+esc31(visual.info)+'</div>'+visual.controls;
+ const reveal=r.hint?'<div class=hint38>'+esc31(t.hint)+(r.hint>1?'<hr>'+esc31(tip38[id38()]?.[k]||units[idx][0]):'')+'</div>':'';
+ let next=(k+1)%7;for(let i=0;i<7&&r.done.has(next+1);i++)next=(next+1)%7;
+ const feedback=(r.msg?'<p class="'+(r.passed?'ok38':'try38')+'">'+(r.passed?'✓ Správně. ':'')+esc31(r.msg)+'</p>':'')+(r.passed?(complete?btn('Další samostatná úloha','move38(6,true)','go'):btn('Pokračovat →','move38('+next+')','go')):'');
+ app.innerHTML=top13()+'<section id=lesson38><div class=progress38><strong>'+(complete?'✓ Máš splněno':('Hotovo '+(r.done.size-Number(r.done.has(7)))+' ze 6 kroků · samostatně '+(r.done.has(7)?'splněno':'zatím nesplněno')) )+'</strong>'+(graded38()?'<span id=call32></span>':'<small>Procvičování bez odesílání učiteli</small>')+'</div><div class=steps38>'+steps+'</div><div class=grid38><div class=model38>'+aside+'</div><div class=question38><small>'+(final?'SAMOSTATNÁ ÚLOHA · '+(r.variant?'B':'A'):'KROK '+(k+1)+' ZE 6')+'</small><h2>'+t.title+'</h2><p>'+esc31(t.q)+'</p><form onsubmit="test38();return false">'+input+'<div class=buttons38><button id=check38 type=submit class=go '+(r.passed?'disabled':'')+'>Zkontrolovat</button></div></form>'+(!final&&!r.passed&&r.hint<2?btn(r.hint?'Připomenout pravidlo':'Nápověda','hint38()'):'')+reveal+'<div role=status id=feedback38>'+feedback+'</div></div></div></section>'+bottom13();
+ if(graded38())paintHelp32()
 }
 
 ;
