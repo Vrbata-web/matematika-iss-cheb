@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.0.1</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.1.0</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -604,7 +604,7 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main>
 <script>
-const version = "4.0.1";
+const version = "4.1.0";
 const names = ["Čísla a výrazy","Rovnice a funkce","Geometrie v rovině","Tělesa a data"];
 const data = [["1.1.1",1,"Číselné obory a číselná osa","Číselné obory","8–10","D1-01","2–4","Zařaď −3, 0,5 a √2 do číselných oborů. Zdůvodni jeden případ.","Učivo"],["1.1.2",1,"Číselné obory a číselná osa","Dělitel a násobek","11–13","D1-01","5–7","Rozděl 18 růží a 24 tulipánů do co nejvíce stejných kytic beze zbytku.","Učivo"],["1.1.3",1,"Číselné obory a číselná osa","Operace s celými čísly","14–17","D1-01","8–11","Teplota klesla ze 3 °C o 8 °C. Urči výsledek a znázorni změnu na ose.","Učivo"],["1.1.4",1,"Číselné obory a číselná osa","Zlomky","18–23","D1-01","12–17","Vypočti 1/2 + 1/3 a vysvětli, proč není součet 2/5.","Učivo"],["1.1.5",1,"Číselné obory a číselná osa","Desetinná čísla","24–27","D1-01","18–21","Seřaď 0,6, 0,56 a 0,605. Vysvětli roli nul.","Učivo"],["1.1.6",1,"Číselné obory a číselná osa","Reálná čísla","28–29","D1-01","22–23","Urči dvě sousední celá čísla, mezi nimiž leží √20. Dolož odhad.","Učivo"],["1.1.7",1,"Číselné obory a číselná osa","Číselná osa","30–33","D1-01","24–27","Zakresli −2 \u003c x ≤ 3 a vysvětli, proč se krajní body liší.","Učivo"],["1.1.8",1,"Číselné obory a číselná osa","Souhrnné opakování","34–35","D1-01","28–29","Porovnej −3/4 a −0,7 a dolož pořadí na ose.","Souhrnné"],["1.2.1",1,"Poměr, trojčlenka a procenta","Poměr","38–43","D1-02","2–7","Rozděl 750 ml směsi v poměru 2 : 3. Zkontroluj součet.","Učivo"],["1.2.2",1,"Poměr, trojčlenka a procenta","Trojčlenka","44–48","D1-02","8–12","Za jak dlouho naplní nádrž tři stejné hadice, když dvě ji naplní za 12 minut? Zdůvodni typ úměrnosti.","Učivo"],["1.2.3",1,"Poměr, trojčlenka a procenta","Procenta","49–52","D1-02","13–16","Po slevě 20 % stojí zboží 480 Kč. Urči původní cenu a ověř ji.","Učivo"],["1.2.4",1,"Poměr, trojčlenka a procenta","Finanční matematika","53–58","D1-02","17–22","Porovnej roční úrok 4 % z 10 000 Kč s poplatkem 30 Kč měsíčně. Daně vynech.","Učivo"],["1.2.5",1,"Poměr, trojčlenka a procenta","Souhrnné opakování","59–60","D1-02","23–24","Rozděl 1 200 Kč v poměru 3 : 5. Vyjádři menší podíl v procentech.","Souhrnné"],["1.3.1",1,"Mocniny a odmocniny","Mocniny","62–64","D1-03","2–4","Vysvětli rozdíl mezi (−3)² a −3².","Učivo"],["1.3.2",1,"Mocniny a odmocniny","Počítání s mocninami","65–67","D1-03","5–7","Zjednoduš 2³ · 2⁵ / 2² a vysvětli práci s exponenty.","Učivo"],["1.3.3",1,"Mocniny a odmocniny","Odmocniny","68–69","D1-03","8–9","Urči délku strany čtverce o obsahu 144 cm² a ověř ji.","Učivo"],["1.3.4",1,"Mocniny a odmocniny","Převody jednotek","70–73","D1-03","10–13","Převeď 0,35 m² na cm². Vysvětli převodní koeficient.","Učivo"],["1.3.5",1,"Mocniny a odmocniny","Souhrnné opakování","74","D1-03","14","Čtvercová deska má obsah 0,81 m². Urči délku hrany v cm.","Souhrnné"],["1.4.1",1,"Výrazy","Číselné výrazy","76–79","D1-04","2–5","Porovnej 18 − 6 : 3 a (18 − 6) : 3. Popiš pořadí operací.","Učivo"],["1.4.2",1,"Výrazy","Mnohočleny","80–85","D1-04","6–11","Roznásob 3x(2x − 1) a výsledek ověř pro x = 2.","Učivo"],["1.4.3",1,"Výrazy","Algebraické výrazy","86–88","D1-04","12–14","Zapiš cenu za n kusů po 35 Kč a jedno poštovné 80 Kč.","Učivo"],["1.4.4",1,"Výrazy","Lomené výrazy","89–93","D1-04","15–19","Zkrať (x² − 9)/(x − 3). Kterou hodnotu musíš vyloučit a proč?","Učivo"],["1.4.5",1,"Výrazy","Souhrnné opakování","94–95","D1-04","20–21","Najdi chybu v tvrzení (a + b)² = a² + b². Použij vlastní čísla.","Souhrnné"],["1.5",1,"Celý díl","Závěrečné opakování","96–98","D1-04","22–24","Zapiš cenu n výrobků po 80 Kč po slevě 15 % a spočítej ji pro pět kusů.","Závěrečné"],["2.1.1",2,"Lineární rovnice a nerovnice","Rovnost a rovnice","8–11","D2-02","2–5","Ověř dosazením, zda x = 4 splňuje 3x − 1 = 11.","Učivo"],["2.1.2",2,"Lineární rovnice a nerovnice","Lineární rovnice","12–14","D2-02","6–8","Vyřeš 3(x − 2) = x + 8 a proveď zkoušku.","Učivo"],["2.1.3",2,"Lineární rovnice a nerovnice","Rovnice s neznámou ve jmenovateli","15–17","D2-02","9–11","Vyřeš 6/(x − 1) = 3. Nejdříve napiš podmínku.","Učivo"],["2.1.4",2,"Lineární rovnice a nerovnice","Slovní úlohy s rovnicí","18–23","D2-02","12–17","Servis účtuje 300 Kč za výjezd a 450 Kč za hodinu. Kolik hodin odpovídá částce 1 650 Kč?","Učivo"],["2.1.5",2,"Lineární rovnice a nerovnice","Lineární nerovnice","24–27","D2-02","18–21","Vyřeš −2x \u003c 6 a vysvětli změnu znaménka nerovnosti.","Učivo"],["2.1.6",2,"Lineární rovnice a nerovnice","Vyjádření neznámé ze vzorce","28–29","D2-02","22–23","Ze vztahu v = s/t vyjádři t. Kdy můžeš dělit rychlostí?","Učivo"],["2.1.7",2,"Lineární rovnice a nerovnice","Souhrnné opakování","30–31","D2-02","24–25","Porovnej řešení 2x + 1 = 7 a 2x + 1 ≤ 7 na ose.","Souhrnné"],["2.2.1",2,"Soustavy lineárních rovnic a nerovnic","Soustavy lineárních rovnic","34–39","D2-03","2–7","Vyřeš x + y = 10, x − y = 2. Ověř obě rovnice.","Učivo"],["2.2.2",2,"Soustavy lineárních rovnic a nerovnic","Soustavy nerovnic o jedné neznámé","40–42","D2-03","8–10","Urči společná řešení x > −1 a 2x ≤ 6. Zakresli je.","Učivo"],["2.2.3",2,"Soustavy lineárních rovnic a nerovnic","Slovní úlohy se soustavou","43–46","D2-03","11–14","Deset sazenic po 20 Kč a 35 Kč stálo celkem 260 Kč. Kolik bylo kterých?","Učivo"],["2.2.4",2,"Soustavy lineárních rovnic a nerovnic","Souhrnné opakování","47–48","D2-03","15–16","Vysvětli, proč dvojice (2, 3) nestačí pro soustavu x + y = 5, x − y = 1.","Souhrnné"],["2.3.1",2,"Funkce","Funkce a její vlastnosti","50–55","D2-04","2–7","Rozhodni, zda body (1, 2), (1, 4), (3, 5) mohou ležet na grafu jedné funkce.","Učivo"],["2.3.2",2,"Funkce","Lineární funkce a přímá úměrnost","56–61","D2-04","8–13","Nakresli y = 2x + 3 a vysvětli, proč nejde o přímou úměrnost.","Učivo"],["2.3.3",2,"Funkce","Nepřímá úměrnost","62–66","D2-04","14–18","Pro y = 12/x sestav tabulku pro x = 1, 2, 3, 6. Co zůstává stejné?","Učivo"],["2.3.4",2,"Funkce","Kvadratické rovnice","67–69","D2-04","19–21","Vyřeš x² − 5x + 6 = 0 a ověř oba kořeny.","Učivo"],["2.3.5",2,"Funkce","Kvadratické funkce","70–74","D2-04","22–26","Najdi vrchol grafu y = (x − 2)² + 1 a načrtni jej.","Učivo"],["2.3.6",2,"Funkce","Goniometrické funkce","75–79","D2-04","27–31","Urči sin 30° a cos 60°. Vysvětli shodu pomocí trojúhelníku.","Učivo"],["2.3.7",2,"Funkce","Souhrnné opakování","80–81","D2-04","32–33","Porovnej y = 3x a y = 12/x pro x = 1, 2, 4. Kde se hodnoty rovnají?","Souhrnné"],["2.4",2,"Celý díl","Závěrečné opakování","82–84","D2-04","34–36","Porovnej tarify 100 + 2x a 40 + 5x. Kdy jsou náklady stejné?","Závěrečné"],["3.1.1",3,"Geometrie v rovině","Polohové vlastnosti","8–10","D3-02","2–4","Nakresli přímku, polopřímku a úsečku. Označ krajní body.","Učivo"],["3.1.2",3,"Geometrie v rovině","Úhly a jejich měření","11–14","D3-02","5–8","Sestroj úhel 65° a urči velikost jeho vedlejšího úhlu.","Učivo"],["3.1.3",3,"Geometrie v rovině","Metrické vlastnosti","15–17","D3-02","9–11","Sestroj nejkratší spojnici bodu s přímkou. Zdůvodni volbu.","Učivo"],["3.1.4",3,"Geometrie v rovině","Trojúhelníky","18–22","D3-02","12–16","Lze sestavit trojúhelník ze stran 3, 4 a 8 cm? Dolož odpověď.","Učivo"],["3.1.5",3,"Geometrie v rovině","Konstrukce trojúhelníku","23–27","D3-02","17–21","Sestroj trojúhelník o stranách 4, 5 a 6 cm a popiš postup.","Učivo"],["3.1.6",3,"Geometrie v rovině","Shodnost a podobnost trojúhelníků","28–31","D3-02","22–25","Porovnej trojúhelníky se stranami 3, 4, 5 a 6, 8, 10 cm. Urči poměr.","Učivo"],["3.1.7",3,"Geometrie v rovině","Čtyřúhelníky","32–35","D3-02","26–29","Uveď dvě vlastnosti, které má každý čtverec i obdélník. Čím se mohou lišit?","Učivo"],["3.1.8",3,"Geometrie v rovině","Konstrukce čtyřúhelníku","36–40","D3-02","30–34","Sestroj rovnoběžník se stranami 5 a 3 cm a úhlem 60°. Ověř rovnoběžnost.","Učivo"],["3.1.9",3,"Geometrie v rovině","Souhrnné opakování","41–42","D3-02","35–36","Rozděl obdélník úhlopříčkou. Zdůvodni shodnost vzniklých trojúhelníků.","Souhrnné"],["3.2.1",3,"Geometrické výpočty","Pythagorova věta","44–47","D3-03","2–5","Vypočti délku úhlopříčky obdélníku 6 × 8 m. Označ přeponu.","Učivo"],["3.2.2",3,"Geometrické výpočty","Goniometrické funkce v pravoúhlém trojúhelníku","48–51","D3-03","6–9","Pro odvěsny 3 a 4 cm urči tangens úhlu proti kratší odvěsně.","Učivo"],["3.2.3",3,"Geometrické výpočty","Goniometrické funkce v praxi","52–56","D3-03","10–14","Žebřík délky 5 m svírá se zemí úhel 60°. Jak vysoko dosáhne?","Učivo"],["3.2.4",3,"Geometrické výpočty","Početní úlohy v trojúhelníku","57–59","D3-03","15–17","Základna měří 8 cm, příslušná výška 5 cm. Vypočti obsah a vysvětli dělení dvěma.","Učivo"],["3.2.5",3,"Geometrické výpočty","Početní úlohy ve čtyřúhelníku","60–63","D3-03","18–21","Spočítej obsah lichoběžníku se základnami 6 a 10 m a výškou 4 m.","Učivo"],["3.2.6",3,"Geometrické výpočty","Mnohoúhelníky","64–67","D3-03","22–25","Rozděl šestiúhelník z jednoho vrcholu na trojúhelníky a urči součet vnitřních úhlů.","Učivo"],["3.2.7",3,"Geometrické výpočty","Kruh a kružnice","68–70","D3-03","26–28","Záhon má průměr 4 m. Kolik metrů obruby a kolik m² mulče je třeba?","Učivo"],["3.2.8",3,"Geometrické výpočty","Složené útvary","71–74","D3-03","29–32","Z obdélníku 8 × 5 m vyřízni roh 2 × 3 m. Urči obsah a změnu obvodu.","Učivo"],["3.2.9",3,"Geometrické výpočty","Souhrnné opakování","75–76","D3-03","33–34","Spočítej obsah čtverce s úhlopříčkou 10 cm a vysvětli postup.","Souhrnné"],["3.3",3,"Celý díl","Závěrečné opakování","77–79","D3-04","1–3","Nakresli obdélník s obvodem 30 cm a stranou 6 cm. Vypočti obsah a úhlopříčku.","Závěrečné"],["4.1.1",4,"Stereometrie","Základní pojmy","8–14","D4-02","2–8","Na modelu kvádru ukaž podstavu, hranu a výšku. Odliš povrch a objem.","Učivo"],["4.1.2",4,"Stereometrie","Krychle","15–17","D4-02","9–11","Jak se změní objem a povrch krychle při zdvojnásobení hrany?","Učivo"],["4.1.3",4,"Stereometrie","Kvádr","18–20","D4-02","12–14","Kolik litrů pojme nádrž s vnitřními rozměry 80 × 50 × 40 cm?","Učivo"],["4.1.4",4,"Stereometrie","Hranol","21–23","D4-02","15–17","Urči objem kolmého hranolu s podstavou 24 cm² a výškou 8 cm.","Učivo"],["4.1.5",4,"Stereometrie","Jehlan","24–27","D4-02","18–21","Porovnej objem jehlanu a hranolu se stejnou podstavou a výškou.","Učivo"],["4.1.6",4,"Stereometrie","Komolý jehlan","28–30","D4-02","22–24","Větší jehlan má objem 81 dm³. Odřízneš vrcholový jehlan o objemu 3 dm³. Načrtni řez a urči zbytek.","Učivo"],["4.1.7",4,"Stereometrie","Válec","31–33","D4-02","25–27","Vypočti plochu etikety kolem válce o průměru 8 cm a výšce 12 cm bez přesahu.","Učivo"],["4.1.8",4,"Stereometrie","Kužel","34–37","D4-02","28–31","Kužel má poloměr 3 cm a výšku 4 cm. Urči délku strany a objem.","Učivo"],["4.1.9",4,"Stereometrie","Komolý kužel","38–39","D4-02","32–33","Nádoba má poloměry 3 a 6 cm a výšku 10 cm. Vypočti její objem.","Učivo"],["4.1.10",4,"Stereometrie","Koule a její části","40–43","D4-02","34–37","Vypočti objem polokoule o průměru 12 cm. Zdůvodni použitý poloměr.","Učivo"],["4.1.11",4,"Stereometrie","Složená tělesa","44–46","D4-02","38–40","Jak určíš objem válce zakončeného polokoulí? Popiš potřebné rozměry.","Učivo"],["4.1.12",4,"Stereometrie","Souhrnné opakování","47–48","D4-02","41–42","U nádoby bez víka vysvětli, které plochy patří do spotřeby plechu a jak určíš kapacitu.","Souhrnné"],["4.2.1",4,"Základy pravděpodobnosti","Základní pojmy pravděpodobnosti","50–53","D4-03","2–5","Při hodu kostkou uveď příklad jistého, možného a nemožného jevu.","Učivo"],["4.2.2",4,"Základy pravděpodobnosti","Pravděpodobnost náhodného jevu","54–57","D4-03","6–9","Z pěti červených a tří modrých koulí náhodně vybereš jednu. Jaká je šance na modrou?","Učivo"],["4.2.3",4,"Základy pravděpodobnosti","Souhrnné opakování","58","D4-03","10","Je při hodu běžnou kostkou pravděpodobnější sudé číslo, nebo číslo větší než 4? Dolož výčtem.","Souhrnné"],["4.3.1",4,"Práce s daty v praktických úlohách","Základní pojmy statistiky","60–66","D4-04","2–8","Urči průměr a medián pro hodnoty 2, 3, 3, 4, 18. Vysvětli rozdíl.","Učivo"],["4.3.2",4,"Práce s daty v praktických úlohách","Základní typy grafů","67–72","D4-04","9–14","Vyber graf pro vývoj teploty během dne a jiný pro podíly plodin. Výběr zdůvodni.","Učivo"],["4.3.3",4,"Práce s daty v praktických úlohách","Práce s daty","73–77","D4-04","15–19","Z 80 výrobků byly 4 vadné, ze 120 jich bylo 5. Porovnej podíly vad.","Učivo"],["4.3.4",4,"Práce s daty v praktických úlohách","Souhrnné opakování","78–79","D4-04","20–21","Navrhni tabulku i graf pro týdenní spotřebu vody a vysvětli volbu os.","Souhrnné"],["4.4",4,"Celý díl","Závěrečné opakování","80–82","D4-04","22–24","Ze 40 nádob o objemu 2 l jsou dvě vadné. Urči využitelný objem a pravděpodobnost výběru vadné nádoby.","Závěrečné"]];
 const units = [["Číslice je znak, číslo vyjadřuje hodnotu. Z deseti číslic od 0 do 9 zapíšeme libovolné přirozené číslo. O hodnotě číslice rozhoduje její místo.","V čísle 252 znamená první dvojka 200 a poslední 2.","Jakou hodnotu má 7 v čísle 3 742?","Počítej zprava jednotky, desítky a stovky.","700"],["Dělitel rozdělí číslo beze zbytku. Násobky získáš postupným násobením. Při rozdělování do co nejvíce stejných skupin hledej největšího společného dělitele.","12 růží a 8 tulipánů vystačí na 4 stejné kytice. V každé budou 3 růže a 2 tulipány.","Kolik nejvýše stejných kytic uděláš z 18 růží a 24 tulipánů beze zbytku?","Vypiš dělitele 18. Který největší dělí i 24?","6"],["Celá čísla zahrnují nulu, kladná i záporná celá čísla. Při přičítání kladného čísla jdi na ose doprava, při jeho odečítání doleva.","Z −2 se po pěti krocích doprava dostaneš na 3.","Ráno byly 3 °C. Teplota klesla o 8 °C. Kolik stupňů je teď?","Tři kroky doleva tě dostanou na nulu. Kolik kroků zbývá?","−5"],["Jmenovatel říká, na kolik stejných částí jsme rozdělili celek. Čitatel udává počet vybraných částí. Při sčítání potřebuješ stejně velké dílky.","Polovina je 3/6 a třetina je 2/6. Dohromady je to 5/6.","Kolik dvanáctin tvoří dohromady 1/4 a 1/6? Napiš jen čitatel.","Čtvrtinu rozděl na tři dílky a šestinu na dva.","5"],["Za desetinnou čárkou jsou desetiny, setiny a tisíciny. Nuly připsané na konec desetinné části hodnotu nezmění.","0,6 = 0,600. Proto je 0,6 větší než 0,56 = 0,560.","Které číslo je největší z 0,6, 0,56 a 0,605?","Zapiš všechna tři čísla na tisíciny.","0,605"],["Racionální číslo lze zapsat jako podíl dvou celých čísel s nenulovým jmenovatelem. Iracionální číslo tak zapsat nelze. Společně tvoří reálná čísla.","√10 leží mezi 3 a 4, protože 9 \u003c 10 \u003c 16.","Které celé číslo leží těsně vlevo od √30?","Najdi největší druhou mocninu menší než 30.","5"],["Na číselné ose rostou čísla směrem doprava. Absolutní hodnota je vzdálenost od nuly. Plný bod na konci intervalu značí, že do něj krajní číslo patří.","Vzdálenost −3 od nuly je 3. Od −3 do 2 je to 5 jednotek.","Kolik jednotek je od −7 do 4?","Sečti vzdálenosti obou čísel od nuly.","11"],["Před výpočtem si ujasni, jak velký je jeden dílek. Zlomek i desetinné číslo mohou popsat stejnou část celku.","3/4 = 75/100 = 0,75.","Kolik je 1/2 + 1/4 jako desetinné číslo?","Polovina jsou dvě čtvrtiny.","0,75"],["Poměr vyjadřuje, kolik dílů připadá na každou složku. Před porovnáním převeď veličiny na stejné jednotky.","Směs v poměru 2 ∶ 3 má pět dílů. Z 15 litrů tvoří první složka 6 litrů.","Kolik litrů první složky je ve 20 litrech směsi v poměru 2 ∶ 3?","Vyděl 20 pěti a vezmi dva díly.","8"],["U přímé úměrnosti se obě veličiny mění ve stejném poměru. U nepřímé se jedna například zdvojnásobí a druhá klesne na polovinu.","3 sazenice stojí 45 Kč. Jedna stojí 15 Kč. Pět stojí 75 Kč.","Za kolik Kč koupíš 8 takových sazenic?","Zjisti cenu jednoho kusu a vynásob osmi.","120"],["Základ je celek, tedy 100 %. Jedno procento je setina základu. Rozlišuj výši slevy a cenu po slevě.","10 % z 800 Kč je 80 Kč. Po slevě zaplatíš 720 Kč.","Kolik Kč zaplatíš za bundu za 600 Kč po slevě 15 %?","Sečti 10 % a 5 % z ceny. Slevu odečti.","510"],["Jistina je původní částka. Při jednoduchém úročení se úrok počítá stále z jistiny. Při složeném úročení se připsaný úrok dál úročí.","Při sazbě 4 % ročně získáš z 1 000 Kč za rok 40 Kč před zdaněním.","Jaký je roční úrok v Kč z 5 000 Kč při sazbě 3 % bez daní a poplatků?","Nejdřív urči jedno procento z 5 000.","150"],["Při zdražení přičítáš procentní část k původní ceně. Při zlevnění ji odečítáš.","Zdražení o 20 % znamená násobení číslem 1,2.","Kolik Kč bude stát zboží za 250 Kč po zdražení o 12 %?","Přičti 10 % a ještě 2 % původní ceny.","280"],["Kladný celý exponent udává, kolikrát se základ objeví v součinu. Dávej pozor, zda je znaménko minus uvnitř závorky.","(−3)² = 9, ale −3² = −9.","Kolik je (−2)³?","Vynásob tři záporné dvojky.","−8"],["Při násobení mocnin se stejným základem exponenty sčítej. Při dělení mocnin téhož nenulového základu je odečítej.","2³ · 2² = 2⁵ = 32.","Jaký exponent má výsledek 3⁷ ∶ 3² při základu 3?","Zkrať dva činitele v čitateli i jmenovateli.","5"],["Druhá odmocnina nezáporného čísla je nezáporné číslo, jehož druhá mocnina dá původní hodnotu.","√81 = 9, protože 9 · 9 = 81.","Kolik je √144?","Hledej délku strany čtverce o obsahu 144.","12"],["U délky převádíš jeden rozměr, u obsahu dva a u objemu tři. Převodní číslo proto umocni podle počtu rozměrů.","1 m² = 100 cm · 100 cm = 10 000 cm².","Kolik cm² je 0,3 m²?","Vynásob 0,3 číslem 10 000.","3000"],["Nejdřív sjednoť jednotky. Pak rozhodni, zda počítáš délku, obsah, nebo objem.","Čtverec o straně 20 cm má obsah 400 cm², tedy 4 dm².","Kolik dm² má čtverec se stranou 30 cm?","Převeď stranu na decimetry a umocni na druhou.","9"],["Nejprve vyřeš závorky, potom mocniny a odmocniny. Následuje násobení a dělení, nakonec sčítání a odčítání. Operace téže úrovně prováděj zleva.","2 + 3 · 4² = 2 + 48 = 50.","Kolik je (2 + 3) · 4²?","Vypočti zvlášť závorku a mocninu.","80"],["Mnohočlen je součet členů. Sloučit můžeš členy se stejnými proměnnými ve stejných mocninách.","3x + 2 + 5x − 1 = 8x + 1.","Jaký koeficient má x po úpravě 7x − 3 + 2x?","Sečti pouze čísla před x.","9"],["Při roznásobení závorky vynásob každý člen. Při vytýkání naopak hledej společného činitele.","3(x + 2) = 3x + 6. Zpětně lze z obou členů vytknout 3.","Jaké číslo doplníš do 4(x − 3) = 4x + □?","Čtyřkou násobíš také zápornou trojku.","−12"],["Jmenovatel nesmí být nula. Nejdřív stanov podmínky. Krátit lze jen společné činitele čitatele a jmenovatele.","(2x + 4)/(x + 2) = 2 pro x ≠ −2, protože nahoře je 2(x + 2).","Která hodnota x je zakázána ve výrazu 5/(x − 7)?","Kdy bude x − 7 rovno nule?","7"],["Při dosazování záporného čísla použij závorky. Ověř, že výraz má pro danou hodnotu smysl.","Pro x = −2 je x² + x = 4 − 2 = 2.","Urči 2x² − x pro x = −3.","Druhá mocnina je kladná. Odečítáš záporné číslo.","21"],["Vyber vhodný zápis části celku. Polovinu můžeš vyjádřit jako 1/2, 0,5 nebo 50 %.","Čtvrtina z 80 je 80 ∶ 4 = 20.","Vypočti tři čtvrtiny ze 120. Výsledek zvětši o 10 %. Kolik dostaneš?","Najdi tři čtvrtiny a přičti jejich desetinu.","99"],["Rovnice je rovnost s neznámou. Řešením je hodnota, po jejímž dosazení se obě strany rovnají.","Je 4 řešením 2x + 1 = 9? Ano, 2 · 4 + 1 = 9.","Pro jaké x platí x + 7 = 12?","Kolik chybí od 7 do 12?","5"],["Rovnici si představ jako vyvážené váhy. Přičti nebo odečti na obou stranách totéž. Násobit či dělit můžeš stejným nenulovým číslem.","3x + 2 = 14 → 3x = 12 → x = 4.","Vyřeš 4x − 3 = 17.","Přičti 3 na obou stranách a pak děl čtyřmi.","5"],["Vyluč hodnoty, při kterých je jmenovatel nula. Potom vynásob obě strany společným jmenovatelem. Výsledek ověř v původní rovnici.","6/(x − 1) = 3. Pro x ≠ 1 platí 6 = 3(x − 1), tedy x = 3.","Vyřeš 8/(x + 1) = 2.","Vyluč −1. Po vynásobení dostaneš 8 = 2(x + 1).","3"],["Pojmenuj neznámou a přelož zadání do rovnice. Výsledek zkontroluj podle příběhu a doplň jednotku.","Za tři stejné květináče a dopravu 40 Kč dáš 190 Kč. Z 3x + 40 = 190 vyjde 50 Kč za kus.","Čtyři stejné sazenice a obal za 10 Kč stojí 90 Kč. Kolik Kč stojí sazenice?","Odečti cenu obalu a zbytek rozděl na čtyři díly.","20"],["Nerovnice může mít mnoho řešení. Při násobení nebo dělení záporným číslem otoč znaménko nerovnosti.","−2x \u003c 8 → x > −4. Například nula vyhovuje.","Jaké nejmenší celé číslo splňuje −3x \u003c 6?","Po dělení zápornou trojkou platí x > −2. Hranice se nepočítá.","−1"],["Písmeno, které chceš vyjádřit, nech na jedné straně samostatně. Dodržuj stejná pravidla jako u rovnice.","Ze vzorce s = v · t plyne pro t ≠ 0 vztah v = s/t.","Kolik km/h je průměrná rychlost při dráze 150 km za 3 h?","Vyděl dráhu časem.","50"],["Zkouškou zjistíš, zda nalezené číslo splňuje zadání. Dosazuj do původního vztahu.","Pro x = 3 je 2(x + 1) = 8. Levá i pravá strana mají hodnotu 8.","Vyřeš 5(x − 2) = 20.","Vyděl obě strany pěti a potom přičti dvě.","6"],["Řešením soustavy je dvojice splňující obě rovnice zároveň. Při sčítací metodě se snaž jednu neznámou odstranit.","x + y = 9 a x − y = 3. Sečtením získáš 2x = 12. Tedy x = 6 a y = 3.","Urči x, když x + y = 14 a x − y = 4.","Sečti levé strany a pravé strany. Členy s y zmizí.","9"],["Vyřeš každou nerovnici zvlášť. Na ose vyber průnik, tedy část, kterou mají obě řešení společnou.","Pro x > 1 a x ≤ 4 vyhovují celá čísla 2, 3 a 4.","Kolik celých čísel splňuje x ≥ −2 a zároveň x \u003c 3?","Začni u −2. Nezapomeň na nulu. Trojku vynech.","5"],["Zvol dvě neznámé a pro každou informaci sestav jednu rovnici. Ověř obě podmínky.","Součet cen je 90 Kč a rozdíl 10 Kč. Z x + y = 90 a x − y = 10 vyjdou ceny 50 a 40 Kč.","Vstupenky stojí dohromady 160 Kč. Jedna je o 40 Kč dražší. Kolik Kč stojí levnější?","Odečti rozdíl od součtu. Zbývají dvě stejné ceny.","60"],["Při dosazování vyjádři jednu neznámou a nahraď ji ve druhé rovnici získaným výrazem.","y = 2x a x + y = 12 → 3x = 12 → x = 4, y = 8.","Urči y pro y = 3x a x + y = 20.","Celkem máš čtyři stejné díly, y tvoří tři.","15"],["Funkce přiřazuje každému přípustnému x právě jednu hodnotu y. Vstupy tvoří definiční obor, dosažené výstupy obor hodnot.","Pro f(x) = x² dostaneme f(−3) = 9 i f(3) = 9. Dva vstupy mohou mít stejný výstup.","Kolik je f(−4) pro f(x) = x² + 1?","Zápornou čtyřku dosaď v závorce.","17"],["Grafem y = ax + b je přímka. Číslo b určuje průsečík se svislou osou. Když x vzroste o 1, y se změní o a. Při b = 0 a a ≠ 0 jde o přímou úměrnost.","Za dopravu dáš 30 Kč a za kus 5 Kč. Pro čtyři kusy je y = 5 · 4 + 30 = 50 Kč.","Kolik Kč zaplatíš za 8 kusů včetně dopravy?","Dopravu přičti pouze jednou.","70"],["U nepřímé úměrnosti je součin x · y stále stejný. Platí y = k/x pro nenulové x a k. Grafem je hyperbola.","Práce zabere 24 člověkohodin. Tři stejně výkonní lidé ji zvládnou za 8 hodin.","Za kolik hodin ji zvládne šest stejně výkonných lidí při rovnoměrném rozdělení práce?","Vyděl 24 počtem lidí.","4"],["Kvadratická rovnice má tvar ax² + bx + c = 0, kde a ≠ 0. Součin je nulový, když je alespoň jeden činitel nulový.","(x − 3)(x + 2) = 0 má řešení 3 a −2.","Jaký je větší kořen rovnice x² − 25 = 0?","Která dvě čísla mají druhou mocninu 25?","5"],["Grafem y = ax² + bx + c pro a ≠ 0 je parabola. Kladné a ji otevírá nahoru, záporné dolů.","Funkce y = (x − 2)² + 3 má minimum 3 při x = 2.","Jaká je nejmenší hodnota y = (x + 1)² − 4?","Nejmenší hodnota druhé mocniny je nula.","−4"],["Sinus a kosinus se pravidelně opakují po 360°. Na jednotkové kružnici udává kosinus vodorovnou a sinus svislou souřadnici bodu.","Při 0° je bod vpravo v poloze (1, 0), takže cos 0° = 1 a sin 0° = 0.","Kolik je sin 90°?","Otoč se o čtvrt kruhu proti směru hodinových ručiček. Jak vysoko je horní bod?","1"],["V průsečíku grafů mají obě funkce stejné x i stejné y. Polož jejich předpisy sobě rovné.","Pro y = 2x a y = x + 4 vyjde 2x = x + 4, tedy x = 4 a y = 8.","Při jakém x se protnou y = 3x a y = x + 10?","Odečti x od obou stran rovnice 3x = x + 10.","5"],["Pevnou část ceny přičti jednou. Proměnnou část vynásob počtem jednotek. Při porovnání dvou cen sestav rovnici.","Tarify 50 + 2x a 10 + 4x stojí stejně při 40 = 2x, tedy při x = 20.","Při kolika kusech stojí nabídky 100 + 3x a 5x stejně?","Odečti 3x od obou stran.","50"],["Přímka pokračuje oběma směry. Polopřímka má počátek a úsečka má dva krajní body. Dvě různé přímky v rovině jsou rovnoběžné nebo různoběžné.","Dvě kolmé přímky se protínají pod pravým úhlem.","Kolik společných bodů mají dvě různoběžné přímky?","Představ si dvě přímé cesty, které se kříží.","1"],["Úhel určují dvě ramena se společným počátkem. Pravý úhel má 90°, přímý 180° a plný 360°. Jeden stupeň má 60 minut.","Vedlejší úhly tvoří přímý úhel. K úhlu 65° patří 115°.","Kolik stupňů má vedlejší úhel k úhlu 72°?","Doplň do 180°.","108"],["Vzdálenost bodu od přímky měříme po kolmici. Osa úsečky prochází jejím středem kolmo a každý její bod má k oběma krajům stejně daleko.","Leží-li P na ose úsečky AB a PA měří 6 cm, pak PB měří také 6 cm.","Bod M leží na ose úsečky AB. MA měří 8 cm. Kolik cm měří MB?","Porovnej vzdálenosti od obou konců úsečky.","8"],["Součet vnitřních úhlů trojúhelníku je 180°. Součet délek libovolných dvou stran musí být větší než délka třetí.","Při úhlech 50° a 60° zbývá 180° − 110° = 70°.","Kolik stupňů má třetí úhel, jsou-li první dva 35° a 90°?","Odečti oba známé úhly od 180°.","55"],["Při konstrukci ze tří stran narýsuj jednu stranu. Třetí vrchol hledej v průsečíku kružnic kolem jejích konců. Poloměry odpovídají zbývajícím stranám.","Pro AB = 6 cm, AC = 4 cm a BC = 5 cm rýsuj z A oblouk o poloměru 4 cm a z B o poloměru 5 cm.","AB = 7 cm, AC = 3 cm a BC = 6 cm. Jaký poloměr v cm nastavíš z bodu A pro hledání C?","Kružnice se středem A má procházet bodem C.","3"],["Shodné trojúhelníky mají stejné odpovídající délky i úhly. U podobných jsou odpovídající úhly stejně velké a všechny odpovídající délky ve stejném poměru.","Zvětšení v poměru 3 ∶ 2 změní stranu 4 cm na 6 cm.","Na kolik cm se při stejném zvětšení změní 10 cm?","Vyděl dvěma a násob třemi.","15"],["Čtyřúhelník má čtyři strany a jeho vnitřní úhly dávají dohromady 360°. Rovnoběžník má obě dvojice protějších stran rovnoběžné.","Úhlopříčka rozdělí obdélník na dva trojúhelníky. Proto 2 · 180° = 360°.","Kolik stupňů má čtvrtý úhel, když ostatní měří 90°, 80° a 100°?","Sečti známé úhly a odečti od 360°.","90"],["Před konstrukcí udělej náčrt. Vyznač známé délky a úhly. U rovnoběžníku využij toho, že se úhlopříčky navzájem půlí.","Měří-li AC 12 cm, její průsečík S s druhou úhlopříčkou leží 6 cm od A.","V rovnoběžníku je BS = 7 cm. Kolik cm měří celá úhlopříčka BD?","Úsečky BS a SD jsou stejně dlouhé.","14"],["Náčrt pomůže rozlišit známé a hledané údaje. V rovnoramenném trojúhelníku jsou úhly při základně stejně velké.","Při hlavním úhlu 40° zbývá na dva stejné úhly 140°. Každý měří 70°.","Hlavní úhel měří 80°. Kolik stupňů má jeden úhel při základně?","Nejdřív odečti 80° od 180°. Zbytek rozděl na poloviny.","50"],["V pravoúhlém trojúhelníku je přepona c proti pravému úhlu. Pro odvěsny a, b platí a² + b² = c².","Odvěsny 3 a 4 cm dávají přeponu √(9 + 16) = 5 cm.","Kolik cm měří přepona při odvěsnách 6 cm a 8 cm?","Sečti 36 a 64. Nakonec odmocni.","10"],["Vzhledem ke zvolenému ostrému úhlu je sinus poměr protilehlé odvěsny k přeponě, kosinus přilehlé odvěsny k přeponě a tangens protilehlé k přilehlé.","Pro protilehlou odvěsnu 3 a přeponu 5 je sinus 3/5 = 0,6.","Přilehlá odvěsna měří 4 cm a přepona 5 cm. Kolik je kosinus úhlu?","Vyděl délku přilehlé odvěsny délkou přepony.","0,8"],["Vyznač v náčrtu pravý úhel a vyber funkci podle známé a hledané strany. Na kalkulačce nastav stupně (DEG).","Žebřík délky 4 m svírá se zemí 30°. Dosáhne do výšky 4 · sin 30° = 2 m.","Do jaké výšky v metrech dosáhne žebřík délky 6 m pod stejným úhlem?","Sinus 30° je 0,5. Délka žebříku je přepona.","3"],["Obvod trojúhelníku je součet délek stran. Obsah je polovina součinu délky základny a výšky kolmé k této základně.","Pro základnu 8 cm a výšku 5 cm je S = 8 · 5 / 2 = 20 cm².","Kolik cm² má trojúhelník se základnou 12 cm a příslušnou výškou 7 cm?","Vynásob základnu výškou a výsledek vyděl dvěma.","42"],["U rovnoběžníku násob základnu kolmou výškou. U lichoběžníku násob průměr délek rovnoběžných základen výškou.","Lichoběžník se základnami 8 a 4 m a výškou 3 m má obsah (8 + 4) · 3 / 2 = 18 m².","Kolik m² má lichoběžník se základnami 10 a 6 m a výškou 5 m?","Průměr délek základen je 8 m.","40"],["Pravidelný mnohoúhelník má všechny strany stejně dlouhé a vnitřní úhly stejně velké. Jeho obvod je počet stran krát délka strany.","Pravidelný šestiúhelník se stranou 4 cm má obvod 24 cm.","Kolik cm měří obvod pravidelného osmiúhelníku se stranou 7 cm?","Sečti osm stejných délek.","56"],["Kružnice je čára, kruh zahrnuje i vnitřek. Průměr d = 2r. Délka kružnice je 2πr, obsah kruhu je πr².","Při r = 3 cm a π ≈ 3,14 je obsah přibližně 28,26 cm².","Kolik cm měří kružnice o průměru 10 cm? Použij π ≈ 3,14.","Vynásob průměr číslem 3,14.","31,4"],["Složený útvar rozděl na známé tvary. Obsahy sečti nebo odečti. Do obvodu počítej jen skutečnou hranici útvaru.","Ze záhonu 6 × 4 m vynecháš plochu 2 × 1 m. Zbývá 24 − 2 = 22 m².","Z desky 8 × 5 dm odřízneš čtverec o straně 2 dm. Kolik dm² zbude?","Od 40 odečti obsah čtverce.","36"],["Rozlišuj obvod a obsah. Délku plotu určuje obvod, množství osiva závisí na obsahu.","Zahrada 5 × 3 m má obvod 16 m a obsah 15 m².","Kolik metrů plotu potřebuješ kolem zahrady 9 × 6 m, necháš-li 2 m na bránu?","Sečti délky čtyř stran a odečti šířku brány.","28"],["V obdélníku tvoří dvě sousední strany a úhlopříčka pravoúhlý trojúhelník. Úhlopříčka je jeho přeponou.","Rozměry 5 a 12 m dávají úhlopříčku √(25 + 144) = 13 m.","Jak dlouhá v metrech je úhlopříčka hřiště 9 × 12 m?","Sečti druhé mocniny a odmocni.","15"],["Těleso zabírá část prostoru. Síť vznikne rozložením jeho povrchu do roviny. Povrch měříme ve čtverečních jednotkách a objem v krychlových.","Krabici polepíš podle jejího povrchu. Kolik se do ní vejde, zjistíš z vnitřního objemu. 1 dm³ = 1 litr.","Kolik litrů pojme nádoba s vnitřním objemem 18 dm³?","Každý krychlový decimetr pojme jeden litr.","18"],["Krychle má šest stejných čtvercových stěn. Pro hranu a platí S = 6a² a V = a³.","Při a = 3 cm je S = 54 cm² a V = 27 cm³.","Kolik cm³ má krychle s hranou 4 cm?","Vynásob tři rozměry 4 · 4 · 4.","64"],["Kvádr má tři dvojice protějších shodných stěn. Pro rozměry a, b, c platí S = 2(ab + ac + bc) a V = abc.","Krabice 2 × 3 × 5 dm má objem 30 dm³.","Kolik litrů pojme akvárium s vnitřními rozměry 6 × 3 × 4 dm?","Vynásob tři rozměry. Jeden dm³ je litr.","72"],["Hranol má dvě shodné rovnoběžné podstavy. Objem je obsah jedné podstavy krát kolmá výška. Povrch tvoří obě podstavy a plášť.","Pro obsah podstavy 12 cm² a výšku 5 cm je V = 60 cm³.","Jaký je objem hranolu v cm³ při obsahu podstavy 15 cm² a výšce 8 cm?","Obsah podstavy už znáš. Vynásob ho výškou.","120"],["Jehlan má jednu podstavu a boční trojúhelníky se společným vrcholem. Objem je třetina objemu hranolu se stejnou podstavou a výškou.","Podstava 30 cm² a kolmá výška 6 cm dávají V = 30 · 6 / 3 = 60 cm³.","Kolik cm³ má jehlan s podstavou o obsahu 24 cm² a výškou 9 cm?","Vynásob obsah výškou a děl třemi.","72"],["Komolý jehlan vznikne oddělením menšího jehlanu řezem rovnoběžným s podstavou. Objem zbytku získáš odečtením objemů.","Z jehlanu o objemu 100 cm³ odřízneš vršek o objemu 12 cm³. Zbývá 88 cm³.","Původní jehlan má 216 cm³, odříznutý 27 cm³. Kolik cm³ zbude?","Od většího objemu odečti menší.","189"],["Válec má dvě kruhové podstavy. Plášť kolmého válce rozvineš na obdélník. Objem je V = πr²v.","Pro r = 2 dm, v = 5 dm a π ≈ 3,14 vyjde V ≈ 62,8 dm³.","Kolik dm³ má válec s poloměrem 3 dm a výškou 2 dm? Použij π ≈ 3,14.","Vypočti 3,14 · 3² · 2.","56,52"],["Kužel má kruhovou podstavu. Do vzorce V = πr²v / 3 patří kolmá výška. Délku strany kužele využiješ pro plášť.","Válec o objemu 90 cm³ a kužel se shodnou podstavou a výškou mají objemy v poměru 3 ∶ 1. Kužel má 30 cm³.","Válec má 120 cm³. Kolik cm³ má kužel se stejnou podstavou a výškou?","Vezmi třetinu objemu válce.","40"],["Komolý kužel má dvě kruhové podstavy. Pro poloměry R a r a kolmou výšku v je V = πv(R² + Rr + r²) / 3.","Když R = 3 a r = 2, je součet v závorce 9 + 6 + 4 = 19.","Kolik vyjde v závorce pro R = 4 a r = 2?","Sečti 4², součin 4 · 2 a 2².","28"],["Koule je prostorové těleso. Její povrch tvoří kulová plocha. Platí S = 4πr² a V = 4πr³ / 3. Řez středem ji rozdělí na dvě polokoule.","Při poloměru 2 cm má povrch velikost 16π cm².","Kolik cm² má povrch koule s poloměrem 5 cm? Použij π ≈ 3,14.","Vynásob 4 · 3,14 · 25.","314"],["Objemy částí, které se nepřekrývají, sečti. Dutiny odečti. Do povrchu nezapočítej styčné plochy uvnitř tělesa.","Dvě krychle slepené celou stěnou mají z původních 12 stěn na povrchu 10 čtverců.","Kolik jednotkových čtverců je na povrchu tří jednotkových krychlí slepených do řady?","Ze 18 čtverců odečti dvě dvojice styčných ploch.","14"],["Před výpočtem objemu převeď rozměry na stejnou jednotku. Pro litry je výhodné počítat v decimetrech.","50 × 20 × 10 cm je 5 × 2 × 1 dm, tedy 10 litrů.","Kolik litrů pojme nádoba tvaru kvádru uvnitř 40 × 30 × 20 cm?","Vyděl každý rozměr deseti a všechny tři hodnoty vynásob.","24"],["U náhodného pokusu nevíme předem, který výsledek nastane. Jev tvoří vybrané výsledky. Jistý jev nastane vždy, nemožný nikdy.","Při hodu běžnou kostkou je jev „padne sudé číslo“ tvořen výsledky 2, 4 a 6.","Kolik výsledků patří do jevu „padne číslo větší než 4“?","Vypiš čísla od 1 do 6, čtyřku vynech a počítej jen vyšší.","2"],["Jsou-li výsledky stejně pravděpodobné, vyděl počet příznivých výsledků počtem všech výsledků. Pravděpodobnost je od 0 do 1.","Ve vaku jsou 3 červené a 1 modrá stejná kulička. Šance na červenou při náhodném tahu je 3/4 = 75 %.","Z 10 stejných kartiček jsou 4 výherní. Kolik procent je šance vyhrát při jednom náhodném tahu?","Vyděl 4 deseti a převeď na procenta.","40"],["Pravděpodobnosti jevu a jeho opaku dávají dohromady 1, tedy 100 %.","Je-li šance na výhru 30 %, šance, že nevyhraješ, je 70 %.","Klíčivost semene je 85 %. Jaká je v procentech pravděpodobnost, že nevyklíčí?","Doplň do sta procent.","15"],["Statistický soubor je zkoumaná skupina. Jednotka je jeden její člen. Znak je sledovaná vlastnost. Četnost udává počet výskytů a relativní četnost jejich podíl na celku.","Z 20 žáků dojíždí 5 vlakem. Relativní četnost je 5/20 = 25 %.","Ze 30 rostlin kvete 12. Kolik procent rostlin kvete?","Vyděl 12 třiceti a násob stem.","40"],["Sloupcový graf porovnává kategorie, spojnicový ukazuje vývoj a kruhový podíly na celku. Vždy zkontroluj jednotky a měřítko.","Polovina kruhu je 50 %, tedy 180° z celkových 360°.","Kolik stupňů zabere v kruhovém grafu 25 %?","Rozděl plný úhel na čtyři stejné části.","90"],["Aritmetický průměr je součet hodnot dělený jejich počtem. Medián je prostřední hodnota po seřazení, při sudém počtu průměr dvou prostředních. Modus je nejčastější hodnota.","Pro 2, 3, 3, 8 je průměr 4, medián 3 a modus 3.","Jaký je medián čísel 9, 3, 7, 2, 4?","Seřaď je od nejmenšího. Vyber třetí.","4"],["Pokud jsou data v tabulce četností, násob každou hodnotu její četností. Součet vyděl celkovým počtem pozorování.","Dvakrát 10 a jednou 16 dává průměr (2 · 10 + 16) / 3 = 12.","Dvě bedny váží po 6 kg a tři po 11 kg. Kolik kg váží průměrná bedna?","Sečti hmotnost všech pěti beden a vyděl pěti.","9"],["Při práci s daty si ujasni, co tvoří celek. Podíl vybrané skupiny na celku použiješ i při náhodném výběru se stejnými šancemi.","Ze 40 stejně velkých balíčků jich 10 obsahuje cenu. Při náhodném výběru jednoho balíčku je šance na cenu 25 %.","V krabici je 8 zelených a 12 bílých stejných míčků. Jaká je v procentech šance vytáhnout náhodně bílý?","Vyděl 12 celkovým počtem míčků a násob stem.","60"]];
@@ -1643,7 +1643,7 @@ function onlineNav(){
  modes.innerHTML+=btn('Žák s kódem',"go('code')",'gold')+btn('Učitel',"go('teacher')");
  if(!['code','teacher'].includes(page))return false;
  const teacher=page==='teacher';
- app.innerHTML='<form class=login30 autocomplete=off onsubmit="login30(this);return false"><small>2026/2027　 /　 MATEMATIKA 4.0.1</small><h1>'+(teacher?'Učitel':'Žák s kódem')+'</h1>'+
+ app.innerHTML='<form class=login30 autocomplete=off onsubmit="login30(this);return false"><small>2026/2027　 /　 MATEMATIKA 4.1.0</small><h1>'+(teacher?'Učitel':'Žák s kódem')+'</h1>'+
  (teacher?'<p>Přehled práce tříd ve školním roce 2026/2027.</p><label>E-mail učitelského účtu<input type=email name=email required autocomplete=username></label><label>Heslo do učebnice<input type=password name=pass required autocomplete=current-password></label>':
  '<p>Zadej svůj kód a otevře se téma třídy. Učitel uvidí čas přihlášení. V zadané aktivitě Objevuj uvidí také tvůj postup, chyby a nápovědy.</p><label>Soukromý kód<input type=password name=code required autocomplete=off spellcheck=false></label>')+
  '<button class=go>'+(teacher?'Zobrazit výsledky':'Otevřít téma →')+'</button><p role=status id=notice30></p></form>';
@@ -1668,8 +1668,8 @@ async function login30(form){
    user=await rpc30('vstup38',{kod});
    if(!validProfile(user?.profil)||!user.tema||(user.tema==='1.2.1'&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
-   if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_3_9_3.sql.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.0.1.';return}
+   if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.1.0.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   ratioLocal40.clear();sessions38.clear();warning='';helpNote32='';account=user; board=false;ratioState=ratioStart();
@@ -2564,7 +2564,7 @@ const lessons38={
     5
    ],
    "hint": "Nejprve násob dvěma.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "4 + 1 = 5."
   },
   {
@@ -2575,7 +2575,7 @@ const lessons38={
     3
    ],
    "hint": "Odečti 1 a vyděl dvěma.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "2x = 6, tedy x = 3."
   },
   {
@@ -2586,7 +2586,7 @@ const lessons38={
     2
    ],
    "hint": "Dělíš kladným číslem.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "Po odečtení jedničky a dělení dvěma zůstane ≤."
   },
   {
@@ -2597,18 +2597,18 @@ const lessons38={
     1
    ],
    "hint": "Vyber číslo vlevo od hranice.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "Pro x = 2 je 5 menší než 7."
   },
   {
    "title": "Zostři",
-   "q": "Jaké je největší celé řešení 2x + 1 \u003c 7?",
+   "q": "Jaké je největší celé řešení 2x + 1 < 7?",
    "field": "Výsledek",
    "ans": [
     2
    ],
    "hint": "Hranice 3 už nepatří do řešení.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "Největší celé číslo menší než 3 je 2."
   },
   {
@@ -2619,12 +2619,12 @@ const lessons38={
     4
    ],
    "hint": "Vyzkoušej každé číslo na ose.",
-   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak \u003c rovnost vylučuje.",
+   "tip": "Rovnice požaduje stejnou hodnotu obou stran. Znak ≤ připouští i menší hodnoty, znak < rovnost vylučuje.",
    "why": "Vyhovují 0, 1, 2, 3."
   },
   {
    "title": "Samostatně",
-   "q": "Vyřeš 3x + 2 = 14 a najdi největší celé řešení 3x + 2 \u003c 14.",
+   "q": "Vyřeš 3x + 2 = 14 a najdi největší celé řešení 3x + 2 < 14.",
    "field": "Rovnice;Největší celé",
    "ans": [
     4,
@@ -2632,7 +2632,7 @@ const lessons38={
    ],
    "hint": "",
    "tip": "",
-   "why": "Rovnost nastane při 4. Ostrá nerovnost vyžaduje x \u003c 4."
+   "why": "Rovnost nastane při 4. Ostrá nerovnost vyžaduje x < 4."
   },
   {
    "title": "Samostatně",
@@ -2673,7 +2673,7 @@ const lessons38={
   {
    "title": "Propoj",
    "q": "Který zápis spojuje x > −1 a 2x ≤ 6?",
-   "field": "?−1 ≤ x ≤ 3;−1 \u003c x \u003c 3;−1 \u003c x ≤ 3",
+   "field": "?−1 ≤ x ≤ 3;−1 < x < 3;−1 < x ≤ 3",
    "ans": [
     3
    ],
@@ -2694,7 +2694,7 @@ const lessons38={
   },
   {
    "title": "Spočítej",
-   "q": "Kolik celých čísel leží v průniku −1 \u003c x ≤ 3?",
+   "q": "Kolik celých čísel leží v průniku −1 < x ≤ 3?",
    "field": "Počet",
    "ans": [
     4
@@ -2716,7 +2716,7 @@ const lessons38={
   },
   {
    "title": "Samostatně",
-   "q": "Pro x ≥ −3 a 2x \u003c 8 najdi nejmenší a největší celé řešení.",
+   "q": "Pro x ≥ −3 a 2x < 8 najdi nejmenší a největší celé řešení.",
    "field": "Nejmenší;Největší",
    "ans": [
     -3,
@@ -2724,7 +2724,7 @@ const lessons38={
    ],
    "hint": "",
    "tip": "",
-   "why": "Platí −3 ≤ x \u003c 4."
+   "why": "Platí −3 ≤ x < 4."
   },
   {
    "title": "Samostatně",
@@ -2736,7 +2736,7 @@ const lessons38={
    ],
    "hint": "",
    "tip": "",
-   "why": "Platí −5 \u003c x ≤ 2."
+   "why": "Platí −5 < x ≤ 2."
   }
  ],
  "2.2.4": [
@@ -4181,7 +4181,7 @@ const lessons38={
    ],
    "hint": "Porovnej obsahy dvou čtverců.",
    "tip": "Odmocninu ověř umocněním. Druhá odmocnina nezáporného čísla je vždy nezáporná.",
-   "why": "64 \u003c 70 \u003c 81, proto 8 \u003c √70 \u003c 9."
+   "why": "64 < 70 < 81, proto 8 < √70 < 9."
   },
   {
    "title": "Sečti",
@@ -5472,7 +5472,7 @@ const lessons38={
    ],
    "hint": "Zkus stranu 4 a 5.",
    "tip": "Porovnej jejich druhé mocniny s 20.",
-   "why": "16 \u003c 20 \u003c 25, proto 4 \u003c √20 \u003c 5."
+   "why": "16 < 20 < 25, proto 4 < √20 < 5."
   },
   {
    "title": "Porovnej",
@@ -5564,11 +5564,11 @@ const lessons38={
    ],
    "hint": "Vyzkoušej všechny tři polohy.",
    "tip": "Ze záporných čísel je největší to nejbližší k nule.",
-   "why": "−6 \u003c −4 \u003c −2."
+   "why": "−6 < −4 < −2."
   },
   {
    "title": "Otestuj kraj",
-   "q": "Pro interval −2 \u003c x ≤ 3 vyber správné tvrzení.",
+   "q": "Pro interval −2 < x ≤ 3 vyber správné tvrzení.",
    "field": "?Oba kraje patří dovnitř;Jen −2 patří dovnitř;Jen 3 patří dovnitř",
    "ans": [
     3
@@ -5579,7 +5579,7 @@ const lessons38={
   },
   {
    "title": "Spočítej",
-   "q": "Kolik celých čísel splňuje −2 \u003c x ≤ 3?",
+   "q": "Kolik celých čísel splňuje −2 < x ≤ 3?",
    "field": "Počet",
    "ans": [
     5
@@ -5590,7 +5590,7 @@ const lessons38={
   },
   {
    "title": "Najdi chybu",
-   "q": "Ondra do intervalu −2 \u003c x ≤ 3 zařadil −2 a vynechal 3. Zapiš nejmenší a největší celé číslo v intervalu.",
+   "q": "Ondra do intervalu −2 < x ≤ 3 zařadil −2 a vynechal 3. Zapiš nejmenší a největší celé číslo v intervalu.",
    "field": "Nejmenší;Největší",
    "ans": [
     -1,
@@ -5602,7 +5602,7 @@ const lessons38={
   },
   {
    "title": "Samostatně",
-   "q": "Urči nejmenší a největší celé číslo, pro které −5 ≤ x \u003c 2.",
+   "q": "Urči nejmenší a největší celé číslo, pro které −5 ≤ x < 2.",
    "field": "Nejmenší;Největší",
    "ans": [
     -5,
@@ -5614,7 +5614,7 @@ const lessons38={
   },
   {
    "title": "Samostatně",
-   "q": "Urči nejmenší a největší celé číslo, pro které −4 \u003c x ≤ 6.",
+   "q": "Urči nejmenší a největší celé číslo, pro které −4 < x ≤ 6.",
    "field": "Nejmenší;Největší",
    "ans": [
     -3,
@@ -5733,17 +5733,17 @@ const lessons38={
     1
    ],
    "hint": "Na ose roste hodnota doprava. Najdi číslo ležící víc vlevo.",
-   "why": "−5 leží vlevo od −2, proto −5 \u003c −2."
+   "why": "−5 leží vlevo od −2, proto −5 < −2."
   },
   {
    "title": "Dosaď",
-   "q": "Zkus dosazovat do 2x + 1 \u003c 7. Jaké je největší celé číslo x, které vyhoví?",
+   "q": "Zkus dosazovat do 2x + 1 < 7. Jaké je největší celé číslo x, které vyhoví?",
    "field": "Největší celé x",
    "ans": [
     2
    ],
    "hint": "Vyzkoušej x = 3. Je rovnost také řešením ostré nerovnosti?",
-   "why": "Pro x = 2 dostaneš 5 \u003c 7. Pro x = 3 už vyjde 7 \u003c 7, což neplatí."
+   "why": "Pro x = 2 dostaneš 5 < 7. Pro x = 3 už vyjde 7 < 7, což neplatí."
   },
   {
    "title": "Označ na ose",
@@ -5769,8 +5769,8 @@ const lessons38={
   },
   {
    "title": "Obrať směr",
-   "q": "Porovnej 2 a 5. Vynásob obě čísla −1. Jak pak vyřešíš −2x \u003c 6?",
-   "field": "?x \u003c −3;x > −3;x > 3",
+   "q": "Porovnej 2 a 5. Vynásob obě čísla −1. Jak pak vyřešíš −2x < 6?",
+   "field": "?x < −3;x > −3;x > 3",
    "ans": [
     2
    ],
@@ -5789,18 +5789,18 @@ const lessons38={
   },
   {
    "title": "Samostatně",
-   "q": "Vyřeš −4x + 3 \u003c 15. Zvol množinu všech řešení ve tvaru nerovnice a do sešitu napiš zkoušku.",
-   "field": "?x \u003c −3;x > −3;x ≥ −3;x > 3",
+   "q": "Vyřeš −4x + 3 < 15. Zvol množinu všech řešení ve tvaru nerovnice a do sešitu napiš zkoušku.",
+   "field": "?x < −3;x > −3;x ≥ −3;x > 3",
    "ans": [
     2
    ],
    "hint": "",
-   "why": "Po odečtení 3 vyjde −4x \u003c 12. Dělením −4 získáš x > −3."
+   "why": "Po odečtení 3 vyjde −4x < 12. Dělením −4 získáš x > −3."
   },
   {
    "title": "Samostatně",
    "q": "Vyřeš 5 − 3x ≥ −7. Vyber nerovnici popisující všechna řešení.",
-   "field": "?x ≤ 4;x ≥ 4;x \u003c 4;x ≤ −4",
+   "field": "?x ≤ 4;x ≥ 4;x < 4;x ≤ −4",
    "ans": [
     1
    ],
@@ -6973,6 +6973,1740 @@ const lessons38={
    "hint": "",
    "why": "12 · 4 · 5 = 240 litrů."
   }
+ ],
+ "3.1.1": [
+  {
+   "title": "Úsečka",
+   "q": "Vyber úsečku. Kolik má krajních bodů?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Počítej plné body.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Úsečka má dva konce."
+  },
+  {
+   "title": "Počátek",
+   "q": "Přepni na polopřímku. Kolik má počátků?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "Sleduj konec bez šipky.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Z počátku pokračuje jedním směrem."
+  },
+  {
+   "title": "Přímka",
+   "q": "Kolik krajních bodů má přímka?",
+   "field": "Výsledek",
+   "ans": [
+    0
+   ],
+   "hint": "Prohlédni oba směry.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Pokračuje na obě strany."
+  },
+  {
+   "title": "Průsečík",
+   "q": "Vyber různoběžky. Kolik bodů mají společných?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "Hledej křížení.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Protínají se právě jednou."
+  },
+  {
+   "title": "Koleje",
+   "q": "Kolik společných bodů mají dvě různé rovnoběžky?",
+   "field": "Výsledek",
+   "ans": [
+    0
+   ],
+   "hint": "Představ si prodloužení obou čar.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Vzdálenost se nemění."
+  },
+  {
+   "title": "Kolmice",
+   "q": "Vyber kolmice. Kolik pravých úhlů vzniklo kolem průsečíku?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Obejdi celý průsečík.",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "4 × 90° = 360°."
+  },
+  {
+   "title": "Plot",
+   "q": "Kolik krajních bodů mají tři navzájem oddělené úsečky dohromady?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "3 × 2 = 6."
+  },
+  {
+   "title": "Paprsky",
+   "q": "Ze stejného bodu vedou čtyři různé polopřímky. Kolik různých počátků mají?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "",
+   "tip": "Šipka označuje pokračování bez konce. Plný bod označuje krajní bod.",
+   "why": "Všechny začínají v témže bodě."
+  }
+ ],
+ "3.1.2": [
+  {
+   "title": "Pravý úhel",
+   "q": "Posuň rameno do svislé polohy. Kolik stupňů ukazuje stupnice?",
+   "field": "Výsledek",
+   "ans": [
+    90
+   ],
+   "hint": "Hledej čtvrt otáčky.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "360° : 4 = 90°."
+  },
+  {
+   "title": "Odhad",
+   "q": "Nastav 65°. Jaký je to úhel?",
+   "field": "?Ostrý;Pravý;Tupý",
+   "ans": [
+    1
+   ],
+   "hint": "Porovnej s pravým úhlem.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "65° je méně než 90°."
+  },
+  {
+   "title": "Dopočítej",
+   "q": "Nastav 65°. Kolik stupňů zbývá do přímého úhlu?",
+   "field": "Výsledek",
+   "ans": [
+    115
+   ],
+   "hint": "Sleduj oranžový oblouk.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "180 − 65 = 115."
+  },
+  {
+   "title": "Opačný pohled",
+   "q": "Oranžový úhel má 40°. Kolik stupňů má zelený?",
+   "field": "Výsledek",
+   "ans": [
+    140
+   ],
+   "hint": "Posouvej rameno doleva.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "180 − 40 = 140."
+  },
+  {
+   "title": "Na polovinu",
+   "q": "Kolik stupňů má polovina úhlu 130°?",
+   "field": "Výsledek",
+   "ans": [
+    65
+   ],
+   "hint": "Rozděl 130 na dvě stejné části.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "130 : 2 = 65."
+  },
+  {
+   "title": "Otočka",
+   "q": "Kolik stupňů chybí od 150° do celé otočky?",
+   "field": "Výsledek",
+   "ans": [
+    210
+   ],
+   "hint": "Započítej i spodní půlkruh.",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "360 − 150 = 210."
+  },
+  {
+   "title": "Střecha",
+   "q": "Trám svírá s vodorovnou přímkou úhel 38°. Kolik stupňů má vedlejší úhel?",
+   "field": "Výsledek",
+   "ans": [
+    142
+   ],
+   "hint": "",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "180 − 38 = 142."
+  },
+  {
+   "title": "Dveře",
+   "q": "Dveře se otevřely o 112°. Kolik stupňů zbývá do půlotáčky?",
+   "field": "Výsledek",
+   "ans": [
+    68
+   ],
+   "hint": "",
+   "tip": "Vedlejší úhly tvoří dohromady 180°. Plná otočka má 360°.",
+   "why": "180 − 112 = 68."
+  }
+ ],
+ "3.1.3": [
+  {
+   "title": "Najdi minimum",
+   "q": "Posouvej bod B. Při jakém posunu od paty kolmice je spojnice nejkratší?",
+   "field": "Výsledek",
+   "ans": [
+    0
+   ],
+   "hint": "Přesuň B přímo pod A.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "B leží v patě kolmice."
+  },
+  {
+   "title": "Změř",
+   "q": "Nastav výšku 4 m. Jak dlouhá je nejkratší spojnice v metrech?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Vynuluj posun.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "Délka kolmice je 4 m."
+  },
+  {
+   "title": "Oklika",
+   "q": "Nastav výšku 4 m a posun 3 m. Kolik metrů měří šikmá spojnice?",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Přečti délku AB.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "3² + 4² = 5²."
+  },
+  {
+   "title": "Úspora",
+   "q": "Při výšce 4 m porovnej posuny 3 a 0 m. Kolik metrů ušetříš?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "Odečti kratší délku od delší.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "5 − 4 = 1."
+  },
+  {
+   "title": "Souměrnost",
+   "q": "Porovnej posuny −3 a 3 při stejné výšce. Která cesta je kratší?",
+   "field": "?Vlevo;Vpravo;Jsou stejné",
+   "ans": [
+    3
+   ],
+   "hint": "Sleduj délku při změně znaménka.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "Obě cesty jsou zrcadlově souměrné."
+  },
+  {
+   "title": "Pata kolmice",
+   "q": "Kolik stupňů svírá nejkratší spojnice s přímkou?",
+   "field": "Výsledek",
+   "ans": [
+    90
+   ],
+   "hint": "Postav spojnici svisle.",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "Kolmice svírají pravý úhel."
+  },
+  {
+   "title": "Trubka",
+   "q": "Kolmá vzdálenost studny od přímé cesty je 8 m. Šikmá trubka měří 10 m. Kolik metrů ušetří nejkratší vedení?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "10 − 8 = 2."
+  },
+  {
+   "title": "Zahrada",
+   "q": "Nejkratší hadice od sudu k přímému plotu měří 6 m. O kolik metrů je delší šikmá hadice délky 10 m?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "",
+   "tip": "Vzdálenost bodu od přímky měříme po kolmici. Šikmá spojnice je delší.",
+   "why": "10 − 6 = 4."
+  }
+ ],
+ "3.1.4": [
+  {
+   "title": "Vrchol",
+   "q": "Přetáhni vrchol C. Kolik stran má stále trojúhelník?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Obejdi obrys.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "Strany jsou AB, BC a CA."
+  },
+  {
+   "title": "Základna",
+   "q": "Pohybuj bodem C. Jaká je délka pevné strany AB v cm?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Sleduj spodní stranu.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "Body A a B se nepohybují."
+  },
+  {
+   "title": "Souměrnost",
+   "q": "Nastav x = 3 a výšku 4. Jaký je trojúhelník podle stran?",
+   "field": "?Rovnostranný;Rovnoramenný;Různostranný",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej AC a BC.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "Dvě strany měří 5 cm."
+  },
+  {
+   "title": "Obvod",
+   "q": "Při x = 3 a výšce 4 urči obvod v cm.",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "Sečti tři délky.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "5 + 5 + 6 = 16."
+  },
+  {
+   "title": "Pravý úhel",
+   "q": "Nastav x = 0. U kterého vrcholu vznikl pravý úhel?",
+   "field": "?A;B;C",
+   "ans": [
+    1
+   ],
+   "hint": "Najdi svislou a vodorovnou stranu.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "AC je kolmá na AB."
+  },
+  {
+   "title": "Lze sestrojit?",
+   "q": "Stačí strany 3 a 4 cm na překlenutí základny 8 cm?",
+   "field": "?Ano;Ne",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej součet 3 + 4 s osmi.",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "7 je méně než 8."
+  },
+  {
+   "title": "Hranice",
+   "q": "Lze sestrojit trojúhelník ze stran 4, 5 a 9 cm?",
+   "field": "?Ano;Ne",
+   "ans": [
+    2
+   ],
+   "hint": "",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "Při rovnosti 4 + 5 = 9 leží body na přímce."
+  },
+  {
+   "title": "Rám",
+   "q": "Která trojice délek v cm vytvoří trojúhelník?",
+   "field": "?2, 4, 7;3, 5, 8;4, 5, 8",
+   "ans": [
+    3
+   ],
+   "hint": "",
+   "tip": "Součet dvou kratších stran musí být větší než nejdelší strana.",
+   "why": "Pouze 4 + 5 je větší než 8."
+  }
+ ],
+ "3.1.5": [
+  {
+   "title": "Začni úsečkou",
+   "q": "Vrať postup na 1. Kolik cm měří AB?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Přečti údaj pod základnou.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "Základna měří 6 cm."
+  },
+  {
+   "title": "Kružítko",
+   "q": "V kroku 2 nastav AC = 4. Jaký poloměr v cm má první kružnice?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Střed leží v A.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "AC je poloměr."
+  },
+  {
+   "title": "Průsečíky",
+   "q": "V kroku 3 nastav AC = 4, BC = 5. Kolik poloh C vidíš?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Podívej se i pod AB.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "Polohy jsou souměrné podle AB."
+  },
+  {
+   "title": "Spoj vrcholy",
+   "q": "V kroku 4 ponech délky 4 a 5. Urči obvod v cm.",
+   "field": "Výsledek",
+   "ans": [
+    15
+   ],
+   "hint": "Připočti AB.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "6 + 4 + 5 = 15."
+  },
+  {
+   "title": "Dotyk",
+   "q": "Nastav oba poloměry na 3 cm v kroku 3. Kolik společných bodů mají kružnice?",
+   "field": "Výsledek",
+   "ans": [
+    1
+   ],
+   "hint": "Sleduj střed AB.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "Kružnice se dotýkají. Trojúhelník nevznikne."
+  },
+  {
+   "title": "Mezera",
+   "q": "Nastav oba poloměry na 2 cm. Kolik cm chybí do dotyku?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Od základny odečti oba poloměry.",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "6 − 2 − 2 = 2."
+  },
+  {
+   "title": "Konstrukce SSS",
+   "q": "AB = 7 cm, AC = 4 cm, BC = 5 cm. Kolik možných bodů C je v celé rovině?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "Kružnice se protínají nad i pod AB."
+  },
+  {
+   "title": "Konstrukce SSS",
+   "q": "AB = 9 cm, AC = 3 cm, BC = 5 cm. Kolik možných bodů C existuje?",
+   "field": "Výsledek",
+   "ans": [
+    0
+   ],
+   "hint": "",
+   "tip": "Bod C musí mít správnou vzdálenost od A i B. Hledej společné body obou kružnic.",
+   "why": "3 + 5 je méně než 9."
+  }
+ ],
+ "3.1.6": [
+  {
+   "title": "Shodnost",
+   "q": "Nastav k = 1. Jsou oba trojúhelníky shodné?",
+   "field": "?Ano;Ne",
+   "ans": [
+    1
+   ],
+   "hint": "Porovnej všechny tři strany.",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "Odpovídající délky jsou stejné."
+  },
+  {
+   "title": "Zvětši",
+   "q": "Nastav k = 2. Kolik cm měří nejkratší strana obrazu?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Zdvojnásob 3.",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "3 × 2 = 6."
+  },
+  {
+   "title": "Najdi měřítko",
+   "q": "Přepona obrazu měří 15 cm. Urči k.",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Původní přepona měří 5 cm.",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "15 : 5 = 3."
+  },
+  {
+   "title": "Obvod",
+   "q": "Při k = 2 urči obvod obrazu v cm.",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "Zdvojnásob původní obvod.",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "2 × (3 + 4 + 5) = 24."
+  },
+  {
+   "title": "Úhly",
+   "q": "Při k = 3 urči velikost pravého úhlu obrazu ve stupních.",
+   "field": "Výsledek",
+   "ans": [
+    90
+   ],
+   "hint": "Změnil se tvar?",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "Úhly se zachovají."
+  },
+  {
+   "title": "Obsah",
+   "q": "Kolikrát se při k = 2 zvětší obsah?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Zdvojnásob základnu i výšku.",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "2 × 2 = 4."
+  },
+  {
+   "title": "Plán",
+   "q": "Strana 7 cm se zvětší na 21 cm. Na kolik cm se zvětší strana 4 cm?",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "21 : 7 = 3, tedy 4 × 3 = 12."
+  },
+  {
+   "title": "Fotografie",
+   "q": "Délky se zvětší čtyřikrát. Kolikrát se zvětší plocha?",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "",
+   "tip": "Při zvětšení k-krát se délky násobí k a obsahy k². Úhly se nemění.",
+   "why": "4² = 16."
+  }
+ ],
+ "3.1.7": [
+  {
+   "title": "Vrcholy",
+   "q": "Kolik vrcholů má obdélník?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Obejdi rohy.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "Každé dvě sousední strany mají společný vrchol."
+  },
+  {
+   "title": "Pravé úhly",
+   "q": "Změň délky stran. Kolik pravých úhlů zůstane?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Sleduj rohy.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "Každý úhel má 90°."
+  },
+  {
+   "title": "Čtverec",
+   "q": "Nastav délku 5. Jakou šířku potřebuješ pro čtverec?",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Porovnej sousední strany.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "Všechny strany musí měřit 5."
+  },
+  {
+   "title": "Oplocení",
+   "q": "Nastav 7 × 4 cm. Kolik cm měří obvod?",
+   "field": "Výsledek",
+   "ans": [
+    22
+   ],
+   "hint": "Počítej každou délku dvakrát.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "2 × (7 + 4) = 22."
+  },
+  {
+   "title": "Dlaždice",
+   "q": "Kolik jednotkových čtverců pokryje obdélník 7 × 4?",
+   "field": "Výsledek",
+   "ans": [
+    28
+   ],
+   "hint": "Počítej řady.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "4 řady po 7 dávají 28."
+  },
+  {
+   "title": "Stejný obvod",
+   "q": "Zkus 6 × 5 místo 7 × 4. O kolik jednotek se zvětšil obsah?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej počty polí.",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "30 − 28 = 2."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Čtverec má stranu 9 cm. Urči obvod a obsah.",
+   "field": "Obvod (cm);Obsah (cm²)",
+   "ans": [
+    36,
+    81
+   ],
+   "hint": "",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "4 × 9 = 36, 9² = 81."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Obdélník měří 11 × 4 cm. Urči obvod a obsah.",
+   "field": "Obvod (cm);Obsah (cm²)",
+   "ans": [
+    30,
+    44
+   ],
+   "hint": "",
+   "tip": "Obdélník má protější strany stejně dlouhé. Čtverec má navíc všechny strany stejné.",
+   "why": "2 × 15 = 30, 11 × 4 = 44."
+  }
+ ],
+ "3.1.8": [
+  {
+   "title": "Základna",
+   "q": "Vrať konstrukci na krok 1. Kolik cm měří AB?",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Čti pod úsečkou.",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "AB měří 5 cm."
+  },
+  {
+   "title": "Paprsek",
+   "q": "V kroku 2 nastav 60°. Jaký je úhel BAD?",
+   "field": "?Ostrý;Tupý;Pravý",
+   "ans": [
+    1
+   ],
+   "hint": "Porovnej s 90°.",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "60° je ostrý úhel."
+  },
+  {
+   "title": "Rovnoběžky",
+   "q": "V kroku 3 sleduj čárkované čáry. Která strana je rovnoběžná s AB?",
+   "field": "?AD;DC;BC",
+   "ans": [
+    2
+   ],
+   "hint": "Sleduj vodorovný směr.",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "AB a DC jsou protější strany."
+  },
+  {
+   "title": "Dokonči",
+   "q": "V kroku 4 odečti délku BC v cm.",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Porovnej s AD.",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "BC = AD = 3 cm."
+  },
+  {
+   "title": "Sousední úhly",
+   "q": "Při úhlu 60° u A urči úhel u B ve stupních.",
+   "field": "Výsledek",
+   "ans": [
+    120
+   ],
+   "hint": "Doplň do 180°.",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "180 − 60 = 120."
+  },
+  {
+   "title": "Změň sklon",
+   "q": "Přepni z 60° na 90°. Kolik cm měří nyní obvod?",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "Změnily se délky stran?",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "2 × (5 + 3) = 16."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Rovnoběžník má strany 8 a 5 cm a úhel 70°. Urči obvod a sousední úhel.",
+   "field": "Obvod (cm);Úhel (°)",
+   "ans": [
+    26,
+    110
+   ],
+   "hint": "",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "2 × 13 = 26 a 180 − 70 = 110."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Strany rovnoběžníku měří 9 a 4 cm, úhel je 105°. Urči obvod a sousední úhel.",
+   "field": "Obvod (cm);Úhel (°)",
+   "ans": [
+    26,
+    75
+   ],
+   "hint": "",
+   "tip": "Protilehlé strany rovnoběžníku jsou rovnoběžné a stejně dlouhé. Sousední úhly dávají 180°.",
+   "why": "2 × 13 = 26 a 180 − 105 = 75."
+  }
+ ],
+ "3.1.9": [
+  {
+   "title": "Rozděl",
+   "q": "Kolik trojúhelníků vznikne jedním řezem po úhlopříčce?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Počítej barvy.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "Na každé straně řezu je jeden."
+  },
+  {
+   "title": "Porovnej",
+   "q": "Změň rozměry. Který díl má větší obsah?",
+   "field": "?Zelený;Oranžový;Jsou stejné",
+   "ans": [
+    3
+   ],
+   "hint": "Porovnej základny i výšky.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "Otočením o 180° kolem středu se díly překryjí."
+  },
+  {
+   "title": "Celek",
+   "q": "Nastav obdélník 8 × 6 cm. Kolik cm² má celek?",
+   "field": "Výsledek",
+   "ans": [
+    48
+   ],
+   "hint": "Vynásob rozměry.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "8 × 6 = 48."
+  },
+  {
+   "title": "Polovina",
+   "q": "Kolik cm² má každý díl obdélníku 8 × 6 cm?",
+   "field": "Výsledek",
+   "ans": [
+    24
+   ],
+   "hint": "Rozděl celek na dvě části.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "48 : 2 = 24."
+  },
+  {
+   "title": "Čtverec",
+   "q": "Nastav 6 × 6 cm. Kolik stupňů má nejmenší úhel jednoho dílu?",
+   "field": "Výsledek",
+   "ans": [
+    45
+   ],
+   "hint": "Úhlopříčka půlí pravý úhel čtverce.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "90 : 2 = 45."
+  },
+  {
+   "title": "Zpětný výpočet",
+   "q": "Jeden díl má 15 cm². Šířka je 5 cm. Urči délku v cm.",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Nejprve slož oba díly.",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "30 : 5 = 6."
+  },
+  {
+   "title": "Samostatně · Sklo",
+   "q": "Sklo 12 × 7 dm rozřízneš po úhlopříčce. Kolik dm² má jeden díl?",
+   "field": "Výsledek",
+   "ans": [
+    42
+   ],
+   "hint": "",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "12 × 7 : 2 = 42."
+  },
+  {
+   "title": "Samostatně · Vlajka",
+   "q": "Trojúhelníková polovina obdélníku má 36 cm². Jedna strana obdélníku měří 8 cm. Kolik cm měří druhá?",
+   "field": "Výsledek",
+   "ans": [
+    9
+   ],
+   "hint": "",
+   "tip": "Úhlopříčka rozděluje obdélník na dva shodné pravoúhlé trojúhelníky.",
+   "why": "2 × 36 : 8 = 9."
+  }
+ ],
+ "3.2.1": [
+  {
+   "title": "Přepona",
+   "q": "Která strana v modelu leží proti pravému úhlu?",
+   "field": "?a;b;c",
+   "ans": [
+    3
+   ],
+   "hint": "Hledej šikmou stranu.",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "Přepona c je nejdelší."
+  },
+  {
+   "title": "První čtverec",
+   "q": "Nastav a = 3. Urči obsah čtverce nad a.",
+   "field": "Výsledek",
+   "ans": [
+    9
+   ],
+   "hint": "Vynásob a samo sebou.",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "3² = 9."
+  },
+  {
+   "title": "Druhý čtverec",
+   "q": "Nastav b = 4. Urči b².",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "Spočítej políčka.",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "4² = 16."
+  },
+  {
+   "title": "Spočítej plochy",
+   "q": "Nastav 3 a 4. Jaký je obsah čtverce nad přeponou?",
+   "field": "Výsledek",
+   "ans": [
+    25
+   ],
+   "hint": "Sečti oba menší obsahy.",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "9 + 16 = 25."
+  },
+  {
+   "title": "Najdi délku",
+   "q": "Při odvěsnách 3 a 4 urči c.",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Které číslo má druhou mocninu 25?",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "Odmocnina z 25 je 5."
+  },
+  {
+   "title": "Obráceně",
+   "q": "Nastav a = 6. Najdi b tak, aby c = 10.",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Od 100 odečti 36.",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "b² = 64, tedy b = 8."
+  },
+  {
+   "title": "Samostatně · Žebřík",
+   "q": "Pata žebříku je 5 m od zdi, vrchol 12 m vysoko. Jak dlouhý je žebřík v metrech?",
+   "field": "Výsledek",
+   "ans": [
+    13
+   ],
+   "hint": "",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "√(25 + 144) = 13."
+  },
+  {
+   "title": "Samostatně · Hřiště",
+   "q": "Hřiště měří 9 × 12 m. Kolik metrů je dlouhá úhlopříčka?",
+   "field": "Výsledek",
+   "ans": [
+    15
+   ],
+   "hint": "",
+   "tip": "Pro pravoúhlý trojúhelník platí a² + b² = c². Přepona c leží proti pravému úhlu.",
+   "why": "√(81 + 144) = 15."
+  }
+ ],
+ "3.2.2": [
+  {
+   "title": "Protilehlá",
+   "q": "Nastav výšku 3 a základnu 4. Která délka leží proti α?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Která strana se nedotýká α?",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "Je to výška 3."
+  },
+  {
+   "title": "Přilehlá",
+   "q": "Při výšce 3 a základně 4 urči délku přilehlé odvěsny.",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Vyber vodorovnou stranu.",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "Přilehlá odvěsna měří 4."
+  },
+  {
+   "title": "Sinus",
+   "q": "Výška je 3 a základna 4. Urči sin α desetinným číslem.",
+   "field": "Výsledek",
+   "ans": [
+    600
+   ],
+   "hint": "Vyděl výšku přeponou.",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "3 : 5 = 0,6.",
+   "scale": 1000
+  },
+  {
+   "title": "Kosinus",
+   "q": "Pro stejný trojúhelník s výškou 3 a základnou 4 urči cos α.",
+   "field": "Výsledek",
+   "ans": [
+    800
+   ],
+   "hint": "Použij základnu a přeponu.",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "4 : 5 = 0,8.",
+   "scale": 1000
+  },
+  {
+   "title": "Tangens",
+   "q": "Výška je 3 a základna 4. Urči tg α.",
+   "field": "Výsledek",
+   "ans": [
+    750
+   ],
+   "hint": "Vyděl výšku základnou.",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "3 : 4 = 0,75.",
+   "scale": 1000
+  },
+  {
+   "title": "Zvětšení",
+   "q": "Nastav výšku 6 a základnu 8. Jaký je tg α?",
+   "field": "Výsledek",
+   "ans": [
+    750
+   ],
+   "hint": "Porovnej s menším trojúhelníkem.",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "6 : 8 = 3 : 4.",
+   "scale": 1000
+  },
+  {
+   "title": "Samostatně · Poměr",
+   "q": "Protilehlá odvěsna měří 5 a přilehlá 8. Urči tg α.",
+   "field": "Výsledek",
+   "ans": [
+    625
+   ],
+   "hint": "",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "5 : 8 = 0,625.",
+   "scale": 1000
+  },
+  {
+   "title": "Samostatně · Poměr",
+   "q": "Přepona měří 10 a přilehlá odvěsna 6. Urči cos α.",
+   "field": "Výsledek",
+   "ans": [
+    600
+   ],
+   "hint": "",
+   "tip": "Pro vyznačený úhel α je sin α = protilehlá / přepona, cos α = přilehlá / přepona a tg α = protilehlá / přilehlá.",
+   "why": "6 : 10 = 0,6.",
+   "scale": 1000
+  }
+ ],
+ "3.2.3": [
+  {
+   "title": "Žebřík",
+   "q": "Kterou stranu tvoří žebřík?",
+   "field": "?Odvěsnu;Přeponu",
+   "ans": [
+    2
+   ],
+   "hint": "Najdi pravý úhel u zdi.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "Žebřík leží proti pravému úhlu."
+  },
+  {
+   "title": "Sklon",
+   "q": "Při stejné délce zvyš úhel z 30° na 60°. Co udělá vrchol?",
+   "field": "?Stoupne;Klesne;Zůstane",
+   "ans": [
+    1
+   ],
+   "hint": "Sleduj horní konec.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "Sinus v tomto rozsahu roste."
+  },
+  {
+   "title": "Výška",
+   "q": "Nastav 6 m a 30°. Kolik metrů vysoko dosáhne?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Sinus 30° je 0,5.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "6 × 0,5 = 3."
+  },
+  {
+   "title": "Odstup",
+   "q": "Nastav 6 m a 60°. Kolik metrů od zdi je pata?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Kosinus 60° je 0,5.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "6 × 0,5 = 3."
+  },
+  {
+   "title": "Zaokrouhli",
+   "q": "Nastav 5 m a 60°. Urči výšku v m na dvě desetinná místa.",
+   "field": "Výsledek",
+   "ans": [
+    4330
+   ],
+   "hint": "Vynásob 5 přibližně číslem 0,866.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "5 × sin 60° ≈ 4,33 m.",
+   "scale": 1000
+  },
+  {
+   "title": "Stejné délky",
+   "q": "Při jakém úhlu ve stupních je výška stejná jako odstup?",
+   "field": "Výsledek",
+   "ans": [
+    45
+   ],
+   "hint": "Rozděl zbývajících 90° na poloviny.",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "Obě odvěsny jsou shodné."
+  },
+  {
+   "title": "Samostatně · Rampa",
+   "q": "Rampa délky 8 m stoupá pod úhlem 30° k zemi. Kolik metrů překoná na výšku?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "8 × sin 30° = 4."
+  },
+  {
+   "title": "Samostatně · Lano",
+   "q": "Lano délky 9 m svírá se zemí 60°. Kolik metrů měří jeho vodorovný průmět?",
+   "field": "Výsledek",
+   "ans": [
+    4500
+   ],
+   "hint": "",
+   "tip": "Výška na zdi je délka žebříku krát sinus úhlu se zemí. Vodorovná vzdálenost využívá kosinus.",
+   "why": "9 × cos 60° = 4,5.",
+   "scale": 1000
+  }
+ ],
+ "3.2.4": [
+  {
+   "title": "Výška",
+   "q": "Nastav výšku 4 a posouvej C jen vodorovně. Kolik jednotek měří výška teď?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Sleduj kolmici.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "Vodorovný posun výšku nemění."
+  },
+  {
+   "title": "Doplň",
+   "q": "Nastav základnu 8 a výšku 5. Jaký obsah má celý pomocný obdélník?",
+   "field": "Výsledek",
+   "ans": [
+    40
+   ],
+   "hint": "Vynásob rozměry.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "8 × 5 = 40."
+  },
+  {
+   "title": "Polovina",
+   "q": "Při základně 8 a výšce 5 urči obsah trojúhelníku.",
+   "field": "Výsledek",
+   "ans": [
+    20
+   ],
+   "hint": "Vezmi polovinu obdélníku.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "40 : 2 = 20."
+  },
+  {
+   "title": "Posuň vrchol",
+   "q": "Měň jen vodorovnou polohu C. Co se děje s obsahem?",
+   "field": "?Roste;Nemění se;Klesá",
+   "ans": [
+    2
+   ],
+   "hint": "Sleduj základnu a výšku.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "Součin se nemění."
+  },
+  {
+   "title": "Zdvojnásob",
+   "q": "Při stejné základně změň výšku ze 3 na 6. Kolikrát vzrostl obsah?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej výšky.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "6 : 3 = 2."
+  },
+  {
+   "title": "Najdi výšku",
+   "q": "Základna je 8 a obsah 24. Najdi výšku.",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Zdvojnásob obsah.",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "48 : 8 = 6."
+  },
+  {
+   "title": "Samostatně · Záhon",
+   "q": "Základna je 9 m, výška 4 m. Kolik m² má trojúhelník?",
+   "field": "Výsledek",
+   "ans": [
+    18
+   ],
+   "hint": "",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "9 × 4 : 2 = 18."
+  },
+  {
+   "title": "Samostatně · Štít",
+   "q": "Trojúhelníkový štít má obsah 15 m² a základnu 10 m. Kolik metrů je vysoký?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "",
+   "tip": "Obsah trojúhelníku je polovina součinu základny a kolmé výšky.",
+   "why": "30 : 10 = 3."
+  }
+ ],
+ "3.2.5": [
+  {
+   "title": "Základny",
+   "q": "Kolik základen má lichoběžník?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Sleduj vodorovné strany.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "Jde o dvě rovnoběžné strany."
+  },
+  {
+   "title": "Součet",
+   "q": "Nastav horní základnu 6. Kolik měří obě základny dohromady?",
+   "field": "Výsledek",
+   "ans": [
+    16
+   ],
+   "hint": "Dolní základna je 10.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "10 + 6 = 16."
+  },
+  {
+   "title": "Střední příčka",
+   "q": "Základny měří 6 a 10. Jaký je jejich průměr?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Rozděl součet na poloviny.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "16 : 2 = 8."
+  },
+  {
+   "title": "Plocha",
+   "q": "Základny 6 a 10, výška 4. Urči obsah.",
+   "field": "Výsledek",
+   "ans": [
+    32
+   ],
+   "hint": "Vynásob průměr výškou.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "8 × 4 = 32."
+  },
+  {
+   "title": "Zvětši výšku",
+   "q": "Při základnách 6 a 10 zvýš výšku ze 4 na 5. O kolik vzrostl obsah?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Porovnej dvě plochy.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "40 − 32 = 8."
+  },
+  {
+   "title": "Dopočítej",
+   "q": "Při výšce 4 je obsah 36. Jak dlouhá je horní základna, když dolní je 10?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Najdi průměr a zdvojnásob ho.",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "2 × 9 − 10 = 8."
+  },
+  {
+   "title": "Samostatně · Pole",
+   "q": "Základny měří 12 a 8 m, výška 7 m. Urči obsah v m².",
+   "field": "Výsledek",
+   "ans": [
+    70
+   ],
+   "hint": "",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "20 × 7 : 2 = 70."
+  },
+  {
+   "title": "Samostatně · Záhon",
+   "q": "Základny měří 9 a 5 m, obsah 42 m². Urči výšku v m.",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "",
+   "tip": "Obsah lichoběžníku je průměr délek rovnoběžných základen krát kolmá výška.",
+   "why": "42 : 7 = 6."
+  }
+ ],
+ "3.2.6": [
+  {
+   "title": "Začni čtvercem",
+   "q": "Nastav 4 vrcholy. Kolik trojúhelníků vidíš?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Počítej oddělené části.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "4 − 2 = 2."
+  },
+  {
+   "title": "Přidej vrchol",
+   "q": "Nastav pětiúhelník. Kolik trojúhelníků vzniklo?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Sleduj, co přibylo.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "5 − 2 = 3."
+  },
+  {
+   "title": "Úhlopříčky",
+   "q": "Kolik úhlopříček vede z jednoho vrcholu šestiúhelníku?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Vynech sebe a dva sousedy.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "6 − 3 = 3."
+  },
+  {
+   "title": "Součet",
+   "q": "Kolik stupňů dávají vnitřní úhly šestiúhelníku?",
+   "field": "Výsledek",
+   "ans": [
+    720
+   ],
+   "hint": "Vynásob počet trojúhelníků číslem 180.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "4 × 180 = 720."
+  },
+  {
+   "title": "Jeden úhel",
+   "q": "Kolik stupňů má jeden vnitřní úhel pravidelného šestiúhelníku?",
+   "field": "Výsledek",
+   "ans": [
+    120
+   ],
+   "hint": "Rozděl 720 na šest dílů.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "720 : 6 = 120."
+  },
+  {
+   "title": "Pátrej",
+   "q": "Součet úhlů je 1080°. Kolik má útvar vrcholů?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Najdi počet trojúhelníků a přičti dva.",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "1080 : 180 + 2 = 8."
+  },
+  {
+   "title": "Samostatně · Devítiúhelník",
+   "q": "Urči součet vnitřních úhlů konvexního devítiúhelníku ve stupních.",
+   "field": "Výsledek",
+   "ans": [
+    1260
+   ],
+   "hint": "",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "7 × 180 = 1260."
+  },
+  {
+   "title": "Samostatně · Desetiúhelník",
+   "q": "Kolik stupňů má jeden vnitřní úhel pravidelného desetiúhelníku?",
+   "field": "Výsledek",
+   "ans": [
+    144
+   ],
+   "hint": "",
+   "tip": "Z jednoho vrcholu konvexního n-úhelníku vznikne n − 2 trojúhelníků. Každý přidá 180°.",
+   "why": "8 × 180 : 10 = 144."
+  }
+ ],
+ "3.2.7": [
+  {
+   "title": "Okraj",
+   "q": "Který pojem označuje jen hranici záhonu?",
+   "field": "?Kruh;Kružnice",
+   "ans": [
+    2
+   ],
+   "hint": "Představ si obrubu.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "Kruh zahrnuje i vnitřek."
+  },
+  {
+   "title": "Průměr",
+   "q": "Nastav poloměr 3 m. Kolik metrů má průměr?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Spoj dva poloměry.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "2 × 3 = 6."
+  },
+  {
+   "title": "Poloměr",
+   "q": "Průměr je 4 m. Nastav odpovídající poloměr v m.",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Rozděl průměr napůl.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "4 : 2 = 2."
+  },
+  {
+   "title": "Obruba",
+   "q": "Pro r = 2 m urči délku obruby v metrech. Použij π = 3,14.",
+   "field": "Výsledek",
+   "ans": [
+    12560
+   ],
+   "hint": "Násob průměr číslem 3,14.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "4 × 3,14 = 12,56.",
+   "scale": 1000
+  },
+  {
+   "title": "Mulč",
+   "q": "Pro r = 3 m urči plochu v m². Použij π = 3,14.",
+   "field": "Výsledek",
+   "ans": [
+    28260
+   ],
+   "hint": "Nejdřív umocni poloměr.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "9 × 3,14 = 28,26.",
+   "scale": 1000
+  },
+  {
+   "title": "Zvětši",
+   "q": "Změň poloměr ze 2 na 4. Kolikrát vzrostla plocha?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Porovnej druhé mocniny.",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "16 : 4 = 4."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Záhon má průměr 10 m. Urči délku obruby a obsah. Použij π = 3,14.",
+   "field": "Obruba (m);Obsah (m²)",
+   "ans": [
+    31400,
+    78500
+   ],
+   "hint": "",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "r = 5, násobíme 10 a 25 číslem 3,14.",
+   "scale": 1000
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Záhon má poloměr 4 m. Urči délku obruby a obsah. Použij π = 3,14.",
+   "field": "Obruba (m);Obsah (m²)",
+   "ans": [
+    25120,
+    50240
+   ],
+   "hint": "",
+   "tip": "Průměr d = 2r. Délka kružnice je πd, obsah kruhu πr². Počítej s π ≈ 3,14.",
+   "why": "d = 8 a r² = 16.",
+   "scale": 1000
+  }
+ ],
+ "3.2.8": [
+  {
+   "title": "Celá deska",
+   "q": "Původní deska měří 8 × 5 dm. Urči obsah v dm².",
+   "field": "Výsledek",
+   "ans": [
+    40
+   ],
+   "hint": "Započítej i oranžový díl.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "8 × 5 = 40."
+  },
+  {
+   "title": "Výřez",
+   "q": "Nastav výřez 2 × 3 dm. Kolik dm² odpadne?",
+   "field": "Výsledek",
+   "ans": [
+    6
+   ],
+   "hint": "Vynásob rozměry rohu.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "2 × 3 = 6."
+  },
+  {
+   "title": "Zbytek",
+   "q": "Kolik dm² zbude po odebrání rohu 2 × 3 dm?",
+   "field": "Výsledek",
+   "ans": [
+    34
+   ],
+   "hint": "Odečti výřez od 40.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "40 − 6 = 34."
+  },
+  {
+   "title": "Okraj",
+   "q": "Kolik dm měřil obvod celé desky před řezem?",
+   "field": "Výsledek",
+   "ans": [
+    26
+   ],
+   "hint": "Sečti čtyři strany.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "2 × (8 + 5) = 26."
+  },
+  {
+   "title": "Po řezu",
+   "q": "Jak se změní obvod po vyříznutí rohu 2 × 3 dm?",
+   "field": "?Zvětší se;Nezmění se;Zmenší se",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej ztracené a nové hrany.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "Pět dm ubylo a pět přibylo."
+  },
+  {
+   "title": "Navrhni výřez",
+   "q": "Chceme ponechat 28 dm². Jak hluboký v dm musí být výřez široký 4 dm?",
+   "field": "Výsledek",
+   "ans": [
+    3
+   ],
+   "hint": "Nejdřív zjisti odebranou plochu.",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "(40 − 28) : 4 = 3."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Z desky 10 × 6 cm odřízni roh 3 × 2 cm. Urči nový obvod a obsah.",
+   "field": "Obvod (cm);Obsah (cm²)",
+   "ans": [
+    32,
+    54
+   ],
+   "hint": "",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "Obvod je stejný, zbývá 60 − 6."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Z desky 9 × 8 cm odřízni roh 4 × 3 cm. Urči nový obvod a obsah.",
+   "field": "Obvod (cm);Obsah (cm²)",
+   "ans": [
+    34,
+    60
+   ],
+   "hint": "",
+   "tip": "Od celé plochy odečti výřez. U pravoúhlého rohového výřezu dvě nové hrany nahradí stejně dlouhé původní.",
+   "why": "Obvod je stejný, zbývá 72 − 12."
+  }
+ ],
+ "3.2.9": [
+  {
+   "title": "Rozlož",
+   "q": "Kolik dílů vytvoří obě úhlopříčky čtverce?",
+   "field": "Výsledek",
+   "ans": [
+    4
+   ],
+   "hint": "Počítej od středu.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "Každé straně odpovídá jeden díl."
+  },
+  {
+   "title": "Střed",
+   "q": "Kolik stupňů má úhel mezi úhlopříčkami čtverce?",
+   "field": "Výsledek",
+   "ans": [
+    90
+   ],
+   "hint": "Sleduj jejich průsečík.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "Úhlopříčky jsou kolmé."
+  },
+  {
+   "title": "Polovina",
+   "q": "Nastav d = 10. Kolik měří úsek od středu k vrcholu?",
+   "field": "Výsledek",
+   "ans": [
+    5
+   ],
+   "hint": "Střed půlí úhlopříčku.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "10 : 2 = 5."
+  },
+  {
+   "title": "Jeden díl",
+   "q": "Při d = 10 urči obsah jednoho dílu.",
+   "field": "Výsledek",
+   "ans": [
+    12500
+   ],
+   "hint": "Odvěsny mají délku 5.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "5 × 5 : 2 = 12,5.",
+   "scale": 1000
+  },
+  {
+   "title": "Slož celek",
+   "q": "Urči obsah čtverce s d = 10.",
+   "field": "Výsledek",
+   "ans": [
+    50
+   ],
+   "hint": "Sečti čtyři stejné části.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "4 × 12,5 = 50."
+  },
+  {
+   "title": "Najdi rozměr",
+   "q": "Při jaké úhlopříčce má čtverec obsah 32?",
+   "field": "Výsledek",
+   "ans": [
+    8
+   ],
+   "hint": "Zdvojnásob obsah a odmocni.",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "√64 = 8."
+  },
+  {
+   "title": "Samostatně · Dlaždice",
+   "q": "Úhlopříčka čtverce je 14 cm. Urči obsah v cm².",
+   "field": "Výsledek",
+   "ans": [
+    98
+   ],
+   "hint": "",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "196 : 2 = 98."
+  },
+  {
+   "title": "Samostatně · Okno",
+   "q": "Čtvercové okno má obsah 72 dm². Urči úhlopříčku v dm.",
+   "field": "Výsledek",
+   "ans": [
+    12
+   ],
+   "hint": "",
+   "tip": "Úhlopříčky čtverce se půlí a jsou kolmé. Čtyři trojúhelníky mají dohromady obsah d² : 2.",
+   "why": "√144 = 12."
+  }
+ ],
+ "3.3": [
+  {
+   "title": "Plot",
+   "q": "Změň délku. Kolik metrů měří celý plot, když součet sousedních stran je 15 m?",
+   "field": "Výsledek",
+   "ans": [
+    30
+   ],
+   "hint": "Obě strany se opakují.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "2 × 15 = 30."
+  },
+  {
+   "title": "Druhá strana",
+   "q": "Nastav délku 6 m. Kolik m měří druhá strana?",
+   "field": "Výsledek",
+   "ans": [
+    9
+   ],
+   "hint": "Od poloviny obvodu odečti 6.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "15 − 6 = 9."
+  },
+  {
+   "title": "Trávník",
+   "q": "Při délce 6 m urči plochu v m².",
+   "field": "Výsledek",
+   "ans": [
+    54
+   ],
+   "hint": "Vynásob sousední strany.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "6 × 9 = 54."
+  },
+  {
+   "title": "Porovnání",
+   "q": "O kolik m² vzroste plocha při změně délky z 6 na 7 m?",
+   "field": "Výsledek",
+   "ans": [
+    2
+   ],
+   "hint": "Porovnej obě plochy.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "56 − 54 = 2."
+  },
+  {
+   "title": "Maximum",
+   "q": "Najdi největší plochu v m² pro celočíselné strany a obvod 30 m.",
+   "field": "Výsledek",
+   "ans": [
+    56
+   ],
+   "hint": "Hledej co nejbližší délky.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "7 × 8 = 56."
+  },
+  {
+   "title": "Zkratka",
+   "q": "Nastav délku 3 m. Urči úhlopříčku v metrech na dvě desetinná místa.",
+   "field": "Výsledek",
+   "ans": [
+    12370
+   ],
+   "hint": "Použij odmocninu ze součtu čtverců stran.",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "√(9 + 144) ≈ 12,37.",
+   "scale": 1000
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Obdélník má obvod 28 m a jednu stranu 6 m. Urči obsah a úhlopříčku.",
+   "field": "Obsah (m²);Úhlopříčka (m)",
+   "ans": [
+    48,
+    10
+   ],
+   "hint": "",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "Druhá strana je 8 m. √(36 + 64) = 10."
+  },
+  {
+   "title": "Samostatně · Dvě hodnoty",
+   "q": "Obdélník má obvod 34 m a jednu stranu 5 m. Urči obsah a úhlopříčku.",
+   "field": "Obsah (m²);Úhlopříčka (m)",
+   "ans": [
+    60,
+    13
+   ],
+   "hint": "",
+   "tip": "Při stejném obvodu zůstává součet sousedních stran stejný. Obsah se může měnit.",
+   "why": "Druhá strana je 12 m. √(25 + 144) = 13."
+  }
  ]
 };
 
@@ -7254,6 +8988,162 @@ function diagram393(id,k,m,slider,pick){
 }
 
 ;
+// Jednotky modelů jsou nezávislé na velikosti obrazovky.
+function init41(id,k){
+ const start={
+ '3.1.1':{mode:1},'3.1.2':{u:45},'3.1.3':{h:4,x:2},'3.1.4':{x:2,h:4},'3.1.5':{p:4,q:5,s:Math.min(4,k+1)},
+ '3.1.6':{m:1},'3.1.7':{w:7,h:4},'3.1.8':{u:60,s:Math.min(4,k+1)},'3.1.9':{w:8,h:6},
+ '3.2.1':{w:3,h:4},'3.2.2':{w:4,h:3},'3.2.3':{l:6,u:30},'3.2.4':{w:8,h:4,x:3},
+ '3.2.5':{w:6,h:4},'3.2.6':{n:4},'3.2.7':{r:2},'3.2.8':{w:2,h:3},'3.2.9':{d:10},'3.3':{w:6}};
+ return start[id]
+}
+function drag41(e){
+ const el=byId('art38'),m=state38().m,svg=el.querySelector('svg');
+ if(!e.target.hasAttribute('data-grip'))return;
+ const inv=svg.getScreenCTM().inverse();
+ el.setPointerCapture(e.pointerId);
+ const put=(key,v,min,max)=>{
+  v=Math.max(min,Math.min(max,Math.round(v)));
+  byId('range38'+key).value=v;slide38(key,v)
+ };
+ el.onpointermove=ev=>{
+  const pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(inv);
+  put('x',(pt.x-40)/30,0,m.w||6);
+  put('h',(200-pt.y)/30,1,6)
+ };
+ el.onlostpointercapture=()=>el.onpointermove=null
+}
+function diagram41(id,k,m,slider,pick){
+ let g='',label='',info='',controls='';
+ const green='#106957',orange='#b54a12',blue='#215998',mint='#b7e5d7',gold='#ffd394';
+ const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
+ const line=(x,y,X,Y,c=green,d='')=>g+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="'+d+'"/>';
+ const poly=(ps,f=mint,c=green)=>g+='<polygon points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="'+f+'" stroke="'+c+'" stroke-width="2"/>';
+ const box=(x,y,w,h,f=mint,c=green)=>poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],f,c);
+ const dot=(x,y,r=4,c=green,f=c,grip=false)=>g+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="2" '+(grip?'data-grip="1" style="cursor:grab;touch-action:none"':'')+'/>';
+ const txt=(x,y,t,c='#183e3c')=>g+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="16" font-weight="650">'+t+'</text>';
+ const add=(...a)=>controls+=slider(...a);
+ const {w,h,x,s,u,p,q,n,d,l,r}=m,rad=Math.PI/180;
+ const root=Math.hypot(w,h);
+ const grid=(X,Y,a,b,size)=>{
+  box(X,Y,a*size,b*size);
+  for(let i=1;i<a;i++)line(X+i*size,Y,X+i*size,Y+b*size,'#ffffff');
+  for(let i=1;i<b;i++)line(X,Y+i*size,X+a*size,Y+i*size,'#ffffff')
+ };
+ switch(id){
+ case '3.1.1':{
+  label='Kde čára končí?';const i=m.mode;
+  controls=pick('mode', ['Úsečka','Polopřímka','Přímka','Různoběžky','Rovnoběžky','Kolmice'].map((a,b)=>[b+1,a]));
+  const y=i===5?70:115;
+  line(35,y,305,y);
+  if(i<3)dot(35,y);else poly([[25,y],[40,y-7],[40,y+7]],green);
+  if(i===1)dot(305,y);else poly([[315,y],[300,y-7],[300,y+7]],green);
+  if(i===4)line(55,195,285,35,orange);
+  if(i===5)line(35,160,305,160,orange);
+  if(i===6){line(170,20,170,210,orange);box(170,98,17,17,'none')}
+  info=i<4?'Šipka ukazuje, kam čára pokračuje.':'Představ si, že obě přímky pokračují dál.';break}
+ case '3.1.2':{
+  label='Úhloměr';add('u','Úhel (°)',0,180);
+  const a=(v,R)=>[170+R*Math.cos(v*rad),186-R*Math.sin(v*rad)];
+  for(let j=0;j<180;j++){line(...a(j,109),...a(j+1,109),j<u?green:orange)}
+  for(let j=0;j<=180;j+=5){
+   line(...a(j,111),...a(j,j%30?117:123));
+   if(!(j%30)){let [X,Y]=a(j,139);txt(X,Y+5,j)}
+  }
+  line(20,186,320,186);line(170,186,...a(u,108),blue);dot(170,186);
+  info='Zelený oblouk '+u+'° · oranžový '+(180-u)+'°';break}
+ case '3.1.3':{
+  label='Cesta z bodu A';add('h','Výška (m)',1,6);add('x','Posun (m)',-5,5);
+  line(10,195,330,195);line(170,195,170,195-h*26,blue,'5 4');
+  line(170,195-h*26,170+x*26,195,orange);dot(170,195-h*26);dot(170+x*26,195);
+  txt(170,183-h*26,'A');txt(170+x*26,217,'B');box(170,181,14,14,'none');
+  info='AB ≈ '+fmt(Math.hypot(x,h))+' m · kolmice '+h+' m';break}
+ case '3.1.4':case '3.2.4':{
+  const a=w||6,X=40+30*x,Y=200-30*h;
+  label='Táhni oranžový bod C';
+  if(w){add('w','Základna',4,9);box(40,Y,30*a,h*30,'#fef1db',orange)}
+  add('x','Poloha x',0,a);add('h','Výška',1,6);
+  poly([[40,200],[X,Y],[40+30*a,200]]);line(X,Y,X,200,blue,'4 4');
+  txt(36,221,'A');txt(40+30*a,221,'B');txt(40+15*a,221,a);txt(X>275?X-26:X+26,Y+3,'C');
+  dot(X,Y,14,orange,gold,true);
+  info=w?'Obsah trojúhelníku '+fmt(a*h/2)+' · obdélníku '+a*h:'AB = 6 cm · AC ≈ '+fmt(Math.hypot(x,h))+' cm · BC ≈ '+fmt(Math.hypot(a-x,h))+' cm';break}
+ case '3.1.5':{
+  label=['','1. Narýsuj AB','2. Kružnice se středem A','3. Přidej kružnici se středem B','4. Spoj průsečík s A a B'][s];
+  controls='<b>Postup konstrukce</b>'+pick('s',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]);if(s>=2)add('p','AC (cm)',2,5);if(s>=3)add('q','BC (cm)',2,5);
+  const X=110+20*(36+p*p-q*q)/12,Y=Math.sqrt(Math.max(0,400*p*p-(X-110)**2));
+  if(s>=2)dot(110,115,p*20,blue,'none');
+  if(s>=3)dot(230,115,q*20,orange,'none');
+  if(s===4&&p+q>6)poly([[110,115],[230,115],[X,115-Y]],'#b7e5d790');
+  line(110,115,230,115);dot(110,115);dot(230,115);txt(99,109,'A');txt(242,109,'B');txt(170,136,'6 cm');
+  if(s>=3&&p+q>=6){dot(X,115-Y);dot(X,115+Y);if(Y)txt(X,105-Y,'C')}
+  info=s<3?'Tlačítkem dalšího kroku přidáš další část konstrukce.':p+q>6?'Pro konstrukci vyber horní průsečík.':p+q===6?'Dotyk na AB. Body leží v jedné přímce.':'Kružnice se nepotkají.';break}
+ case '3.1.6':{
+  label='Vzor a jeho obraz';add('m','Zvětšení k',1,3);
+  for(const [a,f] of [[1,gold],[m.m,mint]]){
+   const X=f===gold?22:128;poly([[X,175],[X+60*a,175],[X,175-45*a]],f);
+   txt(X+30*a,197,4*a);txt(X-12,178-22*a,3*a);txt(X+30*a+13,164-22*a,5*a)
+  }info='Délky v cm · k = '+m.m;break}
+ case '3.1.7':case '3.1.9':case '3.3':{
+  const b=h||15-w,z=Math.min(260/w,156/b,26),X=170-z*w/2,Y=110-z*b/2;
+  label=h?'Rozměry v centimetrech':'Plot dlouhý 30 metrů';add('w','Délka',h?2:1,h?9:14);if(h)add('h','Šířka',2,7);
+  grid(X,Y,w,b,z);
+  if(id!=='3.1.7')poly([[X,Y],[X+w*z,Y],[X+w*z,Y+b*z]],'#ffca80cc',orange);
+  txt(170,Y+b*z+21,w);txt(X-19,114,b);
+  info='Strany '+w+' a '+b+' · obsah '+w*b+(h?' cm²':' m²');break}
+ case '3.1.8':{
+  label=['','1. Základna','2. Vyznač D na rameni úhlu','3. Veď rovnoběžky','4. Označ průsečík C'][s];
+  controls='<b>Postup konstrukce</b>'+pick('s',[[1,'1'],[2,'2'],[3,'3'],[4,'4']]);if(s>1)add('u','Úhel (°)',45,120);
+  const X=70+90*Math.cos(u*rad),Y=179-90*Math.sin(u*rad);
+  if(s>2){line(8,Y,328,Y,blue,'6 4');line(220,179,220+1.4*(X-70),179+1.4*(Y-179),blue,'6 4')}
+  if(s===4){poly([[70,179],[220,179],[X+150,Y],[X,Y]]);txt(X+150,Y-10,'C')}
+  if(s>1){line(70,179,X,Y,orange);txt(X,Y-10,'D');txt((70+X)/2-17,(179+Y)/2,'3');txt(113,169,u+'°')}
+  line(70,179,220,179);txt(70,202,'A');txt(220,202,'B');txt(145,202,'5 cm');info='Tlačítky 1 až 4 projdi konstrukci.';break}
+ case '3.2.1':case '3.2.2':case '3.2.3':{
+  const ladder=!!l,py=id==='3.2.1',a=l?l*Math.cos(u*rad):w,b=l?l*Math.sin(u*rad):h;
+  const z=Math.min((py?132:239)/a,(py?105:147)/b),X=py?29:48,Y=186;
+  label=l?'Žebřík u zdi':py?'Čtverce nad stranami':'Úhel α u základny';
+  if(l){add('l','Žebřík (m)',3,10);add('u','Úhel (°)',15,75);line(X+a*z,16,X+a*z,Y,blue);line(12,Y,320,Y)}
+  else{add('w',py?'Odvěsna a':'Základna',2,9);add('h',py?'Odvěsna b':'Výška',2,9)}
+  poly([[X,Y],[X+a*z,Y],[X+a*z,Y-b*z]]);box(X+a*z-12,Y-12,12,12,'none');
+  line(X,Y,X+a*z,Y-b*z,orange);txt(X+a*z/2,Y+23,py?'a = '+a:fmt(a));txt(X+a*z+(py?12:23),Y-b*z/2,py?'b':fmt(b));
+  txt(X+a*z/2-9,Y-b*z/2-12,l?l+' m':py?'c':fmt(root),orange);
+  if(py){
+   const f=91/root;
+   grid(197,12,a,a,f);grid(197+a*f+7,12,b,b,f);box(222,119,91,91,gold,orange);
+   txt(267,171,'c² = '+(a*a+b*b));info='a² = '+a*a+' · b² = '+b*b+' · c ≈ '+fmt(root)
+  }else{
+   txt(X+4,Y+21,l?u+'°':'α');
+   info=l?'Výška ≈ '+fmt(b)+' m · odstup ≈ '+fmt(a)+' m':'Proti α je svislá odvěsna. Přepona ≈ '+fmt(root)
+  }break}
+ case '3.2.5':{
+  label='Lichoběžník';add('w','Horní strana',2,9);add('h','Výška',1,6);
+  let y=190-24*h;
+  poly([[50,190],[290,190],[170+12*w,y],[170-12*w,y]]);
+  line(170-12*w,y,170-12*w,190,blue,'4 4');line(110-6*w,(190+y)/2,230+6*w,(190+y)/2,orange);
+  txt(170,y-10,w);txt(170,212,10);info='Oranžová střední příčka měří '+fmt((w+10)/2)+'.';break}
+ case '3.2.6':{
+  label='Rozděl mnohoúhelník';add('n','Vrcholy',3,12);
+  const pts=Array.from({length:n},(_,i)=>[170+98*Math.sin(2*Math.PI*i/n),115-98*Math.cos(2*Math.PI*i/n)]);
+  for(let i=1;i<n-1;i++)poly([pts[0],pts[i],pts[i+1]],i%2?mint:gold);
+  dot(...pts[0],6,orange);info='Všechny řezy vycházejí z označeného vrcholu.';break}
+ case '3.2.7':{
+  label='Kruhový záhon · π ≈ 3,14';add('r','Poloměr (m)',1,6);
+  dot(170,115,r*17,green,mint);line(170-17*r,115,170+17*r,115,blue);line(170,115,170+17*r,115,orange);dot(170,115);
+  txt(170,102,'r = '+r);info='Obruba ≈ '+fmt(6.28*r)+' m · plocha ≈ '+fmt(3.14*r*r)+' m²';break}
+ case '3.2.8':{
+  label='Vyřízni roh desky';add('w','Šířka (dm)',1,7);add('h','Hloubka',1,4);
+  grid(50,38,8,5,30);box(290-30*w,38,30*w,30*h,gold,orange);
+  txt(170,212,'8 dm');txt(26,118,'5');if(w>1)txt(290-15*w,42+15*h,w+'×'+h);info='Zeleně zůstává '+(40-w*h)+' dm².';break}
+ case '3.2.9':{
+  label='Čtverec a jeho úhlopříčky';add('d','Délka d',2,16);
+  const a=d*6,pts=[[170-a,115],[170,115-a],[170+a,115],[170,115+a]];
+  pts.forEach((v,i)=>poly([[170,115],v,pts[(i+1)%4]],i%2?mint:gold));
+  info='Úhlopříčka '+d+' · její polovina '+fmt(d/2);break}
+ }
+ return {label,controls,info,image:'<svg viewBox="0 0 340 230" role="img" aria-label="'+label+'">'+g+'</svg>'}
+}
+
+;
 // Kolmé promítání. Souřadnice v pořadí šířka, hloubka, výška.
 const svg38=(content,label,h=295)=>'<svg viewBox="0 0 440 '+h+'" role="img" aria-label="'+label+'">'+content+'</svg>';
 const line38=(x,y,X,Y,c='#80968e',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
@@ -7261,6 +9151,7 @@ const dot38=(x,y,c='#b14f0f',r=6,open=false)=>'<circle cx="'+x+'" cy="'+y+'" r="
 const txt38=(x,y,t,c='#123e39')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="16" font-weight="600">'+t+'</text>';
 const repeat38=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 function initial38(id,k){
+ if(id.startsWith("3."))return init41(id,k);
  if(new393(id)||(id==='1.2.3'&&k===5))return init393(id,k);
  if(new392(id))return init392(id,k);
  if(id.startsWith('1.1.'))return start391(+id.slice(-1),k);
@@ -7271,6 +9162,7 @@ function displayModel38(id,k,m){
  const slider=(key,label,min,max,step=1)=>'<label class=range38>'+label+' <input id="range38'+key+'" type=range aria-label="'+label+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+m[key]+'" oninput="slide38(\''+key+'\',+this.value)"><output id="out38'+key+'">'+m[key]+'</output></label>';
  const pick=(key,opts)=>'<div class=pick38>'+opts.map(([i,l])=>'<button aria-pressed="'+(m[key]===i)+'" onclick="pick38lab(\''+key+'\','+i+')">'+l+'</button>').join('')+'</div>';
  let controls='',image='',info='',label='';
+ if(id.startsWith("3."))return diagram41(id,k,m,slider,pick);
  if(new393(id)||(id==='1.2.3'&&k===5))return diagram393(id,k,m,slider,pick);
  if(new392(id))return diagram392(id,k,m,slider,pick);
  if(id.startsWith('1.1.'))return model391(+id.slice(-1),k,m,slider,pick);
@@ -7441,6 +9333,7 @@ function hint38(){
 function slide38(key,value){
  const r=state38(),m=r.m;
  m[key]=value;
+ if(id38()==="3.2.4"&&key==="w"){m.x=Math.min(m.x,m.w);const input=byId("range38x");if(input){input.max=m.w;input.value=m.x}}
  const n=+id38().split('.')[2];
  if(id38().startsWith('4.')){
   if(n===2)m.b=m.h=m.a;
@@ -7545,7 +9438,7 @@ function render38(){
  const axis=t.field==='Hranice;Směr;Krajní bod';
  const input=axis?'<b>Označ řešení na ose.</b>':t.field.startsWith('?')?'<div class=pick38>'+t.field.slice(1).split(';').map((x,i)=>'<button type=button aria-pressed="'+(r.values[0]===i+1)+'" onclick="choose38('+(i+1)+')">'+esc31(x)+'</button>').join('')+'</div>':'<div class=fields38>'+t.field.split(';').map((x,i)=>'<label>'+x+'<input autocomplete=off type=text inputmode="'+(new393(id38())||t.scale||t.ans.some(v=>v<0)||['2.1.5','1.1.3','1.1.7'].includes(id38())?'text':'numeric')+'" id=field38'+i+' maxlength=10 value="'+esc31(r.values[i]??'')+'" oninput="state38().values['+i+']=this.value" '+(r.passed?'readonly':'')+'></label>').join('')+'</div>';
  const visual=final?null:displayModel38(id38(),k,r.m);
- const aside=final?'<div class=paper38><small>BEZ NÁPOVĚDY</small><h2>Teď už sám</h2><p>Nejdřív si do sešitu napiš postup. Pak zadej výsledek a ověř ho.</p><p>Jak bys spolužákovi vysvětlil svůj první krok?</p></div>':'<b id=label393>'+esc31(visual.label)+'</b><div id=art38 '+(id38().startsWith('4.')?'class=rotate38 onpointerdown="drag38(event)"':id38()==='2.1.5'&&![3,4].includes(k)?'class=rotate38 onpointerdown="axis38(event)"':'')+'>'+visual.image+'</div><div id=caption38>'+esc31(visual.info)+'</div>'+visual.controls;
+ const aside=final?'<div class=paper38><small>BEZ NÁPOVĚDY</small><h2>Teď už sám</h2><p>Nejdřív si do sešitu napiš postup. Pak zadej výsledek a ověř ho.</p><p>Jak bys spolužákovi vysvětlil svůj první krok?</p></div>':'<b id=label393>'+esc31(visual.label)+'</b><div id=art38 '+(['3.1.4','3.2.4'].includes(id38())?'onpointerdown="drag41(event)"':id38().startsWith('4.')?'class=rotate38 onpointerdown="drag38(event)"':id38()==='2.1.5'&&![3,4].includes(k)?'class=rotate38 onpointerdown="axis38(event)"':'')+'>'+visual.image+'</div><div id=caption38>'+esc31(visual.info)+'</div>'+visual.controls;
  const reveal=r.hint?'<div class=hint38>'+esc31(t.hint)+(r.hint>1?'<hr>'+esc31(t.tip||tip38[id38()]?.[k]||units[idx][0]):'')+'</div>':'';
  let next=(k+1)%7;for(let i=0;i<7&&r.done.has(next+1);i++)next=(next+1)%7;
  const feedback=(r.msg?'<p class="'+(r.passed?'ok38':'try38')+'">'+(r.passed?'✓ Správně. ':'')+esc31(r.msg)+'</p>':'')+(r.passed?(complete?btn('Další samostatná úloha','move38(6,true)','go'):btn('Pokračovat →','move38('+next+')','go')):'');
