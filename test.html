@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.22.0</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.23.0</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -691,6 +691,20 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 .day421 svg{max-width:100%}
 #app .day421 .roster{overflow:auto}
 @media(max-width:500px){#app .day421{font-size:16px}.hero421{flex-wrap:wrap}.hero421>div{flex:1;min-width:145px}.ring421{width:64px;height:64px}.ring421 span{width:54px;height:54px;font-size:13px}}
+</style><style>#panel32 .joint423{background:white;border:1px solid #d6e6e3;border-radius:16px;padding:clamp(10px,2vw,22px);color:#163d42;text-align:left;min-width:0}
+.joint423 .bar423{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+.joint423 label{display:grid;gap:4px;font-size:14px;max-width:100%}
+.joint423 select,.joint423 input{max-width:100%;min-width:0}
+.joint423 .nums423{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:16px 0}
+.joint423 .nums423 div{background:#edf6f4;border-radius:12px;padding:12px;font-size:14px}
+.joint423 .nums423 b{display:block;color:#115e59;font-size:24px}
+.joint423 .nums423 div:last-child{background:#fff3d8}
+#panel32 .joint423 .roster{max-width:100%;overflow:auto;max-height:58vh}
+#panel32 .joint423 table{width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel32 .joint423 tbody th{position:sticky;left:0;background:#f3f8f8;z-index:1}
+#panel32 .joint423 td{text-align:center}
+.joint423 details{margin:14px 0;line-height:1.55}.joint423 summary{cursor:pointer;font-weight:bold}
+.joint423 .info423{padding:12px;background:#f0f5fc;border-radius:12px;margin:12px 0}
 </style></head>
 <style>
 #co .top13:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1022,7 +1036,7 @@ body.board #tools410{width:min(1150px,96vw);font-size:25px}
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><button type="button" id="ask425" aria-label="Nápověda" title="Nápověda"><i>?</i><span>Nápověda</span></button><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main><dialog id="tools410" aria-labelledby="title410"><div class="bar410"><h2 id="title410" tabindex="-1"></h2><button type="button" onclick="lab410.close()">Zavřít ×</button></div><div id="content410"></div></dialog>
 <script>
 const live422=/\/(?:index\.html)?$/i.test(location.pathname);
-const version = "4.22.0"+(live422?'':'-test');
+const version = "4.23.0"+(live422?'':'-test');
 document.title='Matematika • ISŠ Cheb • '+version;
 const invite422='https://vrbata-web.github.io/matematika-iss-cheb/'+(live422?'':'test.html')+'#pozvanka=';
 const badge422=live422?'':'<small id="trial425">ZKOUŠKA</small>';
@@ -2532,7 +2546,7 @@ async function login30(form){
    if(!validProfile(user?.profil)||!user.tema||((user.tema==='1.2.1'||user.verze===38)&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
    if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_2.sql pro pravděpodobnost a statistiku, Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.22.0.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.23.0.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   if(!teacher&&user.token)await storage422(user,code422);
@@ -3039,7 +3053,7 @@ function menu414(){
  if(nav.dataset.view===String(view32))return;
  const groups=[
   ['Výuka',[[0,'Průběh hodiny'],[4,'Nastavit téma žákům'],['sheets411.setup()','Pracovní listy'],['lab410.warm()','Rozcvička'],['lab410.trade()','Matematika v praxi']]],
-  ['Hodnocení',[[5,'Report hodiny'],[6,'Přehled práce'],[8,'Vývoj znalostí'],[2,'Historie']]],
+  ['Hodnocení',[[9,'Společný report'],[5,'Report hodiny'],[6,'Přehled práce'],[8,'Vývoj znalostí'],[2,'Historie']]],
   ['Správa tříd',[[1,'Třídy a žáci'],[3,'Nastavení výuky']]]
  ];
  if(account?.admin&&!account.demo)groups[2][1].push([7,'Správa učitelů']);
@@ -3080,6 +3094,7 @@ function render32(rows,out){
  const admin=view32===1;
  if(admin){manage33();tools31(rows)}else byId('printTools').innerHTML='';
  const fallback=extended32?'':'<p>Pro žádosti o pomoc, historii a novou hodinu spusť v Supabase Vyuka_3_2.sql.</p>';
+ if(view32===9){report423(rows,out,topic);return}
  if(view32===8){day421.teacher(rows,out);return}
  if(view32===6){q413.open();return}
  if(view32===4){render34(out,rec,chapter);return}
@@ -11411,6 +11426,7 @@ function win48(r){
  return r.tries48>=3?'Vytrvalost se vyplatila! Výsledek je správně.':r.tries48?'Povedlo se! Oprava vyšla.':r.hint?'Správně! Nápověda ti pomohla.':'Správně!';
 }
 function draw() {
+ track423();
  const zone=page==='unit'&&panel===6?'coach':['list','code','teacher'].includes(page)?'library':'study';
  if(account?.teacher)delete document.body.dataset.zone;
  else document.body.dataset.zone=zone;
@@ -12343,6 +12359,87 @@ const q413=(()=>{
  function reset(){archive.clear();live=null;entries=[];roster=[];seq++}
  return {days421:()=>['2026-09-01',...(cuts.get(2026)||['2026-11-15','2027-01-31','2027-04-15']).map(t=>new Date(Date.parse(t+'T00:00:00Z')+86400000).toISOString().slice(0,10)),'2027-09-01'],open,selector,save,panel,show,events,edit,detailEvents,csv,change,reset,period(v){q=v;open()},year(v){y=v;open()}}
 })();
+
+let lastView423='',period423='today',all423=false,filter423='all',custom423=[];
+function track423(){
+ const u=account;
+ const key=u?.token&&!u.teacher&&page==='unit'&&idx===u.cil&&route40()[1][1].includes(panel)?u.profil+'|'+u.tema:'';
+ if(key&&key!==lastView423)rpc30('vyklad423',{p_token:u.token,p_id:crypto.randomUUID(),p_tema:u.tema}).catch(()=>{});
+ lastView423=key
+}
+function report423(rows,out,topic){
+ if(preview31){out.textContent='Nejdřív ukonči náhled CSV.';return}
+ const owner=account,prefix=classPrefix,e=esc31,today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague'}).format(new Date());
+ const next=d=>new Date(Date.parse(d)+86400000).toISOString().slice(0,10);
+ const name=classes32[prefix]||prefix,chapter=data.find(r=>r[0]===topic)?.[3]||topic;
+ const options=(list,val)=>list.map(([k,v])=>'<option value="'+k+'" '+(val===k?'selected':'')+'>'+e(v)+'</option>').join('');
+ const periods=[['today','Dnes'],['lesson','Vlastní čas hodiny'],...['1','2','3','4'].map(x=>[x,x+'. čtvrtletí']),['year','Školní rok 2026/27']];
+ const filters=[['all','Všichni'],['work','S odpovědí'],['none','Bez odpovědi'],['help','Žádali o pomoc'],['err','Alespoň 3 chyby']];
+ out.innerHTML='<section class="joint423"><small>'+(owner.demo?'UKÁZKA · FIKTIVNÍ ÚDAJE · ':'')+'HODNOCENÍ　/　'+e(name)+'</small><h2>Společný report</h2><div class=bar423><label>Období<select id=per423>'+options(periods,period423)+'</select></label><label>Téma<select id=topic423>'+options([['one',chapter],['all','Všechna témata']],all423?'all':'one')+'</select></label><button class=go id=run423>Obnovit</button></div><div id=dates423><label>Od<input type=datetime-local id=a423></label><label>Do<input type=datetime-local id=b423></label></div><div id=res423 aria-live=polite></div><details><summary>Jak číst výsledky</summary>U úloh je uvedeno správně / všechny pokusy včetně oprav. Procvič zahrnuje i správné odpovědi po radě nebo řešení. Ověř si spojuje krátké sady a denní dávky podle tématu konkrétní úlohy. Pochop počítá otevření výkladu v zadaném tématu s připojením, opakování do 5 sekund se slučují. Otevření nepotvrzuje porozumění. Žádosti o pomoc zahrnují i vyřešené. Obě nové evidence začínají instalací 4.23. Čas je odhad ze serverových záznamů, mezery nad 5 minut se vynechávají. Po výpadku může čas odpovídat až odeslání. Pomlčka značí chybějící údaje. Žák mohl pracovat i na papíře.</details></section>';
+ const box=byId('res423'),dates=byId('dates423'),a=byId('a423'),b=byId('b423');
+ dates.className='bar423';a.value=custom423[0]||today+'T08:00';b.value=custom423[1]||today+'T08:45';
+ let seq=0;
+ byId('per423').onchange=ev=>{period423=ev.target.value;run()};
+ byId('topic423').onchange=ev=>{all423=ev.target.value==='all';run()};
+ byId('run423').onclick=run;
+ a.onchange=b.onchange=()=>{custom423=[a.value,b.value];run()};
+ function demo(from,to){
+ const list=[];
+ for(const date of new Set([today,'2026-10-12','2026-12-10','2027-02-10','2027-05-10'])){
+ const time=date+'T08:20';if(time<from||time>=to)continue;
+ rows.slice(0,10).forEach(({profil},i)=>{
+ const add=(d,n,pokusy,dobre,rady=0)=>list.push({profil,d,n,pokusy,dobre,rady,reseni:0,sec:n*35,posledni:time});
+ if(i<9)add('o',7,6,6-i%4,i%3);
+ if(i%2)add('vyklad',1,0,0);
+ if(i<7)add('t',5,4,4-i%3,1);
+ if(i<5)add('k',4,4,4-i%2);
+ if(i<3||all423)add('d',10,10,9-i%4);
+ if(i===3||i===7)add('pomoc',1,0,0)
+ })
+ }return list
+ }
+ async function run(){
+ const ticket=++seq,cuts=q413.days421(),q=Number(period423),custom=period423==='lesson';
+ dates.style.display=custom?'flex':'none';
+ const [from,to]=custom?[a.value,b.value]:period423==='today'?[today,next(today)]:[cuts[q?q-1:0],cuts[q||4]];
+ if(!from||!to||from>=to||custom&&Date.parse(to)-Date.parse(from)>86400000){box.textContent='Zadej začátek a konec hodiny v rozsahu do 24 hodin.';return}
+ box.textContent='Načítám výsledky…';
+ try{
+ const raw=owner.demo?demo(from,to):await rpc30('report423',{p_prefix:prefix,p_tema:all423?'':topic,p_od:from,p_do:to},owner.token);
+ if(!box.isConnected||ticket!==seq||owner!==account||prefix!==classPrefix)return;
+ const list=rows.map(({profil},i)=>{
+ const group=raw.filter(x=>x.profil===profil),sum=(k,ds=group)=>ds.reduce((n,x)=>n+Number(x[k]||0),0);
+ const calc=ds=>sum('pokusy',ds)?sum('dobre',ds)+' / '+sum('pokusy',ds):'–';
+ const mode=d=>calc(group.filter(x=>d.includes(x.d)));
+ const num=d=>group.find(x=>x.d===d)?.n||0;
+ const tries=sum('pokusy'),ok=sum('dobre'),errors=tries-ok,help=num('pomoc'),sec=sum('sec');
+ const fields=[mode(['o']),num('vyklad')||'–',mode(['t']),mode(['k','d']),tries?Math.round(100*ok/tries)+' %':'–',tries?errors:'–',sum('rady'),sum('reseni'),help,sec?sec<60?'< 1':Math.round(sec/60):'–'];
+ return {profil,i,tries,ok,errors,help,fields,group,mode}
+ });
+ function paint(){
+ const selected=list.filter(x=>({all:true,work:x.tries>0,none:!x.tries,help:x.help,err:x.errors>=3})[filter423]);
+ const labels=['Žák','Objevuj','Pochop','Procvič','Ověř si','Úspěšnost','Chyby','Rady','Řešení','Žádosti','Min. ≈'];
+ const answered=list.filter(x=>x.tries).length;
+ box.innerHTML='<div class=nums423>'+[[answered+' / '+list.length,'Žáci s odpovědí'],[list.length-answered,'Bez odpovědi'],[list.reduce((n,x)=>n+x.tries,0),'Pokusy celkem'],[list.filter(x=>x.help).length,'Žádali o pomoc']].map(([n,l])=>'<div><b>'+n+'</b>'+l+'</div>').join('')+'</div><div class=bar423><label>Zobrazit<select id=filter423>'+options(filters,filter423)+'</select></label><button id=csv423>Stáhnout CSV</button><small>'+selected.length+' z '+list.length+' žáků</small></div><p>Správně / pokusy · Pochop = počet otevření. Kliknutím na žáka zobrazíš podrobnosti.</p><div id=detail423></div>'+
+ (selected.length?table32(labels,selected.map(x=>'<tr><th><button data-row="'+x.i+'">'+display308(x.profil)+'</button></th>'+x.fields.map(v=>'<td>'+e(v)+'</td>').join('')+'</tr>').join('')):'Výběru neodpovídá žádný žák.');
+ byId('filter423').onchange=ev=>{filter423=ev.target.value;paint()};
+ box.querySelectorAll('[data-row]').forEach(btn=>btn.onclick=()=>{
+ const x=list[+btn.dataset.row],detail=byId('detail423');
+ detail.className='info423';
+ detail.innerHTML='<b>'+display308(x.profil)+'</b> · '+(x.tries?x.ok+' správně z '+x.tries+' pokusů':'Bez odpovědi')+'<p>Krátké sady '+x.mode(['k'])+' · Denní dávky '+x.mode(['d'])+'</p>'+x.group.map(g=>e(({o:'Objevuj',t:'Procvič',k:'Krátké sady',d:'Denní dávky',vyklad:'Pochop',pomoc:'Pomoc'})[g.d])+' · '+g.n+' záznamů · poslední '+e(owner.demo?g.posledni.replace('T',' '):local32(g.posledni,true)+' '+local32(g.posledni))).join('<br>');
+ detail.scrollIntoView({block:'nearest'})
+ });
+ byId('csv423').onclick=()=>{
+ const quote=v=>'"'+String(v).replace(/^(?=[=+@\-\s])/,"'").replaceAll('"','""')+'"';
+ const lines=[['Třída','Od','Do (bez konce)','Téma',...labels],...selected.map(x=>[name,from,to,all423?'Všechna':chapter,visible308&&labels308.get(x.profil)||x.profil,...x.fields])];
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(quote).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download=prefix+'report-'+from.slice(0,10)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ }
+ }
+ paint()
+ }catch(err){if(ticket===seq)box.textContent=err===404?'V Supabase spusť soubor Spolecny_report_4.23.sql a klikni na Obnovit.':'Report se nepodařilo načíst. Ověř přístup a připojení.'}
+ }
+ run()
+}
 
 invitation417().then(open=>{if(!open){draw();tour425(true)}});
 </script>
