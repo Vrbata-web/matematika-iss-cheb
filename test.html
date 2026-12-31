@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.24.0</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 4.25.0</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -711,6 +711,19 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 #guide425 #jump424:focus-visible{outline:3px solid #e6b645}
 #guide425 .picker424+div{padding-top:12px}
 @media(max-width:480px){#guide425 .cap425{padding:8px;gap:5px}#guide425 .cap425 select{min-width:0;max-width:58%}#guide425 .actions425{gap:4px;padding:8px}#guide425 .actions425 button{font-size:14px;padding:10px 8px}#guide425 .list425{gap:10px}}
+</style><style>
+.mob425{padding:16px;background:white;border-radius:16px;color:#153f42;text-align:left;min-width:0}
+.mob425 details{margin:16px 0}.mob425 summary{cursor:pointer;font-weight:bold}
+.summary425{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.summary425 span,.here425,.away425,.other425{display:inline-block;border-radius:10px;padding:8px 12px;background:#e6f4f1;color:#12534a;white-space:nowrap}
+.summary425 b{display:block;font-size:23px}
+#panel32 .away425,.summary425 span:nth-child(2){background:#ffebc1;color:#754006}
+.other425,.summary425 span:last-child{background:#edf1f6;color:#415166}
+.mob425 .roster{max-width:100%;overflow:auto}.mob425 td{font-variant-numeric:tabular-nums}
+.signal425{background:#e2f5ef;color:#134e48;text-align:center;padding:6px 12px;font:600 14px/1.35 system-ui}
+.signal425[hidden]{display:none}
+#train43 .fields43 select{width:100%;font-size:17px;padding:12px;border-radius:10px;background:white;color:#39265a;border:1px solid #735389}
+@media(max-width:550px){.mob425{padding:9px}.summary425 span{font-size:14px}.summary425 b{font-size:19px}}
 </style></head>
 <style>
 #co .top13:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1042,7 +1055,7 @@ body.board #tools410{width:min(1150px,96vw);font-size:25px}
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><button type="button" id="ask425" aria-label="Nápověda" title="Nápověda"><i>?</i><span>Nápověda</span></button><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main><dialog id="tools410" aria-labelledby="title410"><div class="bar410"><h2 id="title410" tabindex="-1"></h2><button type="button" onclick="lab410.close()">Zavřít ×</button></div><div id="content410"></div></dialog>
 <script>
 const live422=/\/(?:index\.html)?$/i.test(location.pathname);
-const version = "4.24.0"+(live422?'':'-test');
+const version = "4.25.0"+(live422?'':'-test');
 document.title='Matematika • ISŠ Cheb • '+version;
 const invite422='https://vrbata-web.github.io/matematika-iss-cheb/'+(live422?'':'test.html')+'#pozvanka=';
 const badge422=live422?'':'<small id="trial425">ZKOUŠKA</small>';
@@ -1748,6 +1761,10 @@ function diagram(i, x, y) {
 
 ;
 // Výklad, úkol do sešitu a model s posuvníkem.
+const sets425=['Přirozená čísla','Celá čísla','Racionální čísla','Iracionální čísla'];
+const isSet425=d=>d.labels?.[0]==='Číslo volby'&&d.q.includes('Vyber nejmenší obor.');
+const askSet425=d=>'Kam patří číslo '+d.q.split('. Vyber')[0].replace('Číslo ','')+'? Vyber první skupinu v nabídce, do které patří.';
+const setSelect425=()=>'<label>Číselný obor<select required><option value="">Vyber skupinu…</option>'+sets425.map((v,i)=>'<option value="'+(i+1)+'">'+v+'</option>').join('')+'</select></label>';
 const day421=(()=>{
  const e=esc31,topic=t=>data.findIndex(r=>r[0]===t),name=t=>e(data[topic(t)]?.[3]||t);
  let short=false,local=null,seq=0,writing=false,quarter=0;
@@ -1791,10 +1808,10 @@ const day421=(()=>{
  }
  function intro(r){
  const n=answers(r.ulohy||[]).length;
- host().innerHTML='<div class="hero421"><div><small>OVĚŘ SI　 /　 '+(account?'OSOBNÍ OPAKOVÁNÍ':'UKÁZKA BEZ ÚČTU')+'</small><h2>Moje dnešní dávka</h2><p>10 úloh · asi 10–15 minut · bez limitu a bez známky</p></div><b class="ring421" style="--pct:'+n*10+'%"><span>'+n+' / 10</span></b></div>'+
- '<p>'+(account?'Každá první odpověď se uloží učiteli. Můžeš se vrátit i po odhlášení. Vynechané dny se nepočítají.':'Vyzkoušej si 10 úloh z tohoto tématu. Pro osobní výběr a uložení výsledků se přihlas kódem.')+'</p>'+
+ host().innerHTML='<div class="hero421"><div><small>OVĚŘ SI　 /　 '+(account?'OSOBNÍ OPAKOVÁNÍ':'UKÁZKA BEZ ÚČTU')+'</small><h2>Moje dnešní dávka</h2><p>10 úloh · asi 10–15 minut · bez limitu a bez známky</p><p>Na konci uvidíš výsledek a doporučení k procvičení.</p></div><b class="ring421" style="--pct:'+n*10+'%"><span>'+n+' / 10</span></b></div>'+
+ '<p>'+(account?'Každá první odpověď se uloží učiteli. Můžeš se vrátit i po odhlášení. Vynechané dny se nepočítají.':'Vyzkoušej si 10 úloh z tohoto tématu. Chceš si výsledky uložit? Zadej svůj kód.')+'</p>'+
  (r.minule?'<p>Poslední dokončená dávka · '+date(r.minule.den)+' · <b>'+r.minule.ok+' z 10 správně</b></p>':'')+
- '<div class="row"><button id=start421 class=go>'+(n===10?'Zobrazit výsledek':n?'Pokračovat v dávce':'Začít opakování')+' →</button>'+(r.pred?'<button id=prior421>Dokončit dávku z '+date(r.pred)+'</button>':'')+(!account?btn('Žák s kódem',"go('code')"):'')+'</div><hr><div class=row>'+btn('Krátká sada · '+(idx===0?8:4)+' úlohy','day421.other()')+'<span>'+name(data[idx][0])+'</span></div>';
+ '<div class="row"><button id=start421 class=go>'+(n===10?'Zobrazit výsledek':n?'Pokračovat v dávce':'Začít dnešní dávku')+' →</button>'+(r.pred?'<button id=prior421>Dokončit dávku z '+date(r.pred)+'</button>':'')+(!account?btn('Žák s kódem',"go('code')"):'')+'</div><hr><div class=row>'+btn('Krátká sada · '+(idx===0?'8 úloh':'4 úlohy'),'day421.other()')+'<span>'+name(data[idx][0])+'</span></div>';
  byId('start421').onclick=()=>load('zacni');
  if(r.pred)byId('prior421').onclick=()=>load('zacni',{p_den:r.pred})
  }
@@ -1802,8 +1819,8 @@ const day421=(()=>{
  const i=r.ulohy.findIndex(x=>x.ok===null);
  if(i<0)return finish(r);
  const x=r.ulohy[i],d=task(x),options=choices(d);
- host().innerHTML='<div class="row"><b>Úloha '+(i+1)+' z 10</b> · '+name(x.t)+'</div><progress max="10" value="'+i+'"></progress><h2>'+e(d.title)+'</h2><p>'+question422(d.q)+'</p>'+practice43.support451(d,false)+
- '<form id=f421><div class=row>'+(options?'<label>'+e(d.menu||(d.rel?'Znaménko':'Volba'))+'<select required><option value="">Vyber…</option>'+options.map((a,j)=>'<option value="'+j+'">'+e(a)+'</option>').join('')+'</select></label>':'')+(d.bool45?'':d.labels.map(l=>'<label>'+e(l)+'<input autocomplete=off type=text required maxlength=24 placeholder="Výsledek"></label>').join(''))+'</div><p role=status id=err421></p><div class=row><button class=go type=submit>Potvrdit odpověď</button><button type=button id=pause421>Pauza</button></div></form>';
+ host().innerHTML='<div class="row"><b>Úloha '+(i+1)+' z 10</b> · '+name(x.t)+'</div><progress max="10" value="'+i+'"></progress><h2>'+e(d.title)+'</h2><p>'+question422(isSet425(d)?askSet425(d):d.q)+'</p>'+practice43.support451(d,false)+
+ '<form id=f421><div class=row>'+(options?'<label>'+e(d.menu||(d.rel?'Znaménko':'Volba'))+'<select required><option value="">Vyber…</option>'+options.map((a,j)=>'<option value="'+j+'">'+e(a)+'</option>').join('')+'</select></label>':'')+(isSet425(d)?setSelect425():d.bool45?'':d.labels.map(l=>'<label>'+e(l)+'<input autocomplete=off type=text required maxlength=24 placeholder="Výsledek"></label>').join(''))+'</div><p role=status id=err421></p><div class=row><button class=go type=submit>Potvrdit odpověď</button><button type=button id=pause421>Pauza</button></div></form>';
  byId('pause421').onclick=()=>{if(!writing)load('stav')};
  byId('f421').onsubmit=event=>{
  event.preventDefault();if(writing)return;
@@ -1814,7 +1831,7 @@ const day421=(()=>{
  }
  function feedback(r,i){
  const x=r.ulohy[i],d=task(x);
- host().innerHTML='<small>ÚLOHA '+(i+1)+' / 10　·　'+(account?'✓ ULOŽENO':'UKÁZKA')+'</small><h2>'+(x.ok?'Správně!':'Podívej se na postup')+'</h2><p>'+question422(d.q)+'</p><p>Tvoje odpověď · '+x.a.map((v,j)=>e(j===0&&choices(d)?choices(d)[v]:String(v).replace('.',','))).join(' · ')+'</p><p class=tip421>'+e(d.why)+'</p><button id=next421 class=go>'+(i<9?'Další úloha →':'Můj výsledek')+'</button>';
+ host().innerHTML='<small>ÚLOHA '+(i+1)+' / 10　·　'+(account?'✓ ULOŽENO':'UKÁZKA')+'</small><h2>'+(x.ok?'Správně!':'Podívej se na postup')+'</h2><p>'+question422(isSet425(d)?askSet425(d):d.q)+'</p><p>Tvoje odpověď · '+x.a.map((v,j)=>e(isSet425(d)?sets425[v-1]:j===0&&choices(d)?choices(d)[v]:String(v).replace('.',','))).join(' · ')+'</p><p class=tip421>'+e(d.why)+'</p><button id=next421 class=go>'+(i<9?'Další úloha →':'Můj výsledek')+'</button>';
  byId('next421').onclick=()=>next(r)
  }
  function finish(r){
@@ -2399,7 +2416,7 @@ function onlineNav(){
  const teacher=page==='teacher';
  app.innerHTML=(teacher?'<section class="demo416 intro416"><div><b>Ukázková třída 1.DEMO</b><br>12 fiktivních žáků, průběh hodiny a výsledky. Bez účtu a bez ukládání do školy.</div>'+btn('Vyzkoušet ukázkovou třídu','demo416.start()','go')+'</section>':'')+'<form class=login30 autocomplete=off onsubmit="login30(this);return false"><p style="background:#fff0d3;padding:10px;border-radius:8px;font-size:15px">'+(live422?'':'<b>Zkušební verze.</b>')+' Přihlášení používá skutečnou školní databázi. </p><small>2026/2027　 /　 MATEMATIKA '+version+'</small><h1>'+(teacher?'Učitel':'Žák s kódem')+'</h1>'+
  (teacher?'<p>Přehled práce tříd ve školním roce 2026/2027.</p><label>E-mail učitelského účtu<input type=email name=email required autocomplete=username></label><label>Heslo do učebnice<input type=password name=pass required autocomplete=current-password></label>':
- '<p>Zadej svůj kód a otevře se téma třídy. Učitel uvidí čas přihlášení. V zadaném tématu se od přihlášení ukládá práce v Objevuj, u Tobora i odpovědi v Ověř si. Učitel uvidí i chyby, nápovědy, zobrazení řešení, otevření výkladu a žádosti o pomoc.</p><label>Soukromý kód<input type=password name=code required autocomplete=off spellcheck=false></label>')+
+ '<p>Zadej svůj kód a otevře se téma třídy. Učitel uvidí čas přihlášení. V zadaném tématu se od přihlášení ukládá práce v Objevuj, u Tobora i odpovědi v Ověř si. Učitel uvidí i chyby, nápovědy, zobrazení řešení, otevření výkladu a žádosti o pomoc.</p><p>Během hodiny může učitel na 45 minut zapnout přehled viditelnosti učebnice. Uvidí, kdy je stránka skrytá, počet odchodů a přibližný čas. Obsah telefonu ani jiné aplikace neuvidí.</p><label>Soukromý kód<input type=password name=code required autocomplete=off spellcheck=false></label>')+
  '<button class=go>'+(teacher?'Zobrazit výsledky':'Otevřít téma →')+'</button><p role=status id=notice30></p></form>';
  return true;
 }
@@ -2581,7 +2598,7 @@ async function login30(form){
    if(!validProfile(user?.profil)||!user.tema||((user.tema==='1.2.1'||user.verze===38)&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
    if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_2.sql pro pravděpodobnost a statistiku, Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.24.0.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 4.25.0.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   if(!teacher&&user.token)await storage422(user,code422);
@@ -2593,7 +2610,7 @@ async function login30(form){
    openUnit(user.cil)
   }
   else {if(user.verze===32)poll=setInterval(()=>{if(account?.pomoc&&!document.hidden)help32(-1)},12000);ratioState.step=next31();openUnit(ratioIndex);if(ratioState.step)logStep('start')}
-  if(!teacher)retry422();
+  if(!teacher){retry422();mobile425.pulse()}
   tour425(true);
  }catch(e){
   message.textContent=e==='roleMissing'?'Chybí ověření učitelských rolí. Správce musí zkontrolovat instalaci Správa učitelů 4.17.':e===404?'Spusť v Supabase Objevuj_3_8.sql.':e===403?'Účet nemá aktivní přístup. Obrať se na správce učebnice.':e===400||e===401?(teacher?'Ověř e-mail a heslo učitelského účtu.':'Zkontroluj nový kód a jeho platnost.'):'Spojení se nezdařilo. Ověř internet a nastavení Supabase.';
@@ -2847,9 +2864,10 @@ function leave30(){
  if(writes422){alert('Dokončuji místní zálohu. Zkus to za okamžik.');return}
  if(count422()&&!confirm(problem422?'Záloha není úplná. Odhlášením můžeš ztratit odpovědi. Pokračovat?':'Část práce ještě není na serveru. Pro odeslání se přihlas stejným kódem ke stejnému tématu v tomto prohlížeči. Odhlásit se?'))return;
  if(rep412.unsaved()&&!confirm("Odhlášením ztratíš neuložené hodnocení. Pokračovat?"))return;
+ const bye425=mobile425.pulse(true);mobile425.clear();
  practice43.reset();lab410.clear();const u=account;close31();clear308();lastRoster=[];account=null;pending=[];clearInterval(poll);
  app.innerHTML='Odhlašuji…';modes.innerHTML='';
- const end=u.teacher?request30('/auth/v1/logout?scope=local',{},u.token):u.token?rpc30(u.verze===38?'odchod38':'odchod',{p_token:u.token}):Promise.resolve();
+ const end=u.teacher?request30('/auth/v1/logout?scope=local',{},u.token):u.token?Promise.race([bye425,new Promise(r=>setTimeout(r,1400))]).then(()=>rpc30(u.verze===38?'odchod38':'odchod',{p_token:u.token})):Promise.resolve();
  end.catch(()=>{}).finally(()=>location.reload());
 }
 if(typeof window!=='undefined'){
@@ -3089,7 +3107,7 @@ function menu414(){
  const nav=byId('tabs32');
  if(nav.dataset.view===String(view32))return;
  const groups=[
-  ['Výuka',[[0,'Průběh hodiny'],[4,'Nastavit téma žákům'],['sheets411.setup()','Pracovní listy'],['lab410.warm()','Rozcvička'],['lab410.trade()','Matematika v praxi']]],
+  ['Výuka',[[0,'Průběh hodiny'],[10,'Mobily'],[4,'Nastavit téma žákům'],['sheets411.setup()','Pracovní listy'],['lab410.warm()','Rozcvička'],['lab410.trade()','Matematika v praxi']]],
   ['Hodnocení',[[9,'Společný report'],[5,'Report hodiny'],[6,'Přehled práce'],[8,'Vývoj znalostí'],[2,'Historie']]],
   ['Správa tříd',[[1,'Třídy a žáci'],[3,'Nastavení výuky']]]
  ];
@@ -3104,7 +3122,7 @@ function menu414(){
   '<button type="button" '+(i===view32?'aria-current="page" ':'')+'onclick="'+(typeof i==='number'?'tab32('+i+')':i)+'">'+label+'</button>').join('')+'</div>';
  if(focus)nav.querySelector('[aria-current]').focus({preventScroll:true});
 }
-function tab32(n){if(!account?.teacher||(!account.demo&&!account.registered)||!Number.isInteger(n)||n<0||n>9)return;if(n===7&&(!account?.admin||account.demo))return;if(n!==7)staff417.reset();view32=n;filter32=0;history32='';showClass(lastRoster)}
+function tab32(n){if(!account?.teacher||(!account.demo&&!account.registered)||!Number.isInteger(n)||n<0||n>10)return;if(n===7&&(!account?.admin||account.demo))return;if(n!==7)staff417.reset();view32=n;filter32=0;history32='';showClass(lastRoster)}
 function local32(t,day=false){
  return !t?'–':new Date(t).toLocaleString('cs-CZ',{timeZone:'Europe/Prague',...(day?{day:'numeric',month:'numeric',year:'numeric'}:{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
 }
@@ -3131,6 +3149,7 @@ function render32(rows,out){
  const admin=view32===1;
  if(admin){manage33();tools31(rows)}else byId('printTools').innerHTML='';
  const fallback=extended32?'':'<p>Pro žádosti o pomoc, historii a novou hodinu spusť v Supabase Vyuka_3_2.sql.</p>';
+ if(view32===10){mobile425.mount(rows,out);return}
  if(view32===9){report423(rows,out,topic);return}
  if(view32===8){day421.teacher(rows,out);return}
  if(view32===6){q413.open();return}
@@ -3166,7 +3185,7 @@ function render32(rows,out){
   return '<tr class="'+(arrival?'in38':'')+'"><th>'+display308(r.profil)+'</th><td><span class="badge32 s'+st+'">'+status32[st]+'</span></td><td>'+stage32(r.krok)+'</td><td>'+Number(r.hotovo)+'/6</td><td>'+Number(r.pokusy)+'</td><td>'+Number(r.chyby)+'</td><td>'+Number(r.rady)+'</td><td>'+(r.finale?Number(r.uspech)+' z '+Number(r.finale)+' správně':'–')+'</td><td>'+local32(r.cas)+'</td><td>'+time38(arrival)+'</td></tr>';
  }).join('');
  out.innerHTML='<section class=wide32>'+fallback+'<p><b>Přihlášeno k tématu · '+rows.filter(r=>rec?.prichody?.[r.profil]).length+' z '+rows.length+'</b> · Zelený pruh označuje přihlášení od zadání tématu.</p>'+'<div class=totals32>'+filters+'</div>'+queue+(body?table32(['Žák','Stav','Poslední krok','Hotovo','Pokusy','Chyby','Nápovědy','Samostatně','Čas','Poslední přihlášení'],body):'<p>Tomuto filtru nikdo neodpovídá.</p>')+'<small>Splněno má '+rows.filter(r=>r.hotovo===6&&r.uspech).length+' z '+rows.length+' včetně těch, kdo procvičují navíc. Čas označuje poslední akci. Žádost o pomoc se nepočítá jako chyba.</small></section>';
- if(view32===0)tutor419.teacher(rows,out,topic);
+ if(view32===0){tutor419.teacher(rows,out,topic);mobile425.mount(rows,out,true)}
 }
 let auto32=true;
 async function fetchHist32(seq){
@@ -6116,7 +6135,7 @@ const lessons38={  "2.1.1": [   {
  "1.1.1": [
   {
    "title": "Řády",
-   "q": "Kolik jednotek představuje levá sedmička v čísle 2 727?",
+   "q": "Jakou hodnotu má první 7 zleva v čísle 2 727?",
    "field": "Počet jednotek",
    "ans": [
     700
@@ -6127,7 +6146,7 @@ const lessons38={  "2.1.1": [   {
   },
   {
    "title": "Porovnej",
-   "q": "Které číslo je největší? V modelu postupně zvýrazni stovky.",
+   "q": "V modelu zvol Stovky. Pokud jsou stejné, zvol Desítky. Které číslo je největší?",
    "field": "?3 508;3 580;3 085",
    "ans": [
     2
@@ -11703,7 +11722,7 @@ function render(){
  const model=d.fig?'<div class="blocks43" aria-label="Část celku">'+d.fig.split(',').map((x,g)=>Array(+x).fill('<i class="color'+g+'"></i>').join('')).join('')+'</div>':d.model?'<div class="blocks43" aria-label="Model poměru">'+d.model.split(',').map((x,g)=>Array(+x).fill('<i class="color'+g+'"></i>').join('')).join('')+'</div>':'';
  app.innerHTML=top13()+`<div role=status id=save419></div><section id="train43"><div class="coach48">${tobor433}<div><strong>TOBOR</strong>${count===nums.length?"Celá úroveň je hotová!":r.ok?"Další úloha je hotová.":r.hint?"Přečti si radu pod úlohou a zkus další krok.":"Vyber si obtížnost. Když budeš potřebovat, poradím ti."}</div></div><div class="levels43" role="group" aria-label="Obtížnost">${levels.map((x,j)=>`<button type="button" aria-pressed="${level===j}" data-l="${j}"><b>${'ABC'[j]}</b> ${x}</button>`).join('')}</div>
  <div class="line43"><span>Úloha ${i-lo+1} z ${hi-lo}${v?' · podobná':''}</span><span>Hotovo ${count} z ${hi-lo}</span></div>
- <div class="card43"><h2>${d.title}</h2><p>${d.q}</p>${model}${balance}${support451(d,false)}
+ <div class="card43"><h2>${d.title}</h2><p>${isSet425(d)?askSet425(d):d.q}</p>${model}${balance}${support451(d,false)}
  <form id="form43">${sel}<div class="fields43">${d.bool45?"":d.labels.map((x,j)=>`<label>${x}<input inputmode="${d.allowLinear||d.eq?'text':'decimal'}" autocomplete="off" maxlength="24" placeholder="?" ${r.ok?'readonly':''}></label>`).join('')}</div>
  <div class="buttons43">${r.ok?'':'<button class="go" type="submit">Zkontrolovat</button>'}${!r.ok&&!r.reveal?`<button type="button" id="hint43">${[r.msg?'Chci nápovědu':'Nápověda','Další nápověda','Ukázat řešení'][r.hint]}</button>`:''}</div></form>
  ${idx===ratioIndex&&d.title==='Zkrať poměr'&&!r.ok?'<div class=strip410><button type=button onclick="lab410.help()">Jak krátit poměr?</button></div>':''}<div role="status" id="msg43" class="${r.ok?'win48':''}">${r.msg}</div>
@@ -11716,7 +11735,11 @@ function render(){
  function move(j){state.level=level;pos[level]=j;render();scrollTo(0,0)}
  box.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>{level=+x.dataset.l;move(pos[level])});
  box.querySelectorAll('[data-i]').forEach(x=>x.onclick=()=>move(+x.dataset.i));
- if([0,2,4,5,6,7,14,17,18,19,20,21,22,23].includes(idx)&&!r.ok){
+ if(isSet425(d)){
+ const fields=box.querySelector('.fields43');fields.innerHTML=setSelect425();
+ const field=fields.querySelector('select');field.disabled=r.ok;inputs[0]=field
+ }
+ if(!isSet425(d)&&[0,2,4,5,6,7,14,17,18,19,20,21,22,23].includes(idx)&&!r.ok){
  let current=inputs[0]; const sign=document.createElement('button');sign.type='button';sign.className='sign44';sign.textContent='±';sign.title='Změnit znaménko';sign.setAttribute('aria-label','Změnit znaménko vybraného čísla');
  inputs.forEach(x=>x.addEventListener('focus',()=>current=x));
  sign.onclick=()=>{current.value=/^[-−]/.test(current.value)?current.value.slice(1):'-'+current.value.replace(/^\+/,'');current.dispatchEvent(new Event('input'));current.focus()};
@@ -11791,7 +11814,7 @@ function render(){
  if(bad<0){track419(r.reveal?'po_reseni':r.hint?'s_radou':'sam');r.ok=true;r.msg=r.reveal?'Výsledek sedí. Zkus podobnou úlohu bez řešení.':win48(r);render();el('msg').scrollIntoView({block:'nearest'});return}
  let message=(d.geo||d.solid)?(isNaN(nums[bad])?'Doplň číslo do pole „'+d.labels[bad]+'“.':'Zkontroluj pole „'+d.labels[bad]+'“. '+d.hints[0]):d.rel&&isNaN(nums[bad])?'Do pole Hranice napiš jen číslo odpovídající vybranému znaménku.':d.eq&&isNaN(nums[bad])?(d.labels[bad].startsWith('x')?'Zadej číslo, zlomek nebo zápis x = číslo.':'Doplň číselnou hodnotu do označeného pole.'):d.allowLinear?(bad===0?(isNaN(nums[0])?'Zadej výraz ve tvaru x + b nebo jen číselnou hodnotu b.':'Zkontroluj člen, který po krácení zůstane vedle x.'):'Zkontroluj původní jmenovatel. Pro které číslo je roven nule?'):nums.some(isNaN)?'Vyplň všechna políčka čísly bez jednotek.':nums.length===2&&nums[0]===d.ans[1]&&nums[1]===d.ans[0]?'Čísla sedí. Zkontroluj jejich pořadí.':nums.some((x,j)=>x===d.ans[j])?'Část už máš správně. Zkontroluj označené pole.':'Ještě to nevyšlo. Zkus to znovu nebo si otevři nápovědu.';
  if(!isNaN(nums[bad]))track419('chyba');if(!isNaN(nums[bad]))r.tries48=(r.tries48||0)+1;
- if(d.discount49&&nums[0]===d.discount49)message='Tolik korun ušetříš. Odečti slevu od původní ceny bundy.';if(reversed49)message='Obě čísla jsou správná. Zapiš menší do prvního pole a větší do druhého.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums.every(Number.isFinite)){const [p,q]=nums,[a,b]=d.ans;if(q===0)message='Jmenovatel nesmí být nula. Zkontroluj druhé pole.';else if(!Number.isSafeInteger(p)||!Number.isSafeInteger(q)||q<0)message='Zapiš do obou polí celá čísla. Jmenovatel zvol kladný.';else if(p*b===q*a)message='Hodnota zlomku je správná. Ještě ho zkrať. Které číslo větší než 1 dělí čitatele i jmenovatele?';else if(d.q.includes('1/2 + 1/3')&&p===2&&q===5)message='Přičítáš kladný zlomek k polovině. Může být součet menší než polovina? Převeď obě části na šestiny.'}if(idx===ratioIndex&&d.title==='Zkrať poměr'&&nums[0]>0&&nums[1]>0&&nums[0]*d.ans[1]===nums[1]*d.ans[0])message='Poměr odpovídá zadání. Zkrať oba členy stejným číslem na základní tvar.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums[1]===0){el('msg').textContent=r.msg=message;inputs[1].setAttribute('aria-invalid','true');inputs[1].focus();inputs[1].select();r.tries48=(r.tries48||0)+1;return}r.msg=message;el('msg').textContent=message;inputs[bad].setAttribute('aria-invalid','true');inputs[bad].focus();inputs[bad].select()
+ if(d.discount49&&nums[0]===d.discount49)message='Tolik korun ušetříš. Odečti slevu od původní ceny bundy.';if(reversed49)message='Obě čísla jsou správná. Zapiš menší do prvního pole a větší do druhého.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums.every(Number.isFinite)){const [p,q]=nums,[a,b]=d.ans;if(q===0)message='Jmenovatel nesmí být nula. Zkontroluj druhé pole.';else if(!Number.isSafeInteger(p)||!Number.isSafeInteger(q)||q<0)message='Zapiš do obou polí celá čísla. Jmenovatel zvol kladný.';else if(p*b===q*a)message='Hodnota zlomku je správná. Ještě ho zkrať. Které číslo větší než 1 dělí čitatele i jmenovatele?';else if(d.q.includes('1/2 + 1/3')&&p===2&&q===5)message='Přičítáš kladný zlomek k polovině. Může být součet menší než polovina? Převeď obě části na šestiny.'}if(idx===ratioIndex&&d.title==='Zkrať poměr'&&nums[0]>0&&nums[1]>0&&nums[0]*d.ans[1]===nums[1]*d.ans[0])message='Poměr odpovídá zadání. Zkrať oba členy stejným číslem na základní tvar.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums[1]===0){el('msg').textContent=r.msg=message;inputs[1].setAttribute('aria-invalid','true');inputs[1].focus();inputs[1].select();r.tries48=(r.tries48||0)+1;return}if(isSet425(d))message='Zkus jinou skupinu. '+d.hints[0];r.msg=message;el('msg').textContent=message;inputs[bad].setAttribute('aria-invalid','true');inputs[bad].focus();inputs[bad].select?.()
  };
  if(el('hint'))el('hint').onclick=()=>{track419(r.hint<2?'rada':'reseni');if(r.hint<2)r.hint++;else r.reveal=true;render();[...boxAfter().querySelectorAll('.hint43,.why43')].pop().scrollIntoView({block:'nearest'})};
  function boxAfter(){return el('train')}
@@ -11838,12 +11861,13 @@ const tour425=(()=>{
  ['Čtvrtletí a export','<p>Ve společném reportu zvolte čtvrtletí a <b>Všechna témata</b>. Tlačítko <b>Stáhnout CSV</b> uloží právě vybrané řádky. Při skrytých jménech obsahuje export označení profilů.</p><p>Uložené hodiny, body a vlastní hodnocení najdete v <b>Hodnocení → Přehled práce</b>.</p>','Při promítání nechte jména skrytá. I soubor s profily patří pouze oprávněným osobám.'],
  ['Třídy a přístupové kódy','<p>Ve <b>Správě tříd → Třídy a žáci</b> vypněte promítání a zvolte <b>Zobrazit jména</b>. Pro vydání kódů musí mít všichni žáci ve třídě vyplněné jméno.</p><p>Vyberte žáka nebo třídu. Chybějící kódy vydejte a kartičky ihned vytiskněte. Výměna zneplatní staré kódy.</p>','V ukázkové třídě pracujete s fiktivními žáky. Vydávání kódů je vypnuté.'],
  ['Kdo má přístup','<p>Žák otevírá zadané téma soukromým kódem. Učitel spravuje své třídy. Jen správce může připravit pozvánky pro kolegy nebo změnit přístup učitelů.</p><p>Po skončení práce se odhlaste. Pokud nelze ověřit účet, zkontrolujte spojení a požádejte správce o kontrolu aktivní role.</p>','Volba role v nápovědě mění pouze obsah návodu.']);
+ pages.staff.push(['Mobily ve výuce','<p>Vyberte třídu a otevřete <b>Výuka → Mobily</b>. Tlačítkem <b>Zapnout na 45 minut</b> spustíte přehled pro třídu. Přihlášení žáci mohou potřebovat asi 20 sekund na první hlášení.</p><p>Skrytí delší než minutu se zvýrazní. Přepnutí na kalkulačku nebo zhasnutí obrazovky může vypadat stejně.</p>','Záznam slouží k nabídce pomoci. Po hodině můžete souhrn smazat.']);
  const jump=document.createElement('select');
  jump.id='jump424';jump.setAttribute('aria-label','Vybrat téma nápovědy');
  const picker=document.createElement('label');picker.className='picker424';picker.append('Téma nápovědy',jump);step.before(picker);
  jump.onchange=()=>{n=Number(jump.value);render()};
  function context424(){
- if(origin==='staff'&&account?.teacher)return ({0:3,1:8,2:5,3:9,4:1,5:4,6:7,7:9,8:7,9:6})[view32]??0;
+ if(origin==='staff'&&account?.teacher)return ({0:3,1:8,2:5,3:9,4:1,5:4,6:7,7:9,8:7,9:6,10:10})[view32]??0;
  if(origin==='pupil'&&count422())return 5;
  if(page!=='unit')return 0;
  if(panel===6)return origin==='guest'?4:3;
@@ -12500,6 +12524,92 @@ function report423(rows,out,topic){
  }
  run()
 }
+
+const mobile425=(()=>{
+ const note=document.createElement('div');note.className='signal425';note.hidden=true;app.before(note);
+ const stamp=x=>new Date(x).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit'});
+ let key=null,until=0,rev=0,expiry,request=0,example=null;
+ function clear(){key=null;until=0;note.hidden=true;clearTimeout(expiry)}
+ async function pulse(exit=false){
+ const u=account;if(!u?.token||u.teacher||u.demo)return;
+ if(Date.now()>until)clear();
+ if(!key&&(document.hidden||exit))return;
+ const mark=++rev,old=key,mode=!key?'dotaz':exit?'konec':document.hidden?'skryto':'vidi';
+ try{
+ const response=await fetch(apiRoot+'/rest/v1/rpc/mat_pomer_mobil425',{method:'POST',keepalive:true,cache:'no-store',credentials:'omit',redirect:'error',headers:{apikey:publicKey,'Content-Type':'application/json'},body:JSON.stringify({p_token:u.token,p_tema:u.tema,p_hod:old,p_stav:mode}),signal:AbortSignal.timeout(9000)});
+ if(!response.ok)throw response.status;
+ const data=await response.json();
+ if(mark!==rev||account!==u||exit)return;
+ if(!data?.id||data.left<=0){clear();return}
+ key=data.id;until=Date.now()+1000*data.left;clearTimeout(expiry);expiry=setTimeout(clear,1000*data.left);
+ note.hidden=false;note.textContent='Do '+stamp(data.end)+' učitel vidí, zda je učebnice na obrazovce. Jiné aplikace nevidí.';
+ if(old!==key)return pulse()
+ }catch{if(key&&account===u&&mark===rev)note.textContent='Přehled viditelnosti · spojení se nepodařilo ověřit.'}
+ }
+ document.addEventListener('visibilitychange',()=>pulse());
+ window.addEventListener('online',()=>pulse());
+ window.addEventListener('pageshow',ev=>{if(ev.persisted)pulse()});
+ setInterval(()=>{if(!document.hidden)pulse()},20000);
+ const duration=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+ function mock(rows,cmd){
+ if(cmd==='smazat')example=false;
+ if(example===null||cmd==='start'){
+ const now=Date.now(),a=now-(cmd==='start'?0:480000);
+ example={id:'demo',active:true,start:a,end:a+2700000,rows:{}};
+ rows.slice(0,10).forEach(({profil},i)=>example.rows[profil]={stav:i===1||i===4?'skryto':'vidi',age:i===3?81:9,away:i===1?98:i===4?17:0,count:i===1||i===5?1:0,sec:i===1?98:i===5?46:0})
+ }
+ if(example&&cmd==='stop'){example.active=false;example.end=Date.now()}
+ return example||null
+ }
+ function mount(rows,out,mini=false){
+ if(!account?.teacher||preview31||classPrefix==='TEST-'||!class424(classPrefix)||registry33.find(c=>c.p===classPrefix)?.off){
+ if(!mini)out.textContent='Vyber aktivní školní třídu a ukonči náhled CSV.';return
+ }
+ const host=document.createElement('section'),u=account,prefix=classPrefix,ticket=++request;
+ if(!mini){out.replaceChildren();host.className='mob425';host.innerHTML='<p>Ověřuji stav hodiny…</p>'}
+ out.prepend(host);
+ const valid=()=>host.isConnected&&account===u&&prefix===classPrefix&&ticket===request;
+ let busy=false,h=null;
+ async function load(cmd='stav'){
+ if(!valid()||busy)return;
+ if(cmd==='start'&&h&&!confirm('Nová hodina nahradí předchozí přehled mobilů této třídy. Pokračovat?'))return;
+ if(cmd==='stop'&&!confirm('Ukončit přehled mobilů pro tuto hodinu?'))return;
+ if(cmd==='smazat'&&!confirm('Smazat souhrn viditelnosti této hodiny? Výsledky úloh zůstanou.'))return;
+ busy=true;
+ try{
+ h=u.demo?mock(rows,cmd):await rpc30('trida425',{p_prefix:prefix,p_akce:cmd,p_hod:h?.id||null},u.token);
+ if(!valid())return;
+ paint()
+ }catch(err){
+ if(!valid())return;
+ host.innerHTML=mini?'<button onclick="tab32(10)">Mobily · stav neověřen</button>':'<p role=status>'+(err===404?'Pro přehled mobilů spusť v Supabase soubor Mobily_4.25.sql.':'Stav třídy nelze ověřit. Zkontroluj připojení a přístup ke třídě.')+'</p><button data-do="stav">Zkusit znovu</button>'
+ }finally{busy=false}
+ }
+ function paint(){
+ const list=rows.map(({profil})=>{
+ const r=h?.rows?.[profil],hidden=r?.stav==='skryto',warn=hidden&&r.away>=60;
+ const status=!r?'Bez hlášení':r.stav==='konec'?'Odhlášeno':hidden?'Skryto · '+duration(r.away):r.age>65?'Spojení neověřeno':'Viditelná';
+ return {profil,r,warn,status,tone:warn?'away':status==='Viditelná'?'here':'other'}
+ }).sort((a,b)=>Number(b.warn)-Number(a.warn));
+ const warnings=list.filter(x=>x.warn),seen=list.filter(x=>x.tone==='here').length;
+ if(mini){host.innerHTML=h?.active?'<button class="'+(warnings.length?'away425':'')+'" onclick="tab32(10)">Mobily · '+(warnings.length?'Skryto alespoň minutu · '+warnings.length:'Přehled do '+stamp(h.end))+' →</button>':'';return}
+ const title='<small>'+(u.demo?'UKÁZKA · MODELOVÉ ÚDAJE · ':'')+esc31(classes32[prefix])+'</small><h2>Mobily ve výuce</h2>';
+ const action=(k,l)=>'<button data-do="'+k+'" class="'+(k==='start'?'go':'')+'">'+l+'</button>';
+ const info='<details '+(host.querySelector('details[open]')?'open':'')+'><summary>Co údaje znamenají</summary><p>Prohlížeč hlásí viditelnost učebnice. Skrytí může způsobit i kalkulačka nebo zhasnutí displeje. Jiné aplikace ani adresy se neposílají. Při výpadku může poslední stav přetrvat.</p><p>Odchody od 30 sekund se počítají celé. Od minuty se řádek zvýrazní. U viditelné stránky po 65 sekundách bez zprávy označíme spojení za neověřené. Časy jsou orientační. Při práci používejte jednu kartu na žáka.</p><p>Souhrn je dostupný nejdéle 24 hodin po skončení. Další spuštění jej nahradí. Můžeš jej smazat i ručně.</p></details>';
+ if(!h){host.innerHTML=title+'<p>Na 45 minut zapni přehled pro přihlášené žáky této třídy. Žáci uvidí oznámení v učebnici. Přehled můžeš ukončit dřív.</p>'+action('start','Zapnout na 45 minut')+info;return}
+ const scroll=host.querySelector('.roster')?.scrollLeft||0;
+ host.innerHTML=title+'<div class=row><b>'+(h.active?'Probíhá':'Ukončeno')+' · '+new Date(h.start).toLocaleDateString('cs-CZ',{timeZone:'Europe/Prague'})+' · '+stamp(h.start)+' – '+stamp(h.end)+'</b>'+ (h.active?action('stop','Ukončit dřív'):action('start','Nová hodina')+action('smazat','Smazat souhrn'))+'</div>'+
+ '<div class="summary425"><span>Viditelná <b>'+seen+' / '+list.length+'</b></span><span>Skryto alespoň minutu <b>'+warnings.length+'</b></span><span>Bez hlášení <b>'+list.filter(x=>!x.r).length+'</b></span></div>'+
+ '<p>'+(h.active?'Poslední kontrola v '+local32(Date.now())+'. ':'Stav při ukončení hodiny. ')+'Skrytá stránka sama o sobě nevypovídá o práci žáka.</p>'+
+ table32(['Žák','Poslední stav','Odchody','Skryto celkem ≈','Poslední hlášení'],list.map(({profil,r,status,tone})=>'<tr><th>'+display308(profil)+'</th><td><span class="'+tone+'425">'+esc31(status)+'</span></td><td>'+(r?r.count:'–')+'</td><td>'+(r?duration(r.sec):'–')+'</td><td>'+(r?(h.active?'před ':'')+duration(Math.max(0,r.age))+(h.active?'':' před koncem'):'–')+'</td></tr>').join(''))+'<p>Čas v minutách a sekundách · odchody od 30 s.</p>'+info;
+ host.querySelector('.roster').scrollLeft=scroll
+ }
+ host.onclick=e=>{if(e.target.dataset.do)load(e.target.dataset.do)};
+ load();
+ if(!mini){const timer=setInterval(()=>{if(!valid()){clearInterval(timer);return}if(!document.hidden&&!u.demo)load()},12000)}
+ }
+ return {mount,pulse,clear}
+})();
 
 invitation417().then(open=>{if(!open){draw();tour425(true)}});
 </script>
