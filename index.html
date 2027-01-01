@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.2.2</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.3.1</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -739,6 +739,20 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 @media(max-width:550px){.mob425{padding:9px}.summary425 span{font-size:14px}.summary425 b{font-size:19px}}
 </style><style>
 #review521{margin-bottom:10px}
+.xp530{background:linear-gradient(112deg,#fff,#f8f5ff);border:1px solid #d5c9e6;border-radius:14px;padding:12px 16px;margin:12px 0;color:#3c245e;font-size:15px;line-height:1.45}
+.xp530 .xpRow,.xp530 li{display:flex;align-items:center;gap:9px}
+.xp530 .xpRow strong{font-size:1.23em}
+.xp530 .xpRow b,.xp530 li b{margin-left:auto;white-space:nowrap}
+.xp530 .xpBadge{background:#5e3d8b;color:white;display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;font-weight:750}
+.xp530 .xpTrack{margin:9px 0 6px;background:#e6dff0;height:8px;overflow:hidden;border-radius:12px}
+.xp530 .xpTrack div{background:#744ca0;height:100%;border-radius:12px}
+.xp530 .xpSmall{color:#5d506a;font-size:.92em}
+#train43 .xp530 details,#report521 .xp530 details{background:none;border:none;padding:0;margin:6px 0 0;font-size:14px}
+.xp530 summary{color:#5b3982;font-weight:650;cursor:pointer}
+.xp530 ol{padding:0;margin:0}.xp530 li{padding:4px 8px;border-radius:6px}
+.xp530 li[aria-current]{background:#e5dbf3;font-weight:bold}
+@media(min-width:800px){#train43 .xp530{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;column-gap:24px}#train43 .xp530 details{grid-column:1/-1}}
+
 #report521{width:min(540px,94vw);max-height:92dvh;box-sizing:border-box;padding:clamp(15px,3vw,26px);border-radius:20px;color:#2f2247;font:16px/1.45 system-ui;box-shadow:0 12px 50px #25173936}
 #report521::backdrop{background:#21163899}
 #report521 header,#report521 footer{display:flex;align-items:center;justify-content:space-between;gap:8px;position:static;background:none;color:#694791;font-weight:700;flex-wrap:wrap;padding:0}
@@ -778,6 +792,13 @@ header #modes:has(.student311){justify-content:flex-end;min-width:0}
 #train43 .legend52{display:flex;flex-wrap:wrap;gap:.45em;font-size:.88em;margin:10px 0}
 .legend52 span{padding:3px 8px;border-radius:6px}
 #train43 .card43 .note52{border-left:4px solid #74519c;padding-left:10px;font-size:.94em}
+</style><style>
+math.formula523{font-size:1.04em;margin:.22em .12em;vertical-align:middle;math-style:normal;color:inherit}
+.choices523{display:flex;flex-wrap:wrap;gap:.55rem;margin:.5rem 0 1rem;width:100%}
+.choices523 button{font-size:1.14em;min-height:3.6em;flex:1 1 7em;background:white;color:#133d34;border:1px solid #90bdb3;border-radius:12px}
+.choices523 button[aria-pressed=true]{color:white;background:#096451;box-shadow:inset 0 0 0 2px #074f41}
+.choices523 button:focus-visible{outline:3px solid #bd750a;outline-offset:3px}
+select.select523{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;clip-path:inset(50%);overflow:hidden}
 </style></head>
 <style>
 #co .top13:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1110,7 +1131,7 @@ body.board #tools410{width:min(1150px,96vw);font-size:25px}
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><button type="button" id="ask425" aria-label="Nápověda" title="Nápověda"><i>?</i><span>Nápověda</span></button><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main><dialog id="tools410" aria-labelledby="title410"><div class="bar410"><h2 id="title410" tabindex="-1"></h2><button type="button" onclick="lab410.close()">Zavřít ×</button></div><div id="content410"></div></dialog>
 <script>
 const live422=!/\/test\.html$/i.test(location.pathname);
-const version = "5.2.2"+(live422?'':'-test');
+const version = "5.3.1"+(live422?'':'-test');
 document.title='Matematika • ISŠ Cheb • '+version;
 const invite422='https://vrbata-web.github.io/matematika-iss-cheb/'+(live422?'':'test.html')+'#pozvanka=';
 const badge422=live422?'':'<small id="trial425">ZKOUŠKA</small>';
@@ -2660,7 +2681,7 @@ async function login30(form){
    if(!validProfile(user?.profil)||!user.tema||((user.tema==='1.2.1'||user.verze===38)&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
    if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_2.sql pro pravděpodobnost a statistiku, Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.2.2.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.3.1.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   if(!teacher&&user.token)await storage422(user,code422);
@@ -4460,6 +4481,59 @@ function draw() {
   if (page === 'unit') return unit();
   return drawEgypt(back);
 }const practice43=(()=>{
+const ladder530=[['Rookie',0],['Starter',30],['Grinder',80],['Skillák',150],['Pro',250],['Big Brain',400],['Boss',600],['Master',850],['Legend',1200],['GOAT',1600]];
+let stamp530=0,cache530;
+function training530(){
+ let total=0,levels=[0,0,0];
+ for(const [key,c] of Object.entries(chapters)){
+ for(let l=0;l<3;l++){
+ let n=0;
+ for(let j=start[l];j<start[l+1];j++)if([0,1].some(v=>c.records[j+'-'+v]?.ok))n++;
+ const value=n+(n===start[l+1]-start[l]?5:0);
+ if(+key===idx)levels[l]=value;
+ total+=value;
+ }}
+ return {total,levels}
+}
+function paint530({total,levels:earned},local){
+ const n=ladder530.reduce((k,row,j)=>total>=row[1]?j:k,0);
+ const [name,base]=ladder530[n],next=ladder530[n+1],pct=next?100*(total-base)/(next[1]-base):100;
+ const note=next?'Do hodnosti <b>'+next[0]+'</b> zbývá '+(next[1]-total)+' XP.':'Nejvyšší hodnost! Každý další bod se dál počítá.';
+ for(const el of document.querySelectorAll('.xp530')){
+ const l=Number(el.dataset.level),opened=el.querySelector('details')?.open;
+ el.innerHTML='<div class="xpRow"><span class="xpBadge" aria-label="Hodnost '+(n+1)+' z 10">'+(n===9?'★':n+1)+'</span><strong>'+name+'</strong><b>'+total.toLocaleString('cs-CZ')+' XP</b></div>'+
+ '<div class="xpTrack" aria-hidden="true"><div style="width:'+pct+'%"></div></div><div>'+note+'</div>'+
+ '<div class="xpSmall">V tomto tématu · '+ 'ABC'[l]+' · '+earned[l]+' z '+[20,15,10][l]+' XP'+(local?' · Jen v tomto okně':' · Uloženo')+'</div>'+
+ '<details '+(opened?'open':'')+'><summary>Hodnosti a pravidla XP</summary><p>Za každou vyřešenou úlohu máš 1 XP. Za dokončení úrovně v tématu dostaneš dalších 5 XP. Za obě varianty dohromady získáš bod jen jednou. Chyby ani pomoc ti body neberou.</p><p>XP se sčítají v tréninku TOBORu napříč tématy. Dnešní pořadí ve třídě se počítá zvlášť.'+(local?' Bez školního zápisu se body po obnovení stránky ztratí.':'')+'</p><ol>'+ladder530.map(([label,threshold],j)=>'<li '+(n===j?'aria-current="step"':'')+'><span>'+(j+1)+'. '+label+'</span><b>'+threshold.toLocaleString('cs-CZ')+' XP</b></li>').join('')+'</ol></details>';
+ }
+}
+async function refresh530(force=false){
+ const mine=++stamp530,owner=account,topic=data[idx][0];
+ if(!school4192()||account?.demo){paint530(training530(),true);return}
+ const alive=()=>mine===stamp530&&account===owner&&topic===data[idx][0]&&school4192();
+ if(cache530?.owner===owner&&cache530.topic===topic){
+ paint530(cache530.data,false);
+ if(!force&&Date.now()-cache530.time<30000)return
+ }
+ try{
+ for(let j=0;j<90&&tutor419.waiting()&&alive();j++)await new Promise(ok=>setTimeout(ok,150));
+ if(!alive())return;
+ if(tutor419.waiting())throw Error('queue');
+ const d=await rpc30('xp530',{p_token:owner.token,p_tema:topic});
+ if(!alive())return;
+ if(!Number.isSafeInteger(d?.total)||d.total<0||!Array.isArray(d.levels)||d.levels.length!==3||!d.levels.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[20,15,10][i]))throw Error();
+ cache530={owner,topic,data:d,time:Date.now()};paint530(d,false);
+ }catch(e){
+ if(!alive())return;
+ cache530=null;
+ document.querySelectorAll('.xp530').forEach(el=>{
+ el.textContent=e===404?'Školní XP zatím nejsou zapnuté. ':tutor419.waiting()?'Čekám na uložení práce. ':'Hodnost se nepodařilo načíst. ';
+ const b=document.createElement('button');b.textContent='Načíst XP';b.onclick=()=>{tutor419.send();refresh530(true)};el.append(b)
+ })
+ }
+}
+function xpBox530(l){return '<div class="xp530" data-level="'+l+'">Načítám hodnost…</div>'}
+
 function summary521({level,nums,rank,records,retry,advance}){
  const dlg=document.createElement('dialog'),topic=data[idx][0],student=account;
  dlg.id='report521';dlg.setAttribute('aria-labelledby','title521');
@@ -4473,7 +4547,7 @@ function summary521({level,nums,rank,records,retry,advance}){
  <div class="bar521" aria-hidden="true">${[own,hinted,shown].map(n=>'<i style="flex:'+n+'"></i>').join('')}</div>
  <div class="stats521"><div class=s52g><b>${own}</b>Samostatně</div><div class=s52b><b>${hinted}</b>S nápovědou</div><div class=s52p><b>${shown}</b>Po řešení</div></div>
  <p>${corrected?'Po chybě se ti podařilo dojít ke správnému výsledku. Tak se pozná vytrvalost! ':''}${advice}</p>
- <section><strong>Dnešní pořadí ve třídě</strong><div role="status" id=place521></div>
+ ${xpBox530(level)}<section><strong>Dnešní pořadí ve třídě</strong><div role="status" id=place521></div>
  <button id=refresh521 hidden>Aktualizovat pořadí</button>
  <details><summary>Jak se počítá pořadí?</summary>Porovnáváme jen spolužáky, kteří dnes od zadání tématu dokončili stejnou úroveň. Rozhoduje počet samostatně vyřešených úloh. U každé se počítá lepší výsledek ze dvou variant. Opakování nepřidává body. Při shodě sdílíte místo. Čas a chyby nehrají roli.</details></section>
  <footer>${next===undefined?'':'<button data-retry>Zkusit úlohu '+(next-nums[0]+1)+' bez pomoci</button>'}<button class="go" data-next>${level<2?'Přejít na úroveň '+'ABC'[level+1]:'Ověř si'} →</button></footer>`;
@@ -4503,7 +4577,7 @@ function summary521({level,nums,rank,records,retry,advance}){
  }catch(e){if(valid())target.textContent=e===404?'Třídní žebříček ještě není v databázi zapnutý.':'Pořadí se nepodařilo načíst. Zkus to znovu.'}
  finally{refresh.disabled=false}
  }
- refresh.onclick=update;update()
+ refresh.onclick=()=>{refresh530(true);update()};refresh530(true);update()
 }
 
 function frac52(a,b){
@@ -4793,7 +4867,7 @@ function task(i,v,topic=idx){if(topic!==ratioIndex)return bank44[topic][i][v];
  return {title,q,labels:labels.split(';'),ans:ans.split(';').map(Number),hints:[h1,h2],why,model}
 }
 let chapters={},level=0,pos,records,variants;
-function reset(){byId("report521")?.close();chapters={};tutor419.reset()}
+function reset(){stamp530++;cache530=null;byId("report521")?.close();chapters={};tutor419.reset()}
 function render(){
  const state=chapters[idx]??={level:0,pos:[0,15,25],records:{},variants:{}};
  ({level,pos,records,variants}=state);
@@ -4811,7 +4885,7 @@ function render(){
  const balance=d.scale?'<div class="balance45"><div class="beam45"><span></span><span>'+d.scale[2]+' kg</span></div><div class="fulcrum45"></div><div class="controls45"><button aria-label="Ubrat kilogram" type="button">−</button><output aria-live="polite"></output><button aria-label="Přidat kilogram" type="button">+</button></div></div>':'';
  const model=d.fig?'<div class="blocks43" aria-label="Část celku">'+d.fig.split(',').map((x,g)=>Array(+x).fill('<i class="color'+g+'"></i>').join('')).join('')+'</div>':d.model?'<div class="blocks43" aria-label="Model poměru">'+d.model.split(',').map((x,g)=>Array(+x).fill('<i class="color'+g+'"></i>').join('')).join('')+'</div>':'';
  app.innerHTML=top13()+`<div role=status id=save419></div><section id="train43"><div class="coach48">${tobor433}<div><strong>TOBOR</strong>${independent===nums.length?"Celou úroveň jsi zvládl bez nápovědy!":r.ok?"Další úloha je hotová.":r.hint?"Přečti si radu pod úlohou a zkus další krok.":"Vyber si obtížnost. Když budeš potřebovat, poradím ti."}</div></div><div class="levels43" role="group" aria-label="Obtížnost">${levels.map((x,j)=>`<button type="button" aria-pressed="${level===j}" data-l="${j}"><b>${'ABC'[j]}</b> ${x}</button>`).join('')}</div>
- <div class="line43"><span>Úloha ${i-lo+1} z ${hi-lo}${v?' · podobná':''}</span><span>Dokončeno ${count} z ${hi-lo} · Samostatně ${independent} z ${hi-lo}</span></div>
+ ${xpBox530(level)}<div class="line43"><span>Úloha ${i-lo+1} z ${hi-lo}${v?' · podobná':''}</span><span>Dokončeno ${count} z ${hi-lo} · Samostatně ${independent} z ${hi-lo}</span></div>
  ${count===nums.length?'<button id="review521">Hodnocení a pořadí · '+ 'ABC'[level]+'</button>':''}
  <div class="card43"><h2>${d.title}</h2><p>${isSet425(d)?askSet425(d):d.q}</p>${model}${balance}${support451(d,false)}
  <form id="form43">${sel}<div class="fields43">${d.bool45?"":d.labels.map((x,j)=>`<label>${x}<input inputmode="${d.allowLinear||d.eq?'text':'decimal'}" autocomplete="off" maxlength="24" placeholder="?" ${r.ok?'readonly':''}></label>`).join('')}</div>
@@ -4824,7 +4898,7 @@ function render(){
  <div class="buttons43"><button id="prev43" ${i===lo?'disabled':''}>← Zpět</button><button id="sim43" class="${verify?'go':''}">${verify?'Zkusit bez pomoci':v?'Původní úloha':'Podobná úloha'}</button><button class="go" id="next43">${i<hi-1?'Další →':count<nums.length?(nums.find(x=>!completed(x))===i?'Zkusit druhou variantu':'K nevyřešené'):level<2?'Úroveň '+ 'ABC'[level+1]+' →':'Ověř si →'}</button></div></div>
  <details><summary>Výběr úlohy · ${'ABC'[level]}</summary><div class="buttons43">${nums.map(j=>`<button data-i="${j}" aria-pressed="${i===j}" data-state="${rank(j)}" title="${task(j,0).title} · ${states[rank(j)]}" aria-label="Úloha ${j-lo+1}, ${states[rank(j)]}">${signs[rank(j)]} ${j-lo+1}</button>`).join('')}</div></details><div class="legend52"><span>○ Zatím nevyřešeno</span><span class="s52p">↻ Po řešení</span><span class="s52b">◐ S nápovědou</span><span class="s52g">✓ Samostatně</span></div><small>Trénink bez známek. Po obnovení stránky začneš nový trénink.</small></section>`+bottom13();
  display52(byId("train43"),d);
- tutor419.enter(i,v);const track419=type=>tutor419.record(i,v,type);const el=id=>document.getElementById(id+'43'),box=el('train'),inputs=[...box.querySelectorAll('input')];
+ tutor419.enter(i,v);refresh530();const track419=type=>tutor419.record(i,v,type);const el=id=>document.getElementById(id+'43'),box=el('train'),inputs=[...box.querySelectorAll('input')];
  function move(j){state.level=level;pos[level]=j;render();scrollTo(0,0)}
  if(byId('review521'))byId('review521').onclick=()=>summary521({level,nums,rank,records,retry:j=>{
  variants[j]=[0,1].find(x=>{const z=records[j+'-'+x];return !z?.ok&&!z?.hint&&!z?.reveal});move(j)
@@ -4907,7 +4981,7 @@ function render(){
  });
  const reversed49=d.roots&&nums[0]===d.ans[1]&&nums[1]===d.ans[0];
  const bad=nums.findIndex((x,j)=>!equal52(x,d.ans[j]));
- if(bad<0){const celebrate521=!completed(i)||rank(i)<(r.reveal?1:r.hint?2:3);track419(r.reveal?'po_reseni':r.hint?'s_radou':'sam');r.ok=true;r.msg=r.reveal?'Výsledek sedí. Projdi si ještě jednou postup.':r.hint?'Správně, nápověda ti pomohla.':win48(r);render();el('msg').scrollIntoView({block:'nearest'});if(celebrate521)byId('review521')?.click();return}
+ if(bad<0){cache530=null;const celebrate521=!completed(i)||rank(i)<(r.reveal?1:r.hint?2:3);track419(r.reveal?'po_reseni':r.hint?'s_radou':'sam');r.ok=true;r.msg=r.reveal?'Výsledek sedí. Projdi si ještě jednou postup.':r.hint?'Správně, nápověda ti pomohla.':win48(r);render();el('msg').scrollIntoView({block:'nearest'});if(celebrate521)byId('review521')?.click();return}
  let message=(d.geo||d.solid)?(isNaN(nums[bad])?'Doplň číslo do pole „'+d.labels[bad]+'“.':'Zkontroluj pole „'+d.labels[bad]+'“. '+d.hints[0]):d.rel&&isNaN(nums[bad])?'Do pole Hranice napiš jen číslo odpovídající vybranému znaménku.':d.eq&&isNaN(nums[bad])?(d.labels[bad].startsWith('x')?'Zadej číslo, zlomek nebo zápis x = číslo.':'Doplň číselnou hodnotu do označeného pole.'):d.allowLinear?(bad===0?(isNaN(nums[0])?'Zadej výraz ve tvaru x + b nebo jen číselnou hodnotu b.':'Zkontroluj člen, který po krácení zůstane vedle x.'):'Zkontroluj původní jmenovatel. Pro které číslo je roven nule?'):nums.some(isNaN)?'Vyplň všechna políčka čísly bez jednotek.':nums.length===2&&nums[0]===d.ans[1]&&nums[1]===d.ans[0]?'Čísla sedí. Zkontroluj jejich pořadí.':nums.some((x,j)=>x===d.ans[j])?'Část už máš správně. Zkontroluj označené pole.':'Ještě to nevyšlo. Zkus to znovu nebo si otevři nápovědu.';
  if(!isNaN(nums[bad]))message=advice52(d,nums,bad)||message;if(message.startsWith('Ještě to nevyšlo.')&&d.hints[0])message='Zkus první krok. '+d.hints[0];if(!isNaN(nums[bad]))track419('chyba');if(!isNaN(nums[bad]))r.tries48=(r.tries48||0)+1;
  if(d.discount49&&nums[0]===d.discount49)message='Tolik korun ušetříš. Odečti slevu od původní ceny bundy.';if(reversed49)message='Obě čísla jsou správná. Zapiš menší do prvního pole a větší do druhého.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums.every(Number.isFinite)){const [p,q]=nums,[a,b]=d.ans;if(q===0)message='Jmenovatel nesmí být nula. Zkontroluj druhé pole.';else if(!Number.isSafeInteger(p)||!Number.isSafeInteger(q)||q<0)message='Zapiš do obou polí celá čísla. Jmenovatel zvol kladný.';else if(p*b===q*a)message='Hodnota zlomku je správná. Ještě ho zkrať. Které číslo větší než 1 dělí čitatele i jmenovatele?';else if(d.q.includes('1/2 + 1/3')&&p===2&&q===5)message='Přičítáš kladný zlomek k polovině. Může být součet menší než polovina? Převeď obě části na šestiny.'}if(idx===ratioIndex&&d.title==='Zkrať poměr'&&nums[0]>0&&nums[1]>0&&nums[0]*d.ans[1]===nums[1]*d.ans[0])message='Poměr odpovídá zadání. Zkrať oba členy stejným číslem na základní tvar.';if(d.labels.join(';')==='Čitatel;Jmenovatel'&&nums[1]===0){el('msg').textContent=r.msg=message;inputs[1].setAttribute('aria-invalid','true');inputs[1].focus();inputs[1].select();r.tries48=(r.tries48||0)+1;return}if(isSet425(d))message='Zkus jinou skupinu. '+d.hints[0];r.msg=message;el('msg').innerHTML=math52(message);inputs[bad].setAttribute('aria-invalid','true');inputs[bad].focus();inputs[bad].select?.()
@@ -5723,6 +5797,48 @@ window.addEventListener('hashchange',()=>{
  invitation417()
 });
 invitation417().then(open=>{if(!open){draw();tour425(true)}});
+</script><script>
+(()=>{
+const pattern=/(?<![\p{L}\d])(?:√\(S\/6\)|√S\/6|\(a \+ c\)v\/2|\(a \+ b\)\/2|\(o − a\)\/2|2S\/\(v \+ c\)|C\/\(1 [−+] r\)|s\/\(t − v\)|S\/\(2a\)|2S\/[av]|Sa\/2|av\/2|S\/[6bv]|o\/[24]|F\/[Sp]|p\/F|m\/V|V\/ρ|ρ\/V|s\/[tv]|v\/[ts]|t\/v|0\/0)(?![\p{L}\d])/gu;
+function formula523(x){
+ const tok=v=>v.replace(/^\(([^()]+)\)$/,'$1').split(/([+−])/).map(y=>y.trim().split('').filter(c=>c!==' ').map(c=>/[+−]/.test(c)?'<mo>'+c+'</mo>':/\d/.test(c)?'<mn>'+c+'</mn>':'<mi>'+c+'</mi>').join('')).join('');
+ const root=x==='√(S/6)',[a,b]=(root?'S/6':x).split('/');
+ const num=a==='√S'?'<msqrt><mi>S</mi></msqrt>':a==='(a + c)v'?'<mo>(</mo>'+tok('a+c')+'<mo>)</mo><mi>v</mi>':tok(a);
+ const f='<mfrac><mrow>'+num+'</mrow><mrow>'+tok(b)+'</mrow></mfrac>';
+ return '<math class="formula523" display="inline" displaystyle="true" xmlns="http://www.w3.org/1998/Math/MathML">'+(root?'<msqrt>'+f+'</msqrt>':f)+'</math>';
+}
+function paint523(node){
+ if(node.nodeType===3){
+  if(!node.data.includes('/')||!node.parentElement||node.parentElement.closest('math,svg,option,select,script,style,textarea,[contenteditable],.frac52'))return;
+  const parts=node.data.split(pattern);
+  if(parts.length<2)return;
+  const f=document.createDocumentFragment();
+  node.data.match(pattern).forEach((x,i)=>{
+   f.append(parts[i]);const wrap=document.createElement('span');wrap.innerHTML=formula523(x);f.append(wrap.firstChild)
+  });f.append(parts.at(-1));node.replaceWith(f);return
+ }
+ if(node.nodeType!==1||node.matches('script,style,math,svg,textarea,option'))return;
+ if(node.matches('select#ans451,#f421 select')&&Array.from(node.options).some(o=>o.text.match(pattern))){
+  if(node.dataset.buttons523)return;
+  node.dataset.buttons523='1';
+  const group=document.createElement('div');group.className='choices523';group.setAttribute('role','group');group.setAttribute('aria-label','Vyber vzorec');
+  for(const opt of node.options){
+   if(!opt.value)continue;
+   const btn=document.createElement('button');btn.type='button';btn.disabled=node.disabled;btn.textContent=opt.text;
+   btn.setAttribute('aria-pressed',String(opt.selected));
+   btn.onclick=()=>{node.value=opt.value;node.dispatchEvent(new Event('change',{bubbles:true}));for(const b of group.children)b.setAttribute('aria-pressed',String(b===btn))};
+   group.append(btn)
+  }
+  node.classList.add('select523');node.tabIndex=-1;
+  node.addEventListener('focus',()=>group.querySelector('[aria-pressed=true],button')?.focus());
+  const label=node.closest('label');(label||node).after(group);return
+ }
+ for(const child of [...node.childNodes])paint523(child);
+}
+new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.isConnected)paint523(n)}).observe(document.body,{subtree:true,childList:true});
+paint523(document.body);
+})();
+
 </script>
 </body>
 </html>
