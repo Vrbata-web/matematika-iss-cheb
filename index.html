@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.3.4</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.3.5</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -805,10 +805,16 @@ select.select523{position:absolute!important;width:1px!important;height:1px!impo
 #calc534 .top534{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 #calc534 button{font:600 1rem system-ui;min-width:0;width:auto;margin:0;padding:5px;min-height:44px;background:white;color:#39245e;border:1px solid #c9bedf;border-radius:10px;touch-action:manipulation}
 #calc534 .keys534{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0}
-#calc534 .keys534 button{font-size:1.16rem}
-#calc534 .keys534 button:nth-last-child(5n+1){background:#e2d6f5}
-#calc534 .keys534 button:last-child{background:#614197;color:white}
-#calc534 button:active{background:#c9b8ed}
+#app #train43 #calc534 .keys534 button{
+ font-size:1.16rem;font-weight:650;font-variant-numeric:tabular-nums;padding:4px 1px;
+ background:#e9def9;color:#43266c;border:1px solid #bfabda;line-height:1.15;
+}
+#app #train43 #calc534 .keys534 .digit535{background:#fff;color:#251c3b;border-color:#c1b6d2}
+#app #train43 #calc534 .keys534 .fn535{background:#d4ebff;color:#113f71;border-color:#96bee2}
+#app #train43 #calc534 .keys534 .erase535{background:#ffe5c7;color:#733904;border-color:#e4b67c}
+#app #train43 #calc534 .keys534 .equal535{background:#58348e;color:white;border-color:#482375;font-size:1.35rem}
+#app #train43 #calc534 .keys534 button:active{filter:brightness(.88);transform:translateY(1px)}
+#app #train43 #calc534 .keys534 button:focus-visible{outline:3px solid #472078;outline-offset:1px}
 #calc534 .screen534{background:#282040;color:white;text-align:right;padding:10px 14px;border-radius:11px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #calc534 output{font-size:1.36rem;font-weight:700;color:white;display:block;background:transparent}
 #calc534 small,#calc534 details{font-size:.87rem;overflow-wrap:anywhere;color:#503b6d}
@@ -1146,7 +1152,7 @@ body.board #tools410{width:min(1150px,96vw);font-size:25px}
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><button type="button" id="ask425" aria-label="Nápověda" title="Nápověda"><i>?</i><span>Nápověda</span></button><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main><dialog id="tools410" aria-labelledby="title410"><div class="bar410"><h2 id="title410" tabindex="-1"></h2><button type="button" onclick="lab410.close()">Zavřít ×</button></div><div id="content410"></div></dialog>
 <script>
 const live422=!/\/test\.html$/i.test(location.pathname);
-const version = "5.3.4"+(live422?'':'-test');
+const version = "5.3.5"+(live422?'':'-test');
 document.title='Matematika • ISŠ Cheb • '+version;
 const invite422='https://vrbata-web.github.io/matematika-iss-cheb/'+(live422?'':'test.html')+'#pozvanka=';
 const badge422=live422?'':'<small id="trial425">ZKOUŠKA</small>';
@@ -2696,7 +2702,7 @@ async function login30(form){
    if(!validProfile(user?.profil)||!user.tema||((user.tema==='1.2.1'||user.verze===38)&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
    if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_2.sql pro pravděpodobnost a statistiku, Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.3.4.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.3.5.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   if(!teacher&&user.token)await storage422(user,code422);
@@ -4695,7 +4701,10 @@ const calc534=(()=>{
    }catch(e){show(e.message)}
   }
   for(const key of keys){
-   const b=document.createElement('button');b.type='button';b.textContent=key;
+   const b=document.createElement('button');b.type='button';
+   b.className=/^[0-9,]$/.test(key)?'digit535':key==='='?'equal535':['C','⌫'].includes(key)?'erase535':['²','³','√','π','%','sin','cos','tg'].includes(key)?'fn535':'op535';
+   b.textContent=key==='²'||key==='³'?'x'+key:key;
+   if(key==='²'||key==='³')b.setAttribute('aria-label',key==='²'?'x² – druhá mocnina':'x³ – třetí mocnina');
    if(key==='sin'||key==='cos'||key==='tg')b.style.gridColumn='span '+(key==='tg'?1:2);
    if(key==='⌫'||key==='C')b.setAttribute('aria-label',key==='C'?'Vymazat výpočet':'Smazat poslední znak');
    b.onclick=()=>press(key);grid.append(b)
