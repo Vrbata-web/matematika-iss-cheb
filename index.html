@@ -1,6 +1,6 @@
 <!doctype html><html lang=cs>
 <head>
-<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.3.1</title>
+<meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matematika • ISŠ Cheb • 5.3.4</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; background:#f6f5ef; color:#143d39; font:17px/1.48 system-ui,sans-serif }
@@ -799,6 +799,21 @@ math.formula523{font-size:1.04em;margin:.22em .12em;vertical-align:middle;math-s
 .choices523 button[aria-pressed=true]{color:white;background:#096451;box-shadow:inset 0 0 0 2px #074f41}
 .choices523 button:focus-visible{outline:3px solid #bd750a;outline-offset:3px}
 select.select523{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;clip-path:inset(50%);overflow:hidden}
+</style><style>#calcToggle534{color:#523380;border:1px solid #a68aca;background:#f3ecfd}
+#calc534[hidden],#calcToggle534[hidden]{display:none!important}
+#calc534{width:min(100%,390px);margin:14px auto;padding:12px;border:1px solid #c7b9dd;background:#f6f2fc;color:#292040;border-radius:18px;scroll-margin:90px;box-shadow:0 6px 18px #30184d12}
+#calc534 .top534{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#calc534 button{font:600 1rem system-ui;min-width:0;width:auto;margin:0;padding:5px;min-height:44px;background:white;color:#39245e;border:1px solid #c9bedf;border-radius:10px;touch-action:manipulation}
+#calc534 .keys534{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:9px 0}
+#calc534 .keys534 button{font-size:1.16rem}
+#calc534 .keys534 button:nth-last-child(5n+1){background:#e2d6f5}
+#calc534 .keys534 button:last-child{background:#614197;color:white}
+#calc534 button:active{background:#c9b8ed}
+#calc534 .screen534{background:#282040;color:white;text-align:right;padding:10px 14px;border-radius:11px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#calc534 output{font-size:1.36rem;font-weight:700;color:white;display:block;background:transparent}
+#calc534 small,#calc534 details{font-size:.87rem;overflow-wrap:anywhere;color:#503b6d}
+#calc534 summary{cursor:pointer;padding:7px 0}
+@media print{#calc534,#calcToggle534{display:none!important}}
 </style></head>
 <style>
 #co .top13:has(button:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1131,7 +1146,7 @@ body.board #tools410{width:min(1150px,96vw);font-size:25px}
 <header><b>ISŠ Cheb <span> / </span> Matematika</b><button type="button" id="ask425" aria-label="Nápověda" title="Nápověda"><i>?</i><span>Nápověda</span></button><details id=menu40><summary aria-label="Nabídka">☰</summary></details><div class=row id=modes></div></header><main id=app></main><dialog id="tools410" aria-labelledby="title410"><div class="bar410"><h2 id="title410" tabindex="-1"></h2><button type="button" onclick="lab410.close()">Zavřít ×</button></div><div id="content410"></div></dialog>
 <script>
 const live422=!/\/test\.html$/i.test(location.pathname);
-const version = "5.3.1"+(live422?'':'-test');
+const version = "5.3.4"+(live422?'':'-test');
 document.title='Matematika • ISŠ Cheb • '+version;
 const invite422='https://vrbata-web.github.io/matematika-iss-cheb/'+(live422?'':'test.html')+'#pozvanka=';
 const badge422=live422?'':'<small id="trial425">ZKOUŠKA</small>';
@@ -2681,12 +2696,12 @@ async function login30(form){
    if(!validProfile(user?.profil)||!user.tema||((user.tema==='1.2.1'||user.verze===38)&&!user.token))throw 400;
    user.cil=data.findIndex(r=>r[0]===user.tema);
    if(!!lessons38[user.tema]&&user.verze!==38){message.textContent='Pro ukládání tohoto tématu musí učitel spustit Objevuj_4_2.sql pro pravděpodobnost a statistiku, Objevuj_4_1.sql pro geometrii nebo Objevuj_3_9_3.sql pro předchozí díly.';return}
-   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.3.1.';return}
+   if(user.cil<0){message.textContent='Pro zadané téma otevři celou učebnici 5.3.4.';return}
   }
   if(!form.isConnected){if(!teacher&&user.token)await rpc30(user.verze===38?'odchod38':'odchod',{p_token:user.token});return;}
   if(!teacher&&user.token)await storage422(user,code422);
   if(!form.isConnected)return;
-  ratioLocal40.clear();sessions38.clear();resetLab();over420.reset(0);coRound=0;coSolved=false;warning='';helpNote32='';practice43.reset();account=user; board=false;ratioState=ratioStart();
+  ratioLocal40.clear();sessions38.clear();resetLab();over420.reset(0);coRound=0;coSolved=false;warning='';helpNote32='';practice43.reset();account=user;if(!teacher)calc534.load(user); board=false;ratioState=ratioStart();
   if(teacher){go('dashboard');poll=setInterval(()=>{if(auto32&&view32===0&&!saving34)refresh30()},12000)}
   else if(user.cil!==ratioIndex){
    if(user.verze===38)poll=setInterval(()=>{if(account?.pomoc&&!document.hidden)help32(-1)},12000);
@@ -3305,7 +3320,7 @@ function render34(out,rec,current){
  }
  const quick=['1.1.1','1.1.4','1.2.1','1.2.2','1.2.3','2.1.5','2.2.1','2.2.3','2.3.2','2.3.3','4.1.1'].map(id=>data.find(r=>r[0]===id)).filter(Boolean);
  out.innerHTML='<section class="box32 topic34"><small>AKTUÁLNÍ ZADÁNÍ · '+rec.n+'</small><h2>'+esc31(label34(current))+'</h2><p>Nové téma se otevře při dalším přihlášení žáka. Kódy a výsledky zůstávají platné.</p><div class="row quick34">'+quick.map(r=>btn(r[0]==='4.1.1'?'Stereometrie · úvod':esc31(r[3]),"pick34('"+r[0]+"')")).join('')+'</div><label>Všechny kapitoly · ● označuje aktivitu Objevuj<select id=choice34 onchange="pick34(this.value)">'+opts+'</optgroup></select></label><div id=detail34></div><div class=row><button class=go id=apply34 onclick="apply34()">Přiřadit téma třídě '+rec.n+'</button><span id=msg34 role=status></span></div></section>';
- pick34(current[0]);
+ pick34(current[0]);calc534.settings(out,rec.p);
 }
 function pick34(id){
  const r=data.find(x=>x[0]===id),rec=registry33.find(a=>a.p===classPrefix);
@@ -3377,7 +3392,7 @@ function model391(n,k,m,slider,pick){
    art=repeat38(count,j=>repeat38(p,i=>{
     const a=2*Math.PI/p,x=count===1?220:80+j*140;
     return '<path transform="translate('+x+' 100) rotate('+(360*i/p-90)+')" d="M0 0 L62 0 A62 62 0 0 1 '+62*Math.cos(a)+' '+62*Math.sin(a)+' Z" fill="'+(i?'#eabb76':green)+'" stroke="white" stroke-width="2"/>'}));
-   info='Zeleně vidíš porci pro jednoho člověka. Podíl je '+count+'/'+p+'.';
+   info=p!==(k?4:3)?'Vyzkoušej, jak se mění velikost porce. Pro zadání vrať počet lidí na '+(k?4:3)+'.':k?'Zeleně vidíš porci pro jednoho člověka. Kolik zelených dílků je na všech chlebech dohromady?':'Kolik stejných částí má celý chléb? Kolik z nich je zelených?';
   }else{
    const f=k===5?[2/5,1/2]:[1/2,1/3];
    art=f.map((a,j)=>txt38(220,30+98*j,(k===5?['2/5','1/2']:['1/2','1/3'])[j]+' chleba')+rect(40,42+98*j,360,40,'#d4e4dd')+rect(40,42+98*j,360*a,40,j?blue:green)+repeat38(p-1,i=>line38(40+(i+1)*360/p,38+98*j,40+(i+1)*360/p,87+98*j,'white',3))).join('');
@@ -4008,6 +4023,7 @@ function initial38(id,k){
  if(new392(id))return init392(id,k);
  if(id.startsWith('1.1.'))return start391(+id.slice(-1),k);
  const n=+id.split('.')[2],dims=[[4,3,2],[3,3,3],[4,3,2],[4,3,5],[6,6,4],[6,3,5],[3,3,5],[3,3,4],[6,3,6],[6,6,6],[6,4,3],[8,3,2]][n-1]||[3,3,3];
+ if(id==='4.1.2'&&k===1||id==='4.1.3'&&k===3)return {...initial38(id,2),mark:4,fold:100,spin:n===2?90:70,tilt:n===2?90:68};
  return {form510:2,tip510:k===0?0:2,a:dims[0],b:dims[1],h:n===6?5:dims[2],spin:28,tilt:25,cut:0,gap:0,mark:n===1?[1,2,0,3,0,0][k]:k===0&&[2,3].includes(n)?2:0,fold:0,layers:0,x:0,y:0,dir:-1,full:0,mul:1,trans:0,c:6,d:0,units:id==='2.2.3'?(k===0?2:k===4?6:0):0,method:0}
 }
 function displayModel38(id,k,m){
@@ -4065,7 +4081,7 @@ function displayModel38(id,k,m){
   label='Otočný model · '+data[idx][3];
   image=solid38(n,m);
   const intro=k===0&&(n===2||n===3),cutIntro=k===0&&(n===6||n===9);
-  controls=slider('spin','Otočení (°)',-180,180)+slider('tilt','Náklon (°)',-70,80);
+  controls=slider('spin','Otočení (°)',-180,180)+slider('tilt','Náklon (°)',-70,m.mark===4?90:80);
   if(intro){
    const unit=n===2?'cm':'dm',f=m.form510;
    controls=pick('form510',[[2,'Hrana'],[0,'Jedna stěna'],[4,'Povrch'],[5,'Objem']])+controls;
@@ -4075,18 +4091,18 @@ function displayModel38(id,k,m){
   }else if(cutIntro){
    label=n===6?'Od jehlanu ke komolému jehlanu':'Od kužele ke komolému kuželu';
    controls=pick('tip510',[[0,'Celé těleso'],[1,'Vyznačit řez'],[2,'Oddělit špičku'],[3,'Zbytek']])+controls;
-   info=['Najdi podstavu a vrchol. Kudy bys vedl řez rovnoběžný s podstavou?','Oranžová čára vyznačuje řez rovnoběžný s podstavou. Odhadni tvar nové podstavy.','Malá špička má stejný tvar jako původní těleso. Prohlédni si dolní část ze všech stran.',n===6?'Zbyly dvě čtvercové podstavy s hranami 6 a 3 cm.':'Zbyly dvě kruhové podstavy s průměry 12 a 6 cm.'][m.tip510];
+   info=['Najdi podstavu a vrchol. Kudy bys vedl řez rovnoběžný s podstavou?','Oranžová čára vyznačuje řez rovnoběžný s podstavou. Odhadni tvar nové podstavy.','Malá špička má stejný tvar jako původní těleso. Prohlédni si dolní část ze všech stran.',n===6?'Zbyly dvě čtvercové podstavy s hranami '+m.a+' a '+m.b+' cm.':'Zbyly dvě kruhové podstavy s průměry '+(2*m.a)+' a '+(2*m.b)+' cm.'][m.tip510];
   }else if(box){
    controls+=slider('a',n===2?'Hrana':'Šířka',1,8)+(n===2?'':slider('b','Hloubka',1,6)+slider('h','Výška',1,6))+pick('mark',[[0,'Stěny'],[1,'Vrcholy'],[2,'Hrany'],[3,'Výška'],[4,'Síť'],[5,'Vrstvy']]);
    if(m.mark===4)controls+=slider('fold','Rozložení (%)',0,100);
    if(m.mark===5)controls+=slider('layers','Počet vrstev',0,m.h);
-   info=['Zlatě jsou vyznačeny podstavy.','Body označují i skryté vrcholy.','Čárkovaně vidíš také zadní hrany.','Výška je kolmá k podstavě.','Posuň rozložení na 100 % a prohlédni si síť.','Krychličky přidáváš po celých vrstvách.'][m.mark];
+   info=['Zlatě jsou vyznačeny podstavy.','Body označují vrcholy. Skryté hrany jsou čárkované.','Viditelné hrany jsou plné, skryté čárkované.','Výška je kolmá k podstavě.',m.fold===100?'Prohlédni si síť. Posuň rozložení směrem k 0 % a sleduj skládání tělesa.':'Posuň rozložení na 100 % pro síť nebo na 0 % pro složené těleso.','Krychličky přidáváš po celých vrstvách.'][m.mark];
   }else{
    controls+=slider('a',n>=7&&n<=10?'Poloměr':n===4?'Odvěsna':n===6?'Dolní hrana':'Šířka',(n===6||n===9)?2:1,8);
    if([4,6,9,11].includes(n))controls+=slider('b',n===6?'Horní hrana':n===9?'Horní poloměr':n===4?'Druhá odvěsna':'Hloubka',1,[6,9].includes(n)?m.a-1:7);
    controls+=n===10?slider('cut','Poloha řezu',-m.a,m.a):slider('h','Výška',1,10);
    if(n===11)controls+=slider('gap','Zvednutí střechy',0,4);
-   info=n===10?'Poloměr řezu ≈ '+Math.sqrt(m.a*m.a-m.cut*m.cut).toLocaleString('cs-CZ',{maximumFractionDigits:2}):n===11?'Střecha má výšku 2. Odděl ji od spodní části.':n===8?'Délka strany ≈ '+Math.hypot(m.a,m.h).toLocaleString('cs-CZ',{maximumFractionDigits:2}):'Oranžová úsečka ukazuje kolmou výšku.';
+   info=n===10?'Poloměr řezu ≈ '+Math.sqrt(m.a*m.a-m.cut*m.cut).toLocaleString('cs-CZ',{maximumFractionDigits:2}):n===11?'Střecha má výšku 2. Odděl ji od spodní části.':n===8?'Délka strany ≈ '+Math.hypot(m.a,m.h).toLocaleString('cs-CZ',{maximumFractionDigits:2}):'Oranžově je vyznačena výška. Čárkované části jsou skryté.';
   }
  }
  return {image,controls,info,label}
@@ -4124,9 +4140,22 @@ function solid38(n,m){
   }else{
    bridge(lo,hi);
    if(mark===1)dots.push(...lo,...hi);
-   if(mark===2&&m.form510===2&&(n===2||n===3))lines.push([hi[0],hi[1]]);
-   if(mark===2)for(let i=0;i<4;i++)lines.push([lo[i],lo[(i+1)%4],true],[hi[i],hi[(i+1)%4],true],[lo[i],hi[i],true]);
-   if(mark===3)lines.push([lo[0],hi[0]]);
+
+  }
+  // The two faces meeting at an edge determine its visibility.
+  if(mark<=3){
+   const view=[S(turn)*C(tilt),C(turn)*C(tilt),S(tilt)];
+   const back=p=>[(p[0]<0?-1:1)*view[0],(p[1]<0?-1:1)*view[1],(p[2]===0?-1:1)*view[2]];
+   function edge(p,q,accent=false){
+    const hidden=back(p).every((v,i)=>p[i]!==q[i]||v < -1e-8);
+    if(hidden||accent)lines.push([p,q,hidden,accent]);
+   }
+   for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    edge(lo[i],lo[j]);
+    edge(hi[i],hi[j],i===0&&mark===2&&m.form510===2&&(n===2||n===3));
+    edge(lo[i],hi[i],i===0&&mark===3);
+   }
   }
  }else if(n===10){
   const N=32;
@@ -4134,8 +4163,8 @@ function solid38(n,m){
    const band=j=>ring(a*C(j*pi/18),a*S(j*pi/18),N);
    bridge(band(i),band(i+1),true,false)
   }
-  const r=Math.sqrt(a*a-m.cut*m.cut),section=ring(r,m.cut);
-  face(section,gold);section.forEach((p,i)=>lines.push([p,section[(i+1)%40]]));
+  const r=Math.sqrt(Math.max(0,a*a-m.cut*m.cut)),section=ring(r,m.cut);
+  face(section,gold,false);section.forEach((p,i)=>lines.push([p,section[(i+1)%40]]));
   lines.push([[0,0,m.cut],[r,0,m.cut]]);
  }else if(n===11){
   bridge(rect(a,b,0),rect(a,b,h));
@@ -4150,6 +4179,7 @@ function solid38(n,m){
    else{
     bridge(shape(a,0),cut,n===9);
     if(stage!==3)bridge(shape(b,h+offset),[[0,0,top+offset]],n===9);
+    if(stage===3)lines.push([[0,0,0],[0,0,h]]);
     cut.forEach((v,i)=>lines.push([v,cut[(i+1)%cut.length]]))
    }
   }else{
@@ -4166,7 +4196,71 @@ function solid38(n,m){
  const xy=p=>{const [x,y]=proj(p);return [220+(x-(l+r)/2)*scale,147+(y-(t+bottom)/2)*scale]};
  for(const f of faces)f.depth=f.v.reduce((s,p)=>s+proj(p)[2],0)/f.v.length;
  let body=faces.sort((x,y)=>y.depth-x.depth).map(f=>'<polygon points="'+f.v.map(p=>xy(p).map(x=>x.toFixed(2)).join(',')).join(' ')+'" fill="'+f.c+'" stroke="'+(f.edge?dark:f.c)+'" stroke-width="'+(f.edge?1.5:.7)+'"/>').join('');
- body+=lines.map(([p,q,dashed])=>line38(...xy(p),...xy(q),dashed?dark:'#b34514',dashed?2:3).replace('<line ',dashed?'<line stroke-dasharray="4 4" ':'<line ')).join('');
+ if(n>=4&&n<=11){
+  // Compare projected segments against the nearest face at each point.
+  const tris=[],edges=new Map();
+  function add(p,q){
+   if(!p||!q||p===q)return;
+   const key=[p.join(','),q.join(',')].sort().join(';');
+   edges.set(key,[p,q]);
+  }
+  for(const f of faces){
+   const pts=f.v.map(proj);
+   if(n!==10&&f.edge)f.v.forEach((p,i)=>add(p,f.v[(i+1)%f.v.length]));
+   for(let j=2;j<pts.length;j++){
+    const [x,y,z]=pts[0],[u,v,w]=pts[j-1],[i,k,l]=pts[j];
+    const ax=u-x,ay=v-y,bx=i-x,by=k-y,det=ax*by-ay*bx;
+    if(Math.abs(det)>1e-10)tris.push([x,y,z,ax,ay,w-z,bx,by,l-z,1/det])
+   }
+  }
+  function behind([x,y,z]){
+   for(const [a0,b0,c0,ax,ay,az,bx,by,bz,inv] of tris){
+    const u=((x-a0)*by-(y-b0)*bx)*inv;
+    if(u< -1e-7||u>1.0000001)continue;
+    const v=((y-b0)*ax-(x-a0)*ay)*inv;
+    if(v>=-1e-7&&u+v<=1.0000001&&z>c0+az*u+bz*v+1e-6)return true
+   }
+   return false
+  }
+  const highlights=lines.splice(0);
+  function stroke(p,q,color,width,hiddenOnly=false,force=false,offset=0){
+   const P=proj(p),Q=proj(q),A=xy(p),B=xy(q),len=Math.hypot(B[0]-A[0],B[1]-A[1]);
+   if(len<.01)return;
+   const steps=Math.max(1,Math.ceil(len/3));
+   const point=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+   let last=null,start=0;
+   for(let j=0;j<=steps;j++){
+    const hide=j===steps?null:force||behind(point(P,Q,(j+.5)/steps));
+    if(last!==hide){
+     if(last!==null&&(!hiddenOnly||last)){
+      const line=line38(...point(A,B,start),...point(A,B,j/steps),color,width);
+      body+=last?line.replace('<line ','<line stroke-dasharray="5 4" stroke-dashoffset="'+(offset+len*start)+'" '):line
+     }
+     last=hide;start=j/steps;
+    }
+   }
+  }
+  if(n!==10){
+   let phase=0;
+   for(const [p,q] of edges.values()){
+    stroke(p,q,dark,1.8,!(n>=7&&n<=9),false,phase);
+    phase+=Math.hypot(...xy(q).map((v,i)=>v-xy(p)[i]))
+   }
+  }
+  let phase=0;
+  for(const [p,q] of highlights){
+   const axis=p[0]===0&&p[1]===0&&p[2]===0&&q[2]===h;
+   stroke(p,q,'#ad430d',axis?2.8:2.4,false,false,phase);
+   phase+=Math.hypot(...xy(q).map((v,i)=>v-xy(p)[i]));
+   if(axis){
+    const size=Math.min(.18*a,.18*h,.18*b,14/scale);
+    const dx=size*C(turn),dy=-size*S(turn);
+    const pts=[[0,0,size],[dx,dy,size],[dx,dy,0]].map(v=>xy(v).join(',')).join(' ');
+    body+='<polyline points="'+pts+'" fill="none" stroke="#903907" stroke-width="1.7"/>'+dot38(...xy(p),'#ad430d',3);
+   }
+  }
+ }
+ body+=lines.map(([p,q,dashed,accent])=>line38(...xy(p),...xy(q),dashed&&!accent?dark:'#b34514',dashed&&!accent?2:3).replace('<line ',dashed?'<line stroke-dasharray="4 4" ':'<line ')).join('');
  body+=dots.map(v=>dot38(...xy(v))).join('');
  return svg38(body,'Prostorový model tělesa');
 }
@@ -4212,6 +4306,7 @@ function slide38(key,value){
  const r=state38(),m=r.m;
  if(id38()==='4.2.2'){m.draws=m.success=m.last=0;m.first510=null}
  if(key==='wed'&&byId('wed42'))byId('wed42').textContent=value;
+ if(key==='fold'&&r.m.mark===4&&r.m.tilt===90&&value<100){r.m.tilt=38;r.m.spin=32;for(const z of ['tilt','spin']){byId('range38'+z).value=r.m[z];byId('out38'+z).textContent=r.m[z]}}
  m[key]=value;
  if(id38()==="3.2.4"&&key==="w"){m.x=Math.min(m.x,m.w);const input=byId("range38x");if(input){input.max=m.w;input.value=m.x}}
  const n=+id38().split('.')[2];
@@ -4241,7 +4336,11 @@ function pick38lab(key,value){
  if(key==='form510'){r.m.tilt=value===4?68:25;r.m.spin=value===4?0:28;r.m.mark=value;r.m.fold=100;r.m.layers=r.m.h}
  if(key==='face'&&r.m.first510?.face!==value)r.m.first510=null;
  if(key==='dataset')r.m.chart=value?2:1;
- if(key==='mark'&&value===4){r.m.tilt=68;r.m.spin=0}
+ if((key==='mark'||key==='form510')&&value===4){
+  const cube=id38()==='4.1.2';
+  r.m.tilt=cube?90:68;r.m.spin=cube?90:70;r.m.fold=100;
+  if(id38()==='4.1.1'&&!r.m.net534){Object.assign(r.m,{a:2,b:3,h:3,net534:true})}
+ }
  else if(key==='mark'){r.m.tilt=25;r.m.spin=28}
  if(key==='dir'||key==='full'){r.passed=false;r.msg=''}
  render38()
@@ -4443,6 +4542,12 @@ function sort510(){
  if(i<3){r.m.sort510=i+1;byId('number510').textContent=['8/4','0,5','√2','−7'][i+1];buttons.forEach(b=>b.setAttribute('aria-pressed',false));msg.textContent+=' Zařaď další číslo.'}
 }
 
+function bread532(text,k,help=false){
+ const safe=esc31(text);
+ if(id38()!=='1.1.4'||k>1)return safe;
+ const result=k?'Každý dostane 3/4 chleba.':'Každý dostane 1/3 chleba.';
+ return (safe+(help?'<br>'+result:'')).replace(/(\d+)\/(\d+)/g,(_,a,b)=>'<span class="frac" role="math" aria-label="'+a+' děleno '+b+'"><i>'+a+'</i><i>'+b+'</i></span>');
+}
 function render38(){
  const r=state38(),t=task38(r),k=r.k,final=k===6,complete=r.done.size===7;
  const steps=steps40(active38().slice(0,7).map(u=>u.title),k,r.done,'move38');
@@ -4450,9 +4555,9 @@ function render38(){
  const input=axis?'<b>Označ řešení na ose.</b>':t.field.startsWith('?')?'<div class=pick38>'+t.field.slice(1).split(';').map((x,i)=>'<button type=button aria-pressed="'+(r.values[0]===i+1)+'" onclick="choose38('+(i+1)+')">'+variable503(esc31(x))+'</button>').join('')+'</div>':'<div class=fields38>'+t.field.split(';').map((x,i)=>'<label>'+x+'<input autocomplete=off type=text inputmode="'+(new393(id38())||t.scale||t.ans.some(v=>v<0)||['2.1.5','1.1.3','1.1.7'].includes(id38())?'text':'numeric')+'" id=field38'+i+' maxlength=10 value="'+esc31(r.values[i]??'')+'" oninput="state38().values['+i+']=this.value" '+(r.passed?'readonly':'')+'></label>').join('')+'</div>';
  const visual=final?null:displayModel38(id38(),k,r.m);
  const aside=final?'<div class=paper38><small>BEZ NÁPOVĚDY</small><h2>Teď už sám</h2><p>Nejdřív si do sešitu napiš postup. Pak zadej výsledek a ověř ho.</p><p>Jak bys spolužákovi vysvětlil svůj první krok?</p></div>':'<b id=label393>'+esc31(visual.label)+'</b><div id=art38 '+(['3.1.4','3.2.4'].includes(id38())?'onpointerdown="drag41(event)"':id38().startsWith('4.1.')?'class=rotate38 onpointerdown="drag38(event)"':id38()==='2.1.5'&&![3,4].includes(k)?'class=rotate38 onpointerdown="axis38(event)"':'')+'>'+visual.image+'</div><div id=caption38>'+esc31(visual.info)+'</div>'+(r.passed&&((id38()==='3.2.1'&&k>0)||(id38()==='1.1.6'&&k===0))?visual.controls.replaceAll('<input ','<input disabled '):visual.controls);
- const reveal=r.hint?'<div class=hint38>'+esc31(t.hint)+(r.hint>1?'<hr>'+esc31(t.tip||tip38[id38()]?.[k]||units[idx][0]):'')+'</div>':'';
+ const reveal=r.hint?'<div class=hint38>'+esc31(t.hint)+(r.hint>1?'<hr>'+bread532(t.tip||tip38[id38()]?.[k]||units[idx][0],k,true):'')+'</div>':'';
  let next=(k+1)%7;for(let i=0;i<7&&r.done.has(next+1);i++)next=(next+1)%7;
- const feedback=(r.msg?'<p class="'+(r.passed?'ok38':'try38')+'">'+(r.passed?'✓ '+win48(r)+' ':'')+(id38()==='3.1.5'&&k===5&&r.passed?esc31(r.msg).replace('Součet délek dvou','<br><strong>Součet délek dvou')+'</strong>':esc31(r.msg))+'</p>':'')+(r.passed?(complete?btn('Pokračovat s Toborem →','navigate13(6)','go')+btn('Další samostatná úloha','move38(6,true)'):btn('Pokračovat →','move38('+next+')','go')):'');
+ const feedback=(r.msg?'<p class="'+(r.passed?'ok38':'try38')+'">'+(r.passed?'✓ '+win48(r)+' ':'')+(id38()==='3.1.5'&&k===5&&r.passed?esc31(r.msg).replace('Součet délek dvou','<br><strong>Součet délek dvou')+'</strong>':bread532(r.msg,k))+'</p>':'')+(r.passed?(complete?btn('Pokračovat s Toborem →','navigate13(6)','go')+btn('Další samostatná úloha','move38(6,true)'):btn('Pokračovat →','move38('+next+')','go')):'');
  app.innerHTML=top13()+'<section id=lesson38>'+steps+'<div class=grid38><div class=model38>'+aside+'</div><div class=question38><small>'+(final?'SAMOSTATNÁ ÚLOHA · '+(r.variant?'B':'A'):'KROK '+(k+1)+' ZE 7')+'</small><h2>'+t.title+'</h2><p>'+(id38()==='1.1.1'&&k===2?(r.passed?'Třídění čísel':esc31(t.q.split(' Potom vyber')[0])):variable503(question422(t.q)))+'</p>'+before510(r)+(id38()==='1.1.1'&&k===2?'<p><strong>Který z nabízených oborů je nejmenší a obsahuje číslo −3?</strong> Vyber jednu možnost.</p>':'')+mini49(r)+'<form onsubmit="test38();return false">'+input+'<div class=buttons38><button id=check38 type=submit class=go '+(r.passed?'disabled':'')+'>'+(r.msg&&!r.passed?'Zkusím to znovu':'Zkontrolovat')+'</button></div></form>'+(!final&&!r.passed&&r.hint<2?btn(r.hint?'Připomenout pravidlo':r.msg?'Chci nápovědu':'Nápověda','hint38()'):'')+reveal+'<div role=status id=feedback38>'+feedback+(final&&r.passed?reflect510(idx):'')+'</div></div></div>'+walk40(k,'move38',r.passed)+'</section>'+bottom13();
  if(graded38())paintHelp32()
 }
@@ -4480,7 +4585,146 @@ function draw() {
   if (page === 'list') return home();
   if (page === 'unit') return unit();
   return drawEgypt(back);
-}const practice43=(()=>{
+}function evaluate534(input,pi=Math.PI){
+ const s=input.replaceAll(',','.').replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/').replaceAll(':','/').replaceAll('√','sqrt');
+ let i=0;
+ const eat=t=>s.startsWith(t,i)?(i+=t.length,true):false;
+ function atom(){
+  if(eat('-'))return -atom();
+  if(eat('+'))return atom();
+  let v;
+  const fn=['sin','cos','tg','sqrt'].find(eat);
+  if(fn||s[i]==='('){
+   if(!eat('('))throw Error('Chybí levá závorka.');
+   v=sum();
+   if(!eat(')'))throw Error('Doplň pravou závorku.');
+   if(fn==='sqrt'){if(v<0)throw Error('Záporné číslo nelze odmocnit v ℝ.');v=Math.sqrt(v)}
+   else if(fn){
+    const a=v%360*Math.PI/180;
+    if(fn==='tg'&&Math.abs(Math.cos(a))<1e-14)throw Error('Tangens není pro tento úhel definován.');
+    v=(fn==='sin'?Math.sin:fn==='cos'?Math.cos:Math.tan)(a);
+    if(Math.abs(v)<1e-15)v=0;
+   }
+  }else if(eat('π'))v=pi;
+  else{
+   const n=s.slice(i).match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/);
+   if(!n)throw Error('Doplň číslo nebo oprav výraz.');
+   i+=n[0].length;v=Number(n[0])
+  }
+  while(true){if(eat('²'))v=v*v;else if(eat('³'))v=v*v*v;else if(eat('%'))v/=100;else break}
+  if(!Number.isFinite(v))throw Error('Příliš velké číslo.');
+  return v
+ }
+ function product(){
+  let v=atom();
+  while(true){if(eat('*'))v*=atom();else if(eat('/')){let b=atom();if(!b)throw Error('Nulou nelze dělit.');v/=b}else break}
+  return v
+ }
+ function sum(){let v=product();while(true){if(eat('+'))v+=product();else if(eat('-'))v-=product();else break}return v}
+ if(s.length>120)throw Error('Výraz je příliš dlouhý.');
+ const v=sum();
+ if(i!==s.length)throw Error('Zkontroluj závorky a znaménka.');
+ if(!Number.isFinite(v))throw Error('Příliš velké číslo.');
+ return v
+}
+function eligible534(topic,d){
+ return [9,10,11,27,29,33,38,40,45,48,49,52,53,54,55,56,57,58,59,62,63,64,65,66,67,68,69,70,71,72,73,75,77,79].includes(topic)&&
+ !d.bool45&&!d.rel&&!d.scale&&!/bez kalkulačky|zpaměti|kolik (?:má |je )?(?:hran|vrcholů|stěn)/i.test(d.q)
+}
+const calc534=(()=>{
+ const policy=new WeakMap(),demo=new Map();
+ async function load(u){
+  if(!u?.token||u.teacher)return;
+  policy.set(u,null);
+  try{const flag=await rpc30('kalk_zak534',{p_token:u.token,p_tema:u.tema});policy.set(u,flag===true)}
+  catch(e){policy.set(u,e===404)}
+  if(account===u)document.querySelector('#calcToggle534')?.refresh534?.()
+ }
+ async function settings(host,prefix){
+  const u=account;if(!u?.teacher)return;
+  const wrap=document.createElement('section');wrap.className='box32';
+  wrap.innerHTML='<strong>Kalkulačka u Tobora</strong><p>U vybraných výpočtů v této třídě. Změna se projeví při dalším přihlášení žáka.</p><button type="button" disabled>Načítám…</button><small role="status"></small>';
+  host.append(wrap);
+  const b=wrap.querySelector('button'),msg=wrap.querySelector('small');
+  let allowed;
+  async function set(value){
+   b.disabled=true;
+   try{
+    if(u.demo){if(value!==null)demo.set(prefix,value);allowed=demo.get(prefix)??true}
+    else allowed=await rpc30('kalk_trida534',{p_prefix:prefix,p_povolit:value},u.token);
+    if(typeof allowed!=='boolean')throw Error();
+    b.textContent=allowed?'Zakázat kalkulačku':'Povolit kalkulačku';
+    msg.textContent=' '+(allowed?'Povolena':'Zakázána')+(u.demo?' · ukázka':'');b.disabled=false
+   }catch(e){b.textContent='Obnovit';b.disabled=false;allowed=null;msg.textContent=e===404?' Pro nastavení třídy spusť doplněk Kalkulacka_5.3.4.sql.':' Stav se nepodařilo ověřit.'}
+  }
+  b.onclick=()=>set(typeof allowed==='boolean'?!allowed:null);await set(null)
+ }
+ function mount(d,r){
+  const form=byId('form43');if(!form||r.ok||!eligible534(idx,d))return;
+  const select=byId('ans451'),tog=document.createElement('button'),panel=document.createElement('section');
+  tog.type='button';tog.id='calcToggle534';tog.textContent='Kalkulačka';tog.setAttribute('aria-controls','calc534');tog.setAttribute('aria-expanded','false');
+  panel.id='calc534';panel.hidden=true;panel.setAttribute('aria-label','Kalkulačka');
+  form.querySelector('.buttons43').append(tog);form.after(panel);
+  const pi=/3[,.]14(?!\d)/.test(d.q)?3.14:Math.PI;
+  const keys=['C','⌫','(',')','÷','7','8','9','√','×','4','5','6','²','−','1','2','3','³','+','0',',','π','%','='];
+  if([40,53,54,55].includes(idx))keys.unshift('sin','cos','tg');
+  panel.innerHTML='<div class="top534"><b>Kalkulačka</b><button type="button" aria-label="Zavřít kalkulačku">Zavřít ×</button></div><div class="screen534"><div></div><output aria-live="polite"></output></div><div class="keys534"></div><small>'+(pi===3.14?'π ≈ 3,14 podle zadání':'π ≈ 3,14159')+' · 15 % = 0,15'+(keys.includes('sin')?' · úhly ve stupních':'')+'</small><details><summary>Historie úlohy</summary><ol></ol></details>';
+  const task=document.createElement('details'),summary=document.createElement('summary'),question=document.createElement('p');
+  summary.textContent='Připomenout zadání';question.textContent=d.q;task.append(summary);task.append(question);
+  panel.querySelector('.top534').after(task);
+  const grid=panel.querySelector('.keys534'),expr=panel.querySelector('.screen534 div'),out=panel.querySelector('output'),list=panel.querySelector('ol');
+  const mem=r.calc534??={s:'',answer:'',log:[]};
+  function show(error=''){
+   expr.textContent=mem.s||'Zadej výpočet';out.textContent=error||mem.answer||'0';
+   list.replaceChildren(...mem.log.map(t=>{const el=document.createElement('li');el.textContent=t;return el}));
+  }
+  function press(k){
+   try{
+    if(k==='C'){mem.s='';mem.answer=''}
+    else if(k==='⌫'){mem.s=mem.s.replace(/sin\($|cos\($|tg\($|√\($|.$/,'');mem.answer=''}
+    else if(k==='='){
+     if(!mem.s||mem.answer)return;
+     const v=evaluate534(mem.s,pi);mem.answer=String(+v.toPrecision(13)).replace('.',',');
+     mem.log.unshift(mem.s+' = '+mem.answer);mem.log.length=Math.min(6,mem.log.length)
+    }else{
+     if(mem.answer){mem.s=/^[+−×÷²³%]$/.test(k)?(mem.answer.startsWith('-')?'('+mem.answer+')':mem.answer):'';mem.answer=''}
+     if(/[\d)π²³%]$/.test(mem.s)&&['π','(','√','sin','cos','tg'].includes(k)||/[)π²³%]$/.test(mem.s)&&/\d/.test(k))mem.s+='×';
+     if(mem.s.length<112)mem.s+=k+(['√','sin','cos','tg'].includes(k)?'(':'')
+    }
+    show()
+   }catch(e){show(e.message)}
+  }
+  for(const key of keys){
+   const b=document.createElement('button');b.type='button';b.textContent=key;
+   if(key==='sin'||key==='cos'||key==='tg')b.style.gridColumn='span '+(key==='tg'?1:2);
+   if(key==='⌫'||key==='C')b.setAttribute('aria-label',key==='C'?'Vymazat výpočet':'Smazat poslední znak');
+   b.onclick=()=>press(key);grid.append(b)
+  }
+  panel.tabIndex=-1;
+  function toggle(open){
+   panel.hidden=!open;tog.setAttribute('aria-expanded',String(open));
+   if(open){show();panel.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'})}else tog.focus()
+  }
+  tog.refresh534=()=>{
+   const ok=!account||account.teacher||policy.get(account)!==false&&policy.get(account)!==null;
+   tog.hidden=!ok;tog.disabled=!!select&&!select.value;tog.textContent=tog.disabled?'Kalkulačka · nejdřív vyber možnost':'Kalkulačka';
+   tog.title=tog.disabled?'Nejdřív vyber možnost v zadání.':'Otevřít kalkulačku';
+   if(!ok||tog.disabled){panel.hidden=true;tog.setAttribute('aria-expanded','false')}
+  };
+  select?.addEventListener('change',tog.refresh534);tog.refresh534();
+  tog.onclick=()=>toggle(panel.hidden);panel.querySelector('button').onclick=()=>toggle(false);
+  panel.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.altKey||e.metaKey)return;
+   if(e.key==='Escape'){e.preventDefault();toggle(false);return}
+   if(e.key==='Enter'&&e.target!==panel)return;
+   const key=({Enter:'=',Backspace:'⌫',Delete:'C','*':'×','/':'÷','-':'−','.':','})[e.key]||e.key;
+   if(keys.includes(key)){e.preventDefault();e.stopPropagation();press(key)}
+  })
+ }
+ return {settings,load,mount}
+})();
+
+const practice43=(()=>{
 const ladder530=[['Rookie',0],['Starter',30],['Grinder',80],['Skillák',150],['Pro',250],['Big Brain',400],['Boss',600],['Master',850],['Legend',1200],['GOAT',1600]];
 let stamp530=0,cache530;
 function training530(){
@@ -4897,7 +5141,7 @@ function render(){
  ${doneInfo}${count===nums.length?'<p><b>Všechny úlohy jsou dokončené.</b> Samostatně '+independent+' z '+count+'.</p>':''}
  <div class="buttons43"><button id="prev43" ${i===lo?'disabled':''}>← Zpět</button><button id="sim43" class="${verify?'go':''}">${verify?'Zkusit bez pomoci':v?'Původní úloha':'Podobná úloha'}</button><button class="go" id="next43">${i<hi-1?'Další →':count<nums.length?(nums.find(x=>!completed(x))===i?'Zkusit druhou variantu':'K nevyřešené'):level<2?'Úroveň '+ 'ABC'[level+1]+' →':'Ověř si →'}</button></div></div>
  <details><summary>Výběr úlohy · ${'ABC'[level]}</summary><div class="buttons43">${nums.map(j=>`<button data-i="${j}" aria-pressed="${i===j}" data-state="${rank(j)}" title="${task(j,0).title} · ${states[rank(j)]}" aria-label="Úloha ${j-lo+1}, ${states[rank(j)]}">${signs[rank(j)]} ${j-lo+1}</button>`).join('')}</div></details><div class="legend52"><span>○ Zatím nevyřešeno</span><span class="s52p">↻ Po řešení</span><span class="s52b">◐ S nápovědou</span><span class="s52g">✓ Samostatně</span></div><small>Trénink bez známek. Po obnovení stránky začneš nový trénink.</small></section>`+bottom13();
- display52(byId("train43"),d);
+ display52(byId("train43"),d);calc534.mount(d,r);
  tutor419.enter(i,v);refresh530();const track419=type=>tutor419.record(i,v,type);const el=id=>document.getElementById(id+'43'),box=el('train'),inputs=[...box.querySelectorAll('input')];
  function move(j){state.level=level;pos[level]=j;render();scrollTo(0,0)}
  if(byId('review521'))byId('review521').onclick=()=>summary521({level,nums,rank,records,retry:j=>{
